@@ -42,10 +42,13 @@ $$(".filme").forEach(b => {
   };
   // prévia muda ao passar o mouse
   if (mouse && !calmo) {
-    b.onmouseenter = () => { pararPrevia(); previa = criar("video", { src: b.dataset.video, muted: true, loop: true, playsInline: true }); $("img", b).after(previa); previa.play().catch(() => {}); };
+    b.onmouseenter = () => { pararPrevia(); previa = criar("video", { src: b.dataset.video, muted: true, loop: true, playsInline: true }); ($("video.volta", b) || $("img", b)).after(previa); previa.play().catch(() => {}); };
     b.onmouseleave = pararPrevia;
   }
 });
+
+// card do drone roda sozinho em loop, sem som (não roda para quem pediu menos movimento)
+if (!calmo) $$("video.volta").forEach(v => { v.preload = "auto"; v.play().catch(() => {}); });
 
 // botão do plano já escolhe o serviço no formulário
 const form = $("#form");
