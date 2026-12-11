@@ -103,7 +103,8 @@ input:focus,textarea:focus{border-color:var(--red);outline:none}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .seg--3{grid-template-columns:repeat(3,1fr)}
-.seg input{position:absolute;opacity:0}
+.seg label{position:relative}
+.seg input{position:absolute;inset:0;opacity:0}
 .seg span{display:block;text-align:center;padding:.65em;border:2px solid #e4e0da;border-radius:12px;font-weight:600;cursor:pointer}
 .seg input:checked+span{border-color:var(--red);background:#fff0f0;color:var(--red)}
 .seg input:focus-visible+span{outline:3px solid var(--yellow)}
