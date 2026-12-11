@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Que nem Mágica · Presentes e brindes personalizados</title>
+<meta name="description" content="Que nem Mágica: presentes, brindes corporativos, troféus de acrílico, kits e peças em MDF personalizados a laser. Você pensa, a gente faz!">
+<meta name="theme-color" content="#16121f">
+<meta property="og:title" content="Que nem Mágica · Você pensa, a gente faz!">
+<meta property="og:description" content="Troféus, brindes, kits e presentes personalizados sob medida.">
+<meta property="og:image" content="https://infinityview360.com.br/que-nem-magica/assets/img/v03.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Paleta tirada do selo da marca: roxo, magenta, amarelo, verde, azul sobre creme. */
+:root{
+  --ink:#16121f; --ink-2:#2a2438; --paper:#fbf7f0; --card:#fff; --line:#e9e2d6; --muted:#6d6578;
+  --roxo:#6d3fc0; --rosa:#e8407a; --amarelo:#f6c21c; --verde:#22b07d; --azul:#2f7de1;
+  --r:22px; --max:1200px;
+  --f-d:"Bricolage Grotesque",system-ui,sans-serif; --f-b:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --gl:max(18px,env(safe-area-inset-left,0px)); --gr:max(18px,env(safe-area-inset-right,0px));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--f-b);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--roxo);outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-family:var(--f-d);line-height:1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(2.1rem,5vw,3.6rem);font-weight:800}
+p{margin:0}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gr) 0 var(--gl)}
+.eyebrow{display:inline-flex;gap:.5em;align-items:center;font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--roxo)}
+.eyebrow::before{content:"";width:10px;height:10px;border-radius:50%;background:conic-gradient(var(--rosa) 0 25%,var(--amarelo) 0 50%,var(--verde) 0 75%,var(--azul) 0)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;border:0;border-radius:999px;padding:.95em 1.5em;font-weight:700;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-dark{background:var(--ink);color:#fff;box-shadow:0 6px 0 var(--roxo)}
+.btn-dark:hover{box-shadow:0 8px 0 var(--roxo)}
+.btn-light{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.btn svg{width:1.2em;height:1.2em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Topo */
+.top{background:var(--ink);color:#fff;font-size:.85rem;text-align:center;padding:.5em var(--gr) .5em var(--gl)}
+.top b{color:var(--amarelo)}
+header{position:sticky;top:0;z-index:40;background:rgba(251,247,240,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;height:74px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--f-d);font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
+.brand img{width:50px;height:50px}
+.nav nav{display:flex;gap:26px;margin-left:auto;font-weight:500}
+.nav nav a{text-decoration:none;opacity:.8}
+.nav nav a:hover{opacity:1}
+.cart-btn{position:relative;display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:.6em 1.1em;font-weight:700}
+.cart-btn svg{width:20px;height:20px}
+.cart-btn .count{min-width:22px;height:22px;border-radius:99px;background:var(--amarelo);color:var(--ink);font-size:.8rem;display:grid;place-items:center;padding:0 6px}
+@media(max-width:760px){.nav nav{display:none}.cart-btn{margin-left:auto}.cart-btn .lbl{display:none}}
+
+/* Hero */
+.hero{padding:56px 0 40px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(3rem,8vw,6.4rem);font-weight:800;margin:18px 0 22px}
+.hero h1 .w{display:inline-block;padding:0 .12em;border-radius:.18em;transform:rotate(-2deg);color:#fff}
+.hero h1 .w1{background:var(--rosa)}
+.hero h1 .w2{background:var(--roxo);transform:rotate(1.5deg)}
+.hero p.lead{font-size:1.15rem;color:var(--muted);max-width:46ch}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.stats{display:flex;gap:28px;margin-top:34px;flex-wrap:wrap}
+.stats div{font-size:.85rem;color:var(--muted)}
+.stats b{display:block;font-family:var(--f-d);font-size:1.7rem;color:var(--ink)}
+.collage{position:relative;height:560px}
+.collage figure{position:absolute;margin:0;border-radius:var(--r);overflow:hidden;box-shadow:0 20px 50px -20px rgba(22,18,31,.45);border:5px solid #fff;background:#000}
+.collage video,.collage img{width:100%;height:100%;object-fit:cover}
+.collage .c1{width:52%;height:78%;left:0;top:6%;transform:rotate(-4deg);z-index:2}
+.collage .c2{width:46%;height:56%;right:0;top:0;transform:rotate(3deg)}
+.collage .c3{width:44%;height:46%;right:4%;bottom:0;transform:rotate(-2deg);z-index:3}
+.collage .seal{position:absolute;left:44%;bottom:6%;width:120px;height:120px;z-index:4;animation:spin 18s linear infinite;filter:drop-shadow(0 8px 16px rgba(0,0,0,.25))}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.collage{height:440px}}
+@media(prefers-reduced-motion:reduce){.seal{animation:none}*{scroll-behavior:auto}}
+
+/* Faixa */
+.ribbon{background:var(--ink);color:#fff;overflow:hidden;padding:16px 0;transform:rotate(-1.2deg);margin:30px -10px}
+.ribbon .track{display:flex;gap:34px;width:max-content;animation:slide 32s linear infinite;font-family:var(--f-d);font-weight:700;font-size:1.4rem;white-space:nowrap}
+.ribbon span::after{content:"✦";margin-left:34px;color:var(--amarelo)}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ribbon .track{animation:none}}
+
+/* Loja */
+section{padding:70px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.head p{color:var(--muted);max-width:52ch;margin-top:12px}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:28px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:.45em 1em;font-weight:600;font-size:.92rem}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.search{margin-left:auto;position:relative}
+.search input{border:2px solid var(--line);border-radius:999px;padding:.6em 1em .6em 2.4em;font:inherit;width:240px;background:#fff}
+.search svg{position:absolute;left:.85em;top:50%;transform:translateY(-50%);width:18px;opacity:.5}
+@media(max-width:640px){.search{margin-left:0;width:100%}.search input{width:100%}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{background:var(--card);border-radius:var(--r);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(22,18,31,.4)}
+.media{position:relative;aspect-ratio:4/5;background:#111;overflow:hidden;border:0;padding:0;width:100%}
+.media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .3s}
+.media video{opacity:0}
+.card.playing .media video{opacity:1}
+.tag{position:absolute;left:12px;top:12px;background:#fff;border-radius:999px;padding:.25em .75em;font-size:.75rem;font-weight:700;z-index:2}
+.play{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:2}
+.play svg{width:14px;fill:#fff}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:1.25rem;font-weight:700}
+.card p{color:var(--muted);font-size:.92rem}
+.card .row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:12px}
+.price{font-weight:700;font-size:.9rem}
+.price small{display:block;font-weight:500;color:var(--muted);font-size:.75rem}
+.add{border:0;border-radius:999px;background:var(--amarelo);font-weight:700;padding:.55em 1em;font-size:.9rem}
+.add:hover{background:var(--ink);color:#fff}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px}
+
+/* Kits */
+.kits{background:var(--ink);color:#fff;border-radius:32px;padding:56px clamp(22px,5vw,64px);position:relative;overflow:hidden}
+.kits h2{color:#fff}
+.kits p{color:#c9c2d6;max-width:56ch;margin-top:14px}
+.kit-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;margin-top:32px}
+.kit{border-radius:18px;padding:20px;font-family:var(--f-d);font-weight:700;font-size:1.3rem;color:var(--ink);text-decoration:none;min-height:120px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s}
+.kit:hover{transform:rotate(-2deg) scale(1.03)}
+.kit small{font-family:var(--f-b);font-weight:500;font-size:.82rem;opacity:.8}
+
+/* Como funciona */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.step .n{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-family:var(--f-d);font-weight:800;font-size:1.4rem;color:#fff;margin-bottom:18px}
+.step h3{font-size:1.35rem;margin-bottom:8px}
+.step p{color:var(--muted)}
+
+/* Reels */
+.reels{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.reel{flex:0 0 220px;aspect-ratio:9/16;border-radius:20px;overflow:hidden;scroll-snap-align:start;position:relative;background:#000;border:0;padding:0}
+.reel img{width:100%;height:100%;object-fit:cover}
+.reel .play{right:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px}
+.reel .play svg{width:20px}
+
+/* CTA */
+.cta{text-align:center;background:linear-gradient(120deg,var(--rosa),var(--roxo) 55%,var(--azul));color:#fff;border-radius:32px;padding:64px 24px}
+.cta h2{color:#fff}
+.cta p{opacity:.9;margin:14px auto 28px;max-width:48ch}
+.cta .btn-light{border-color:#fff}
+
+footer{padding:48px 0 calc(32px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);margin-top:40px;font-size:.9rem;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .brand{color:var(--ink)}
+
+/* Modal produto */
+dialog{border:0;padding:0;border-radius:28px;max-width:min(960px,calc(100vw - 24px));width:100%;background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(22,18,31,.6);backdrop-filter:blur(4px)}
+.pd{display:grid;grid-template-columns:1fr 1fr}
+.pd .vid{background:#000;aspect-ratio:9/16;max-height:82vh}
+.pd .vid video,.pd .vid img{width:100%;height:100%;object-fit:contain}
+.pd form{padding:34px 30px;display:flex;flex-direction:column;gap:14px;overflow:auto;max-height:82vh}
+.pd h3{font-size:2rem}
+.pd label{font-weight:600;font-size:.9rem;display:flex;flex-direction:column;gap:6px}
+.pd input,.pd textarea{font:inherit;border:2px solid var(--line);border-radius:14px;padding:.7em .9em}
+.pd textarea{min-height:90px;resize:vertical}
+.qty{display:flex;align-items:center;border:2px solid var(--line);border-radius:999px;width:max-content}
+.qty button{border:0;background:none;width:42px;height:42px;font-size:1.2rem}
+.qty input{border:0;width:56px;text-align:center;padding:0}
+.close{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.2);font-size:1.3rem;z-index:3}
+@media(max-width:760px){.pd{grid-template-columns:1fr}.pd .vid{max-height:52vh;aspect-ratio:auto;height:52vh}.pd form{max-height:none}}
+
+/* Carrinho */
+.drawer{position:fixed;inset:0 0 0 auto;width:min(420px,100vw);background:#fff;z-index:60;transform:translateX(100%);visibility:hidden;transition:transform .3s,visibility 0s .3s;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px)}
+.drawer.open{transform:none;visibility:visible;transition:transform .3s;box-shadow:-20px 0 50px rgba(0,0,0,.2)}
+.shade{position:fixed;inset:0;background:rgba(22,18,31,.5);z-index:55;opacity:0;pointer-events:none;transition:opacity .3s}
+.shade.open{opacity:1;pointer-events:auto}
+.drawer header{position:static;display:flex;justify-content:space-between;align-items:center;padding:20px 22px;background:none;backdrop-filter:none}
+.drawer header h3{font-size:1.5rem}
+.drawer .x{border:0;background:var(--paper);width:38px;height:38px;border-radius:50%;font-size:1.2rem}
+.items{flex:1;overflow:auto;padding:0 22px;display:flex;flex-direction:column;gap:14px}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px}
+.item img{width:64px;height:80px;object-fit:cover;border-radius:12px}
+.item b{display:block;line-height:1.2}
+.item small{color:var(--muted);display:block}
+.item .rm{border:0;background:none;color:var(--rosa);font-weight:700;font-size:.85rem}
+.drawer .foot{padding:18px 22px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.drawer .foot p{font-size:.85rem;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:.8em 1.3em;border-radius:999px;z-index:80;transition:transform .3s;font-weight:600}
+.toast.show{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="top">✨ Brindes, troféus e presentes <b>100% personalizados</b> · Peça seu orçamento pelo Direct</div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#inicio"><img src="assets/img/logo.png" alt="" width="50" height="50">Que nem Mágica</a>
+    <nav aria-label="Principal"><a href="#loja">Loja</a><a href="#kits">Kits</a><a href="#como">Como funciona</a><a href="#reels">Reels</a></nav>
+    <button class="cart-btn" id="openCart" aria-label="Abrir lista de orçamento">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      <span class="lbl">Orçamento</span><span class="count" id="count">0</span>
+    </button>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Personalizados sob medida</span>
+      <h1>Você <span class="w w1">pensa</span>,<br>a gente <span class="w w2">faz!</span></h1>
+      <p class="lead">Troféus de acrílico, brindes corporativos, kits de presente e peças em MDF gravadas a laser. Cada peça é feita do jeito que você imaginou, que nem mágica.</p>
+      <div class="ctas">
+        <a class="btn btn-dark" href="#loja">Ver produtos</a>
+        <a class="btn btn-light" href="https://ig.me/m/quenemmagica" target="_blank" rel="noopener">Falar no Direct</a>
+      </div>
+      <div class="stats">
+        <div><b>12+</b>modelos no catálogo</div>
+        <div><b>100%</b>personalizável</div>
+        <div><b>B2B &amp; B2C</b>empresas e presentes</div>
+      </div>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <figure class="c1"><video src="assets/video/v03.mp4" poster="assets/img/v03.jpg" autoplay muted loop playsinline preload="metadata"></video></figure>
+      <figure class="c2"><video src="assets/video/v02.mp4" poster="assets/img/v02.jpg" autoplay muted loop playsinline preload="metadata"></video></figure>
+      <figure class="c3"><img src="assets/img/p12.jpg" alt=""></figure>
+      <img class="seal" src="assets/img/logo.png" alt="">
+    </div>
+  </div>
+</section>
+
+<div class="ribbon" aria-hidden="true"><div class="track" id="ribbon"></div></div>
+
+<section id="loja">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow">Loja</span><h2>Escolha, personalize, encante.</h2><p>Adicione os produtos à sua lista com o texto, nome ou logo que deseja. No final, enviamos tudo junto pelo Direct e você recebe o orçamento.</p></div>
+    </div>
+    <div class="tools">
+      <div class="chips" id="chips" role="group" aria-label="Filtrar por categoria"></div>
+      <label class="search"><span class="sr">Buscar produto</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="q" placeholder="Buscar produto…">
+      </label>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="kits">
+  <div class="wrap">
+    <div class="kits">
+      <span class="eyebrow" style="color:var(--amarelo)">Kits de presente</span>
+      <h2>Kits montados com carinho</h2>
+      <p>Combinações prontas para presentear clientes, equipes ou quem você ama. Todos com caixa e gravação personalizadas.</p>
+      <div class="kit-list" id="kitList"></div>
+    </div>
+  </div>
+</section>
+
+<section id="como">
+  <div class="wrap">
+    <div class="head"><div><span class="eyebrow">Como funciona</span><h2>Da ideia à peça pronta</h2></div></div>
+    <div class="steps">
+      <div class="step"><div class="n" style="background:var(--rosa)">1</div><h3>Você pensa</h3><p>Escolha um produto da loja ou conte sua ideia. Envie nome, frase, data ou logo da empresa.</p></div>
+      <div class="step"><div class="n" style="background:var(--roxo)">2</div><h3>A gente cria</h3><p>Montamos a arte e enviamos para sua aprovação antes de produzir. Sem surpresas.</p></div>
+      <div class="step"><div class="n" style="background:var(--verde)">3</div><h3>Que nem mágica</h3><p>Produzimos com corte e gravação a laser e entregamos sua peça pronta para encantar.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reels">
+  <div class="wrap">
+    <div class="head"><div><span class="eyebrow">Direto do Instagram</span><h2>Veja as peças em movimento</h2></div><a class="btn btn-light" href="https://www.instagram.com/quenemmagica/" target="_blank" rel="noopener">@quenemmagica</a></div>
+    <div class="reels" id="reelList"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta">
+      <h2>Tem uma ideia diferente?</h2>
+      <p>Se você consegue imaginar, a gente consegue fazer. Mande sua ideia e receba um orçamento sem compromisso.</p>
+      <a class="btn btn-light" href="https://ig.me/m/quenemmagica" target="_blank" rel="noopener">Enviar minha ideia</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="assets/img/logo.png" alt="" width="40" height="40" style="width:40px;height:40px">Que nem Mágica</a>
+    <p>© <span id="y"></span> Que nem Mágica · <a href="https://www.instagram.com/quenemmagica/" target="_blank" rel="noopener">Instagram</a></p>
+    <p>Site por <a href="https://infinityview360.com.br/" target="_blank" rel="noopener">Infinity View 360</a></p>
+  </div>
+</footer>
+
+<dialog id="pd" aria-labelledby="pdTitle">
+  <button class="close" id="pdClose" aria-label="Fechar">×</button>
+  <div class="pd">
+    <div class="vid" id="pdMedia"></div>
+    <form id="pdForm">
+      <span class="eyebrow" id="pdCat"></span>
+      <h3 id="pdTitle"></h3>
+      <p id="pdDesc" style="color:var(--muted)"></p>
+      <label>Texto / nome para personalizar<input name="txt" maxlength="120" placeholder="Ex.: Melhor Vendedor 2026 · Ana"></label>
+      <label>Observações<textarea name="obs" maxlength="400" placeholder="Cores, logo, data de entrega…"></textarea></label>
+      <div><span style="font-weight:600;font-size:.9rem">Quantidade</span>
+        <div class="qty"><button type="button" data-d="-1" aria-label="Diminuir">−</button><input name="qtd" type="number" min="1" max="9999" value="1" aria-label="Quantidade"><button type="button" data-d="1" aria-label="Aumentar">+</button></div>
+      </div>
+      <button class="btn btn-dark" type="submit">Adicionar ao orçamento</button>
+    </form>
+  </div>
+</dialog>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Lista de orçamento" aria-hidden="true">
+  <header><h3>Seu orçamento</h3><button class="x" id="closeCart" aria-label="Fechar">×</button></header>
+  <div class="items" id="items"></div>
+  <div class="foot">
+    <p>Ao enviar, copiamos sua lista e abrimos o Direct da @quenemmagica. É só colar e enviar.</p>
+    <button class="btn btn-dark" id="send">Enviar pelo Instagram</button>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const P=[
+ {id:"display-qr",n:"Display QR Code personalizado",c:"Corporativo",v:"v01",d:"Placa de mesa com QR Codes para Pix, Wi-Fi, cardápio e redes sociais, com a sua marca."},
+ {id:"luminaria-gamer",n:"Luminária Gamer LED",c:"Decoração",v:"v02",d:"Suporte de headset em acrílico com LED RGB e controle remoto, gravado com o nome ou nick."},
+ {id:"trofeu-acrilico",n:"Troféu de acrílico",c:"Troféus",v:"v03",d:"Troféus em acrílico colorido no formato da sua marca, para premiações e campanhas de vendas."},
+ {id:"caixa-mdf",n:"Caixa em MDF gravada",c:"Embalagens",v:"v04",d:"Estojos e caixas em MDF com gravação a laser do logo, ideais para kits e presentes premium."},
+ {id:"abridor",n:"Abridor de garrafa personalizado",c:"Bar & Bebidas",v:"v05",d:"Abridor em MDF ou acrílico no formato que você quiser. Brinde certeiro para eventos."},
+ {id:"peca-comemorativa",n:"Peça comemorativa em acrílico",c:"Troféus",v:"v06",d:"Esculturas e miniaturas em acrílico para homenagens, aniversários de empresa e eventos."},
+ {id:"kit-vinho",n:"Kit Vinho com saca-rolhas",c:"Kits",v:"v07",d:"Saca-rolhas premium em caixa personalizada com o seu logo. Presente elegante para clientes."},
+ {id:"trofeu-estrela",n:"Troféu Estrela espelhado",c:"Troféus",v:"v08",d:"Troféus em acrílico espelhado dourado com estrelas, nome do premiado e ano."},
+ {id:"canetas",n:"Canetas personalizadas",c:"Corporativo",v:"v09",d:"Canetas metálicas com gravação a laser. Consulte o catálogo completo de modelos."},
+ {id:"display-chocolate",n:"Display de presente com chocolates",c:"Kits",v:"v10",d:"Caixa em acrílico espelhado com chocolates finos, personalizada para datas especiais."},
+ {id:"lembrancinha",n:"Lembrancinhas em acrílico dourado",c:"Eventos",v:"v11",d:"Lembranças para casamentos, batizados e festas, com detalhes dourados e nomes gravados."},
+ {id:"kit-bar",n:"Kit Bar personalizado",c:"Bar & Bebidas",v:"p12",img:1,d:"Kit coqueteleira em base de bambu com peças gravadas com a sua marca. Um presente incrível."}
+];
+const KITS=[["Kit Queijo","var(--amarelo)"],["Kit Churrasco","var(--rosa)"],["Kit Vinho","#c7b5f0"],["Bar e Bebidas","var(--verde)"],["Novembro Azul","#8ec0ff"],["Acessórios","#ffd3a8"]];
+const IG="https://ig.me/m/quenemmagica";
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const poster=p=>`assets/img/${p.v}.jpg`, video=p=>p.img?null:`assets/video/${p.v}.mp4`;
+let cat="Todos", cart=JSON.parse(localStorage.getItem("qnm-cart")||"[]"), cur=null;
+
+$("#y").textContent=new Date().getFullYear();
+const words=["Troféus","Brindes corporativos","Kits de presente","Gravação a laser","Acrílico","MDF","Lembrancinhas","Você pensa, a gente faz!"];
+$("#ribbon").innerHTML=[...words,...words].map(w=>`<span>${w}</span>`).join("");
+$("#kitList").innerHTML=KITS.map(([n,bg])=>`<a class="kit" style="background:${bg}" href="${IG}" target="_blank" rel="noopener">${n}<small>Pedir pelo Direct →</small></a>`).join("");
+$("#reelList").innerHTML=P.filter(video).map(p=>`<button class="reel" data-id="${p.id}" aria-label="Ver vídeo: ${esc(p.n)}"><img src="${poster(p)}" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span></button>`).join("");
+
+const cats=["Todos",...new Set(P.map(p=>p.c))];
+$("#chips").innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}">${c}</button>`).join("");
+$("#chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.textContent;$("#chips").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));render()};
+$("#q").oninput=render;
+
+function render(){
+  const q=$("#q").value.trim().toLowerCase();
+  const list=P.filter(p=>(cat==="Todos"||p.c===cat)&&(p.n+" "+p.d+" "+p.c).toLowerCase().includes(q));
+  $("#grid").innerHTML=list.length?list.map(p=>`<article class="card" data-id="${p.id}">
+    <button class="media" data-open aria-label="Ver detalhes: ${esc(p.n)}"><span class="tag">${p.c}</span>${video(p)?'<span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>':""}
+      <img src="${poster(p)}" alt="${esc(p.n)}" loading="lazy">${video(p)?`<video muted loop playsinline preload="none" data-src="${video(p)}"></video>`:""}</button>
+    <div class="body"><h3>${p.n}</h3><p>${p.d}</p>
+      <div class="row"><span class="price">Sob orçamento<small>Personalizado para você</small></span><button class="add" data-open>Personalizar</button></div></div>
+  </article>`).join(""):`<p class="empty">Nenhum produto encontrado. Que tal <a href="${IG}" target="_blank" rel="noopener">pedir algo sob medida</a>?</p>`;
+}
+render();
+
+// Prévia em vídeo ao passar o mouse (só carrega o vídeo quando necessário)
+$("#grid").addEventListener("pointerover",e=>{const c=e.target.closest(".card");const v=c?.querySelector("video");if(!v||c.classList.contains("playing"))return;if(!v.src)v.src=v.dataset.src;v.play().then(()=>c.classList.add("playing")).catch(()=>{})});
+$("#grid").addEventListener("pointerout",e=>{const c=e.target.closest(".card");if(!c||c.contains(e.relatedTarget))return;c.classList.remove("playing");c.querySelector("video")?.pause()});
+$("#grid").addEventListener("click",e=>{if(e.target.closest("[data-open]"))open(e.target.closest(".card").dataset.id)});
+$("#reelList").addEventListener("click",e=>{const b=e.target.closest(".reel");if(b)open(b.dataset.id)});
+
+const dlg=$("#pd");
+function open(id){
+  cur=P.find(p=>p.id===id);
+  $("#pdTitle").textContent=cur.n;$("#pdCat").textContent=cur.c;$("#pdDesc").textContent=cur.d;
+  $("#pdMedia").innerHTML=video(cur)?`<video src="${video(cur)}" poster="${poster(cur)}" controls autoplay muted loop playsinline></video>`:`<img src="${poster(cur)}" alt="${esc(cur.n)}">`;
+  $("#pdForm").reset();dlg.showModal();
+}
+dlg.addEventListener("close",()=>{$("#pdMedia").innerHTML=""});
+$("#pdClose").onclick=()=>dlg.close();
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+$("#pdForm").addEventListener("click",e=>{const d=+e.target.dataset.d;if(!d)return;const i=$("#pdForm").qtd;i.value=Math.max(1,(+i.value||1)+d)});
+$("#pdForm").onsubmit=e=>{
+  e.preventDefault();const f=e.target;
+  cart.push({id:cur.id,txt:f.txt.value.trim(),obs:f.obs.value.trim(),qtd:Math.min(9999,Math.max(1,parseInt(f.qtd.value)||1))});
+  save();dlg.close();toast(`${cur.n} adicionado ✨`);
+};
+
+function save(){localStorage.setItem("qnm-cart",JSON.stringify(cart));drawCart()}
+function drawCart(){
+  $("#count").textContent=cart.reduce((s,i)=>s+i.qtd,0);
+  $("#items").innerHTML=cart.length?cart.map((i,k)=>{const p=P.find(x=>x.id===i.id);return p?`<div class="item"><img src="${poster(p)}" alt=""><div><b>${p.n}</b><small>Qtd: ${i.qtd}${i.txt?" · “"+esc(i.txt)+"”":""}</small>${i.obs?`<small>${esc(i.obs)}</small>`:""}</div><button class="rm" data-k="${k}">Remover</button></div>`:""}).join(""):`<p style="color:var(--muted);padding:20px 0">Sua lista está vazia. Escolha um produto na loja para começar.</p>`;
+  $("#send").disabled=!cart.length;
+}
+$("#items").onclick=e=>{const k=e.target.dataset.k;if(k!=null){cart.splice(+k,1);save()}};
+drawCart();
+
+const setCart=o=>{$("#drawer").classList.toggle("open",o);$("#shade").classList.toggle("open",o);$("#drawer").setAttribute("aria-hidden",!o);if(o)$("#closeCart").focus()};
+$("#openCart").onclick=()=>setCart(true);$("#closeCart").onclick=$("#shade").onclick=()=>setCart(false);
+addEventListener("keydown",e=>{if(e.key==="Escape")setCart(false)});
+
+$("#send").onclick=async()=>{
+  const msg="Olá, Que nem Mágica! Gostaria de um orçamento:\n\n"+cart.map((i,k)=>{const p=P.find(x=>x.id===i.id);return `${k+1}. ${p.n} — ${i.qtd} un.${i.txt?`\n   Personalização: ${i.txt}`:""}${i.obs?`\n   Obs.: ${i.obs}`:""}`}).join("\n")+"\n\nEnviado pelo site.";
+  try{await navigator.clipboard.writeText(msg);toast("Lista copiada! Cole no Direct 📋")}catch{prompt("Copie sua lista e cole no Direct:",msg)}
+  window.open(IG,"_blank","noopener");
+};
+
+let tt;function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("show"),2600)}
+</script>
+</body>
+</html>
