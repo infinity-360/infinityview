@@ -288,13 +288,14 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .serv .count{font:900 18px var(--display);letter-spacing:.2em}
 .cpe{margin-top:18px;color:rgba(11,10,8,.6);max-width:52ch}
 .clista{list-style:none;margin:clamp(30px,5vh,50px) 0 0;padding:0;border-top:1px solid rgba(11,10,8,.18)}
-.cl{display:grid;grid-template-columns:clamp(60px,8vw,118px) minmax(0,1fr) 110px 140px auto;align-items:center;gap:12px;min-height:clamp(76px,9vh,96px);border-bottom:1px solid rgba(11,10,8,.18);color:rgba(11,10,8,.26);cursor:pointer;transition:color .55s var(--ease)}
+.cl{display:grid;grid-template-columns:clamp(60px,8vw,118px) minmax(0,1fr) 160px auto;align-items:center;gap:12px;min-height:clamp(76px,9vh,96px);border-bottom:1px solid rgba(11,10,8,.18);color:rgba(11,10,8,.26);cursor:pointer;transition:color .55s var(--ease)}
 .cl.on{color:#0B0A08}
 .cl .n{font:600 clamp(30px,3.2vw,44px)/1 var(--display)}
 .cl .nm b{display:block;font:900 clamp(22px,2.2vw,30px)/1 var(--display);text-transform:uppercase;letter-spacing:.01em}
 .cl .nm small{display:block;margin-top:5px;font-size:14px;line-height:1.4}
 .cl .t{justify-self:end;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-.cl .p{justify-self:end;font:900 clamp(26px,2.6vw,36px)/1 var(--display)}
+.cl .p{justify-self:end;text-align:right;font:900 clamp(26px,2.6vw,36px)/1 var(--display)}
+.cl .p small{display:block;margin-bottom:4px;font:600 10px/1 var(--body);letter-spacing:.14em;text-transform:uppercase}
 .cl .ag{justify-self:end;min-height:42px;padding:0 18px;border-radius:999px;box-shadow:inset 0 0 0 1.5px currentColor;display:inline-flex;align-items:center;font:700 12px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;transition:background .3s,color .3s}
 .cl.on .ag{background:#0B0A08;color:var(--gold);box-shadow:none}
 .cferr{position:absolute;left:0;top:0;z-index:3;width:clamp(150px,17vw,240px);aspect-ratio:1;pointer-events:none;will-change:transform}
@@ -677,9 +678,8 @@ footer .bottom{margin-top:0;margin-top:50px;padding-top:24px;border-top:1px soli
         <div class="range-row"><output id="freqOut" for="freq">3</output><input type="range" id="freq" min="1" max="8" value="3" aria-label="Visitas por mês"></div>
         <label>O que você costuma fazer?</label>
         <div class="seg" role="group" aria-label="Tipo de serviço">
-          <button type="button" data-k="corte" aria-pressed="false">Corte</button>
-          <button type="button" data-k="barba" aria-pressed="false">Barba</button>
-          <button type="button" data-k="combo" aria-pressed="true">Corte + Barba</button>
+          <button type="button" data-k="corte" aria-pressed="false">Cabelo</button>
+          <button type="button" data-k="combo" aria-pressed="true">Cabelo + Barba</button>
         </div>
       </div>
       <div class="result">
@@ -938,23 +938,32 @@ const CONFIG = {
   // Horários: [abre, fecha] por dia (0 = domingo). null = fechado
   horarios: [null, ["09:00","20:00"], ["09:00","20:00"], ["09:00","20:00"], ["09:00","20:00"], ["09:00","20:00"], ["08:00","17:00"]],
   slotMin: 40,
+  // Valores do CashBarber (cashbarber.com.br/hudsonbarbeariaa), conferidos em 10/12/2026
   planos: [
-    { id:"corte", nome:"Corte Club", preco:89.90, desc:"Para quem mantém o cabelo sempre alinhado.", itens:["Cortes ilimitados no mês","Agendamento prioritário pelo app","Lavagem inclusa"], tag:"Cabelo" },
-    { id:"barba", nome:"Barba Club", preco:79.90, desc:"Barba desenhada, hidratada e na régua.", itens:["Barbas ilimitadas no mês","Toalha quente e navalha","Hidratação de barba"], tag:"Barba" },
-    { id:"combo", nome:"Hudson Black", preco:149.90, desc:"Corte e barba sem limite. O plano completo.", itens:["Cortes e barbas ilimitados","Sobrancelha inclusa","Prioridade na agenda","Bebida cortesia no lounge"], tag:"Mais escolhido", feat:true },
-    { id:"premium", nome:"Hudson Premium", preco:199.90, desc:"Tudo do Black e cuidados extras com a pele.", itens:["Tudo do plano Hudson Black","1 limpeza de pele por mês","Pigmentação ou hidratação capilar","Dia do noivo com desconto"], tag:"Completo" }
+    { id:"corte", nome:"Hudson Club Cabelo", preco:99.90, desc:"Cabelo sempre alinhado, qualquer dia da semana.", itens:["Cabelo e pezinho inclusos","Segunda a sábado","10% off em serviços extras e produtos","Agenda liberada com 7 dias de antecedência"], tag:"Cabelo" },
+    { id:"combo", nome:"Hudson Club Cabelo e Barba", preco:179.90, desc:"Cabelo e barba sem se preocupar. O plano completo.", itens:["Cabelo, barba e pezinho inclusos","Barba só na máquina inclusa","Segunda a sábado","10% off em serviços extras e produtos"], tag:"Mais escolhido", feat:true },
+    { id:"week", nome:"Hudson Club Week Cabelo", preco:79.90, desc:"Para quem pode vir no começo da semana.", itens:["Cabelo e pezinho","Segunda, terça ou quarta","10% off em serviços extras e produtos","Agenda liberada com 7 dias de antecedência"], tag:"Seg a qua" },
+    { id:"weekcombo", nome:"Hudson Club Week Cabelo e Barba", preco:139.90, desc:"Cabelo e barba no começo da semana, pagando menos.", itens:["Cabelo, barba e pezinho","Segunda, terça ou quarta","10% off em serviços extras e produtos","Agenda liberada com 7 dias de antecedência"], tag:"Seg a qua" }
   ],
-  avulso: { corte:50, barba:40, combo:85 },
+  avulso: { corte:55, combo:105 },
   servicos: [
-    { n:"Corte", f:"maquina", d:"Máquina e tesoura, com acabamento na navalha.", p:"R$ 50", t:"40 min", img:"g-corte2.jpg" },
-    { n:"Barba", f:"navalha", d:"Toalha quente, desenho e navalha.", p:"R$ 40", t:"30 min", img:"g-barba1.jpg" },
-    { n:"Corte + Barba", f:"aparador", d:"O combo completo em uma visita.", p:"R$ 85", t:"70 min", img:"g-barba2.jpg" },
-    { n:"Sobrancelha", f:"pente", d:"Limpeza e alinhamento na navalha.", p:"R$ 20", t:"10 min", img:"g-corte1.jpg" },
-    { n:"Limpeza de pele", f:"pincel", d:"Remove impurezas e cravos. Pele renovada.", p:"R$ 70", t:"40 min", img:"g-pele.jpg" },
-    { n:"Depilação", f:"pincel", d:"Nariz e orelha com cera, rápido e prático.", p:"R$ 20", t:"10 min", img:"g-pb.jpg" },
-    { n:"Área Kids", f:"tesoura", d:"Corte infantil com carrinho e diversão.", p:"R$ 45", t:"30 min", img:"g-kids.jpg" },
-    { n:"Pigmentação", f:"pincel", d:"Preenche falhas na barba e no cabelo.", p:"R$ 30", t:"20 min", img:"g-corte3.jpg" },
-    { n:"Dia do Noivo", f:"tesoura", d:"Pacote exclusivo para o grande dia.", p:"Consulte", t:"Pacote", img:"g-terno.jpg" }
+    { n:"Cabelo", f:"maquina", d:"Máquina e tesoura, com acabamento na navalha.", p:"R$ 55" },
+    { n:"Barba", f:"navalha", d:"Toalha quente, desenho e navalha.", p:"R$ 50" },
+    { n:"Barba só na máquina", f:"aparador", d:"Barba aparada na máquina, rápida e alinhada.", p:"R$ 25" },
+    { n:"Pezinho", f:"aparador", d:"Nuca e contorno alinhados entre um corte e outro.", p:"R$ 25" },
+    { n:"Bigode", f:"navalha", d:"Bigode aparado e desenhado.", p:"R$ 10" },
+    { n:"Sobrancelha na navalha", f:"navalha", d:"Limpeza e alinhamento na navalha.", p:"R$ 20" },
+    { n:"Corte Área Kids", f:"tesoura", d:"Corte infantil com carrinho e diversão.", p:"R$ 60" },
+    { n:"Penteado", f:"pente", d:"Finalização para sair pronto para o evento.", p:"R$ 20" },
+    { n:"Limpeza de pele", f:"pincel", d:"Remove impurezas e cravos. Pele renovada.", p:"R$ 40" },
+    { n:"Relaxamento capilar", f:"pente", d:"Reduz o volume e facilita o penteado.", p:"R$ 40" },
+    { n:"Selagem", f:"pente", d:"Alinha os fios e tira o frizz.", p:"R$ 100", de:1 },
+    { n:"Hidratação cabelo", f:"pincel", d:"Repõe a hidratação dos fios.", p:"R$ 20", de:1 },
+    { n:"Hidratação barba", f:"pincel", d:"Barba macia e sem coceira.", p:"R$ 20", de:1 },
+    { n:"Camuflagem cabelo", f:"pincel", d:"Disfarça os fios brancos com naturalidade.", p:"R$ 30", de:1 },
+    { n:"Camuflagem barba", f:"pincel", d:"Disfarça os fios brancos da barba.", p:"R$ 20", de:1 },
+    { n:"Limpeza de nariz", f:"pincel", d:"Remoção dos pelos com cera, rápida e prática.", p:"R$ 20" },
+    { n:"Limpeza de orelha", f:"pincel", d:"Remoção dos pelos com cera, rápida e prática.", p:"R$ 20" }
   ],
   faq: [
     ["Como funciona a barbearia por assinatura?","Você paga um valor fixo por mês e pode usar os serviços do seu plano quantas vezes quiser, sempre com horário agendado."],
@@ -1127,7 +1136,7 @@ $("#cards").innerHTML=CONFIG.planos.map(p=>{const [r,c]=p.preco.toFixed(2).split
   return `<article class="card${p.feat?" feat":""}" data-tilt><span class="pill">${p.tag}</span><h3>${p.nome}</h3><p class="desc">${p.desc}</p>
   <div class="price"><small>R$</small><b>${r}</b><em>,${c}</em><span>/mês</span></div>
   <ul>${p.itens.map(i=>`<li>${ICON_CHECK}<span>${i}</span></li>`).join("")}</ul>
-  <button type="button" class="btn wide" data-plan="${p.id}">Assinar ${p.nome}</button></article>`}).join("");
+  <button type="button" class="btn wide" data-plan="${p.id}">Assinar este plano</button></article>`}).join("");
 $("#dots").innerHTML=CONFIG.planos.map((_,i)=>`<i class="${i===0?"on":""}"></i>`).join("");
 $("#cards").addEventListener("scroll",e=>{const el=e.target,i=Math.round(el.scrollLeft/(el.scrollWidth-el.clientWidth||1)*(CONFIG.planos.length-1));$$("#dots i").forEach((d,k)=>d.classList.toggle("on",k===i))},{passive:true});
 if(fine)$$("[data-tilt]").forEach(c=>{c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
@@ -1148,7 +1157,7 @@ calc();
 
 /* ---------- Serviços ---------- */
 const S=CONFIG.servicos;
-$("#clista").innerHTML=S.map((s,i)=>`<li class="cl" data-f="${s.f}" data-s="${s.n}" tabindex="0"><span class="n">#${i}</span><span class="nm"><b>${s.n}</b><small>${s.d}</small></span><span class="t">${s.t}</span><span class="p">${s.p}</span><span class="ag">Agendar</span></li>`).join("");
+$("#clista").innerHTML=S.map((s,i)=>`<li class="cl" data-f="${s.f}" data-s="${s.n}" tabindex="0"><span class="n">#${i}</span><span class="nm"><b>${s.n}</b><small>${s.d}</small></span><span class="p">${s.de?"<small>a partir de</small>":""}${s.p}</span><span class="ag">Agendar</span></li>`).join("");
 $("#svcCount").textContent=`${S.length} serviços`;
 /* a linha acende (pelo mouse ou pelo meio da tela) e a ferramenta dela segue o cursor */
 (()=>{const sec=$("#servicos"),rows=$$(".cl"),box=$("#cferr"),imgs={};
@@ -1184,8 +1193,8 @@ if(fine){$$(".drow").forEach(r=>{r.addEventListener("pointerenter",()=>{$("#dpre
   addEventListener("pointermove",e=>{dprev.style.left=e.clientX+120+"px";dprev.style.top=e.clientY+"px"},{passive:true})}
 
 /* ---------- Agendamento ---------- */
-const B={svc:"Corte",day:null,time:null};
-const bSvc=["Corte","Barba","Corte + Barba","Sobrancelha","Limpeza de pele","Área Kids","Pigmentação","Depilação"];
+const B={svc:"Cabelo",day:null,time:null};
+const bSvc=["Cabelo","Barba","Barba só na máquina","Pezinho","Sobrancelha na navalha","Corte Área Kids","Limpeza de pele","Hidratação cabelo","Camuflagem cabelo","Selagem"];
 $("#bSvc").innerHTML=bSvc.map(s=>`<button type="button" class="chip" aria-pressed="${s===B.svc}">${s}</button>`).join("");
 $$("#bSvc .chip").forEach(c=>c.addEventListener("click",()=>{B.svc=c.textContent;$$("#bSvc .chip").forEach(x=>x.setAttribute("aria-pressed",x===c));bUpdate()}));
 const toMin=s=>{const [h,m]=s.split(":").map(Number);return h*60+m}, fmt=m=>`${String(Math.floor(m/60)).padStart(2,"0")}:${String(m%60).padStart(2,"0")}`;
