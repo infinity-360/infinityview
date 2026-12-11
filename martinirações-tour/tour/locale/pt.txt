@@ -1,0 +1,39 @@
+#: locale=pt
+
+## Action
+
+### URL
+LinkBehaviour_73E96798_671F_6AA9_41D8_EA1175D4BA7E.source = https://chat.whatsapp.com/L8pLCSXb4xIA1DwEwcShDI
+LinkBehaviour_737433F0_671F_6A7A_41AF_E90300959623.source = https://wa.me/5544999225263
+LinkBehaviour_73D93B1E_6719_5BA6_41B6_376F7C596A1A.source = https://www.instagram.com/racoesmartini/
+
+## Media
+
+### Title
+panorama_6C4D7AB9_6729_BAEB_41D2_2A24ECB8D565.label = 01-fachada
+panorama_6DDB4FD2_6729_5AB9_41D8_7E71D4528AD2.label = 02-entrada
+panorama_6DD99DD3_6729_7EBF_41BC_E414201C6096.label = 03-recepcao
+panorama_6DD998B2_6729_66FE_41B9_F0CB36E77BA2.label = 04-racao-granel
+panorama_6DDA6233_672A_A5FF_41B1_0C8045F3D7CB.label = 05-racoes-pacote
+panorama_6DDA9CE4_672A_BE9A_41CE_AF527BFE7A16.label = 06-acessorios
+panorama_6DDA65EE_672A_AE69_41CB_322CF06E5B03.label = 07-camas-coleiras
+panorama_6DDA8E13_672A_DDBF_41B8_B9E76417CA6F.label = 08-aves-utilidades
+panorama_6DDAB653_672A_EDBF_41D2_BF11BC7FB7FF.label = 09-medicamentos
+
+## Skin
+
+### Image
+Image_754564CA_6719_6EA9_41C7_74D164B07A05.url = skin/Image_754564CA_6719_6EA9_41C7_74D164B07A05_pt.png
+
+### Label
+Label_73E88797_671F_6AA7_41D7_B6E2201AFE74.text = Grupo de Ofertas
+Label_741E6590_671B_EEBA_41D7_9BAB6900C0B1.text = Instagram @racoesmartini
+Label_737A53EC_671F_6A6A_41B3_59E9E50D634D.text = WhatsApp: Fazer Pedido
+
+## Tour
+
+### Description
+tour.description = Passeie pela Disk Rações Martini em Sarandi-PR. Pedidos: WhatsApp (44) 99922-5263
+
+### Title
+tour.name = Rações Martini - Tour Virtual 360
