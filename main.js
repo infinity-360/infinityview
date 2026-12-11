@@ -1,5 +1,5 @@
 const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
-const WHATS = "5544999750719", TOUR = "https://lucastows360.github.io/tour360restaurantefazbem/";
+const WHATS = "5544999750719", TOUR = "https://infinity-360.github.io/hudson-barbearia-360/";
 const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches, mouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
 const criar = (tag, props) => Object.assign(document.createElement(tag), props);
 
@@ -29,7 +29,7 @@ const abrir = (el, vertical) => { palco.replaceChildren(el); modal.classList.tog
 modal.addEventListener("close", () => palco.replaceChildren());
 $(".fecha", modal).onclick = () => modal.close();
 modal.onclick = e => e.target === modal && modal.close();
-$("#abreTour").onclick = () => abrir(criar("iframe", { src: TOUR, title: "Tour 360° do Restaurante Faz Bem", allow: "fullscreen; gyroscope; accelerometer; xr-spatial-tracking" }), false);
+$("#abreTour").onclick = () => abrir(criar("iframe", { src: TOUR, title: "Tour 360° da Hudson Barbearia", allow: "fullscreen; gyroscope; accelerometer; xr-spatial-tracking" }), false);
 
 $$(".filme").forEach(b => {
   let previa;
