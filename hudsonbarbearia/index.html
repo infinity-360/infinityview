@@ -58,6 +58,16 @@ section{position:relative}
 .btn.dark{--bg:var(--ink);--fg:var(--paper)}
 .btn.dark::after{background:var(--coal)}
 .btn svg{width:18px;height:18px;flex:none}
+.btn .lb{position:relative;display:inline-block;overflow:hidden;line-height:1.25;vertical-align:middle}
+.btn .lb>span{display:inline-block;transition:transform .5s var(--ease)}
+.btn .lb::after{content:attr(data-t);position:absolute;left:0;top:100%;transition:transform .5s var(--ease)}
+.btn:hover .lb>span,.btn:hover .lb::after{transform:translateY(-100%)}
+.btn.ar{padding-right:8px}
+.btn .arc{width:38px;height:38px;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;flex:none;transition:transform .5s var(--ease),background .3s}
+.btn.ghost .arc{background:var(--paper);color:#0B0A08}
+.btn .arc svg{width:16px;height:16px}
+.btn:hover .arc{transform:rotate(45deg)}
+.btn:active{transform:scale(.97)}
 .btn.wide{width:100%}
 
 /* ---------- Preloader ---------- */
@@ -270,28 +280,31 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 
 /* ---------- Serviços (scroll horizontal) ---------- */
 .serv{background:var(--paper);color:#0B0A08}
-.serv .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,4vh,40px)}
-.serv .top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
-.serv .top>div{min-width:0}
 .serv .eyebrow{color:#0B0A08}
 .serv .h2 .outline{-webkit-text-stroke-color:#0B0A08}
+.serv{padding:clamp(80px,12vh,140px) 0;overflow:clip}
+.serv .top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.serv .top>div{min-width:0}
 .serv .count{font:900 18px var(--display);letter-spacing:.2em}
-.htrack{display:flex;gap:18px;padding-left:var(--gutter);padding-right:var(--gutter-r);will-change:transform;width:max-content}
-.svc{position:relative;width:clamp(250px,24vw,330px);flex:none;border-radius:24px;overflow:hidden;background:#0B0A08;color:var(--paper);aspect-ratio:3/4.1;max-height:62svh}
-.svc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease);filter:saturate(1.05)}
-.svc:hover img{transform:scale(1.08)}
-.svc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,8,0) 30%,rgba(11,10,8,.95) 92%)}
-.svc .in{position:absolute;left:0;right:0;bottom:0;padding:20px;z-index:1}
-.svc h3{font-size:34px}
-.svc p{font-size:13.5px;color:rgba(244,239,228,.78);margin:6px 0 14px}
-.svc .meta{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.svc .meta b{font:900 30px var(--display);color:var(--gold)}
-.svc .meta span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-.svc .no{position:absolute;top:16px;right:18px;z-index:1;font:900 20px var(--display);color:var(--gold)}
-.svc.txt{background:var(--gold);color:#0B0A08;display:flex;flex-direction:column;justify-content:space-between;padding:26px}
-.svc.txt::after{display:none}
-.svc.txt h3{font-size:46px}
-.svc.txt p{color:rgba(11,10,8,.75);font-size:15px}
+.cpe{margin-top:18px;color:rgba(11,10,8,.6);max-width:52ch}
+.clista{list-style:none;margin:clamp(30px,5vh,50px) 0 0;padding:0;border-top:1px solid rgba(11,10,8,.18)}
+.cl{display:grid;grid-template-columns:clamp(60px,8vw,118px) minmax(0,1fr) 110px 140px auto;align-items:center;gap:12px;min-height:clamp(76px,9vh,96px);border-bottom:1px solid rgba(11,10,8,.18);color:rgba(11,10,8,.26);cursor:pointer;transition:color .55s var(--ease)}
+.cl.on{color:#0B0A08}
+.cl .n{font:600 clamp(30px,3.2vw,44px)/1 var(--display)}
+.cl .nm b{display:block;font:900 clamp(22px,2.2vw,30px)/1 var(--display);text-transform:uppercase;letter-spacing:.01em}
+.cl .nm small{display:block;margin-top:5px;font-size:14px;line-height:1.4}
+.cl .t{justify-self:end;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.cl .p{justify-self:end;font:900 clamp(26px,2.6vw,36px)/1 var(--display)}
+.cl .ag{justify-self:end;min-height:42px;padding:0 18px;border-radius:999px;box-shadow:inset 0 0 0 1.5px currentColor;display:inline-flex;align-items:center;font:700 12px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;transition:background .3s,color .3s}
+.cl.on .ag{background:#0B0A08;color:var(--gold);box-shadow:none}
+.cferr{position:absolute;left:0;top:0;z-index:3;width:clamp(150px,17vw,240px);aspect-ratio:1;pointer-events:none;will-change:transform}
+.cferr img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;filter:drop-shadow(0 24px 22px rgba(0,0,0,.28));transition:opacity .35s,transform .7s cubic-bezier(.3,1.6,.5,1);transform:scale(.55) rotate(22deg)}
+.cferr img.on{opacity:1;transform:none}
+@media (max-width:760px){
+  .cl{grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"n nm p" "n nm ag";row-gap:8px;padding:16px 0}
+  .cl .n{grid-area:n;font-size:24px;align-self:start}.cl .nm{grid-area:nm}.cl .t{display:none}.cl .p{grid-area:p;font-size:24px}.cl .ag{grid-area:ag;min-height:40px}
+  .cl .nm b{font-size:20px}.cl .nm small{font-size:13px}
+  .cferr{width:56px}}
 
 /* ---------- Espaço (vídeo expandindo) ---------- */
 .espaco{height:300vh;background:var(--ink)}
@@ -463,13 +476,17 @@ details p{padding:0 0 22px;color:var(--mute);max-width:62ch}
 .final .btn.ghost{--bg:transparent;--fg:#0B0A08;box-shadow:inset 0 0 0 1.5px #0B0A08}
 .final .btn.ghost::after{background:#0B0A08}
 .final .btn.ghost:hover{color:var(--gold)}
-footer{padding:60px 0 calc(40px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--steel)}
+footer{padding:60px 0 calc(110px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--steel)}
 footer .grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
 footer .grid>*{min-width:0}
 footer h4{margin:0 0 14px;font:600 12px var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 footer a:hover{color:var(--gold)}
-footer .bottom{margin-top:50px;padding-top:24px;border-top:1px solid var(--steel);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+footer .mark{margin-top:60px;font:900 clamp(90px,22vw,330px)/.78 var(--display);text-align:center;letter-spacing:.01em;background:linear-gradient(180deg,rgba(244,239,228,.16),rgba(244,239,228,0) 85%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none;pointer-events:none}
+footer .dev{display:inline-flex;align-items:center;gap:12px;color:var(--mute);transition:opacity .3s}
+footer .dev img{height:34px;width:auto}
+footer .dev:hover{color:var(--paper)}
+footer .bottom{margin-top:0;margin-top:50px;padding-top:24px;border-top:1px solid var(--steel);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
 @media (max-width:860px){footer .grid{grid-template-columns:1fr 1fr}}
 @media (max-width:480px){footer .grid{grid-template-columns:1fr}}
 
@@ -677,16 +694,18 @@ footer .bottom{margin-top:50px;padding-top:24px;border-top:1px solid var(--steel
 
 <!-- SERVIÇOS (horizontal) -->
 <section class="serv" id="servicos">
-  <div class="stick">
-    <div class="wrap top">
+  <div class="wrap">
+    <div class="top">
       <div>
         <span class="eyebrow">Serviços avulsos</span>
-        <h2 class="h2" style="margin-top:14px">Tudo para <span class="outline">o seu visual</span></h2>
+        <h2 class="h2" style="margin-top:14px">Todo serviço <span class="outline">tem um número</span></h2>
       </div>
-      <div class="count" id="svcCount">01 / 10</div>
+      <div class="count" id="svcCount"></div>
     </div>
-    <div class="htrack" id="htrack"></div>
+    <p class="cpe">Valores avulsos para quem ainda não é assinante. Assinantes usam os serviços do plano sem custo extra.</p>
+    <ol class="clista" id="clista"></ol>
   </div>
+  <div class="cferr" id="cferr" aria-hidden="true"></div>
 </section>
 
 <div class="marq alt" data-speed="-1"><div class="track"></div></div>
@@ -850,7 +869,8 @@ footer .bottom{margin-top:50px;padding-top:24px;border-top:1px solid var(--steel
       <div><h4>Contato</h4><ul><li><a id="fWa" href="#" target="_blank" rel="noopener">(43) 99937-7178</a></li><li><a href="https://www.instagram.com/hudsonbarbearia_" target="_blank" rel="noopener">@hudsonbarbearia_</a></li><li><a href="https://linktr.ee/hudsonbarbearia" target="_blank" rel="noopener">Linktree</a></li></ul></div>
       <div><h4>Endereço</h4><ul><li>Av. Jaboti, 1971</li><li>Jardim Menegazzo</li><li>Apucarana-PR</li></ul></div>
     </div>
-    <div class="bottom"><span>© <span id="yr">2026</span> Hudson Barbearia · Apucarana-PR</span><a href="https://googletour360.com.br" target="_blank" rel="noopener">Site e tour virtual por GoogleTour360</a></div>
+    <div class="mark" aria-hidden="true">HUDSON</div>
+    <div class="bottom"><span>© <span id="yr">2026</span> Hudson Barbearia · Apucarana-PR</span><a class="dev" href="https://infinityview360.com.br" target="_blank" rel="noopener">Desenvolvido por: <img src="infinity360.png" alt="Infinity 360" width="181" height="34" loading="lazy"></a></div>
   </div>
 </footer>
 
@@ -926,15 +946,15 @@ const CONFIG = {
   ],
   avulso: { corte:50, barba:40, combo:85 },
   servicos: [
-    { n:"Corte", d:"Máquina e tesoura, com acabamento na navalha.", p:"R$ 50", t:"40 min", img:"g-corte2.jpg" },
-    { n:"Barba", d:"Toalha quente, desenho e navalha.", p:"R$ 40", t:"30 min", img:"g-barba1.jpg" },
-    { n:"Corte + Barba", d:"O combo completo em uma visita.", p:"R$ 85", t:"70 min", img:"g-barba2.jpg" },
-    { n:"Sobrancelha", d:"Limpeza e alinhamento na navalha.", p:"R$ 20", t:"10 min", img:"g-corte1.jpg" },
-    { n:"Limpeza de pele", d:"Remove impurezas e cravos. Pele renovada.", p:"R$ 70", t:"40 min", img:"g-pele.jpg" },
-    { n:"Depilação", d:"Nariz e orelha com cera, rápido e prático.", p:"R$ 20", t:"10 min", img:"g-pb.jpg" },
-    { n:"Área Kids", d:"Corte infantil com carrinho e diversão.", p:"R$ 45", t:"30 min", img:"g-kids.jpg" },
-    { n:"Pigmentação", d:"Preenche falhas na barba e no cabelo.", p:"R$ 30", t:"20 min", img:"g-corte3.jpg" },
-    { n:"Dia do Noivo", d:"Pacote exclusivo para o grande dia.", p:"Consulte", t:"Pacote", img:"g-terno.jpg" }
+    { n:"Corte", f:"maquina", d:"Máquina e tesoura, com acabamento na navalha.", p:"R$ 50", t:"40 min", img:"g-corte2.jpg" },
+    { n:"Barba", f:"navalha", d:"Toalha quente, desenho e navalha.", p:"R$ 40", t:"30 min", img:"g-barba1.jpg" },
+    { n:"Corte + Barba", f:"aparador", d:"O combo completo em uma visita.", p:"R$ 85", t:"70 min", img:"g-barba2.jpg" },
+    { n:"Sobrancelha", f:"pente", d:"Limpeza e alinhamento na navalha.", p:"R$ 20", t:"10 min", img:"g-corte1.jpg" },
+    { n:"Limpeza de pele", f:"pincel", d:"Remove impurezas e cravos. Pele renovada.", p:"R$ 70", t:"40 min", img:"g-pele.jpg" },
+    { n:"Depilação", f:"pincel", d:"Nariz e orelha com cera, rápido e prático.", p:"R$ 20", t:"10 min", img:"g-pb.jpg" },
+    { n:"Área Kids", f:"tesoura", d:"Corte infantil com carrinho e diversão.", p:"R$ 45", t:"30 min", img:"g-kids.jpg" },
+    { n:"Pigmentação", f:"pincel", d:"Preenche falhas na barba e no cabelo.", p:"R$ 30", t:"20 min", img:"g-corte3.jpg" },
+    { n:"Dia do Noivo", f:"tesoura", d:"Pacote exclusivo para o grande dia.", p:"Consulte", t:"Pacote", img:"g-terno.jpg" }
   ],
   faq: [
     ["Como funciona a barbearia por assinatura?","Você paga um valor fixo por mês e pode usar os serviços do seu plano quantas vezes quiser, sempre com horário agendado."],
@@ -956,6 +976,12 @@ const fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
 const ICON_CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg>';
 const MUST='<svg viewBox="0 0 64 24" fill="currentColor"><path d="M32 9C28 3 20 1 14 5 10 8 8 13 2 12c4 7 15 9 23 4 3-2 5-5 7-6 2 1 4 4 7 6 8 5 19 3 23-4-6 1-8-4-12-7-6-4-14-2-18 4Z"/></svg>';
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),3800)}
+
+/* Botões em pílula: o rótulo sobe e a cópia entra por baixo; seta num círculo que gira no hover */
+const ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>';
+function pill(b){if(b.dataset.pill||b.closest(".mbar"))return;b.dataset.pill=1;
+  [...b.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim()).forEach(n=>{const t=n.textContent.trim(),w=document.createElement("span");w.className="lb";w.dataset.t=t;w.innerHTML=`<span>${t}</span>`;n.replaceWith(w)});
+  if(!b.querySelector("svg")&&b.querySelector(".lb")&&!b.classList.contains("wide")){b.insertAdjacentHTML("beforeend",`<span class="arc" aria-hidden="true">${ARROW}</span>`);b.classList.add("ar")}}
 
 /* Links globais */
 const waHello=wa("Olá, Hudson! Vim pelo site e gostaria de mais informações.");
@@ -1122,9 +1148,28 @@ calc();
 
 /* ---------- Serviços ---------- */
 const S=CONFIG.servicos;
-$("#htrack").innerHTML=`<article class="svc txt"><h3>Escolha.<br>Agende.<br>Saia novo.</h3><p>Valores avulsos para quem ainda não é assinante. Assinantes usam os serviços do plano sem custo extra.</p><a href="#agendar" class="btn dark">Agendar agora</a></article>`+
-  S.map((s,i)=>`<article class="svc"><img src="${s.img}" alt="${s.n} na Hudson Barbearia" loading="lazy"><span class="no">${String(i+1).padStart(2,"0")}</span><div class="in"><h3>${s.n}</h3><p>${s.d}</p><div class="meta"><b>${s.p}</b><span>${s.t}</span></div></div></article>`).join("");
+$("#clista").innerHTML=S.map((s,i)=>`<li class="cl" data-f="${s.f}" data-s="${s.n}" tabindex="0"><span class="n">#${i}</span><span class="nm"><b>${s.n}</b><small>${s.d}</small></span><span class="t">${s.t}</span><span class="p">${s.p}</span><span class="ag">Agendar</span></li>`).join("");
 $("#svcCount").textContent=`${S.length} serviços`;
+/* a linha acende (pelo mouse ou pelo meio da tela) e a ferramenta dela segue o cursor */
+(()=>{const sec=$("#servicos"),rows=$$(".cl"),box=$("#cferr"),imgs={};
+  [...new Set(S.map(s=>s.f))].forEach(f=>{const i=new Image();i.src=`ferramentas/${f}.webp`;i.alt="";box.append(i);imgs[f]=i});
+  let on=-1,inside=false,vis=false;const pos={x:0,y:0,r:0},m={x:0,y:0};
+  const light=i=>{if(i===on)return;on=i;rows.forEach((r,k)=>r.classList.toggle("on",k===i));Object.entries(imgs).forEach(([f,im])=>im.classList.toggle("on",f===rows[i].dataset.f))};
+  const byScroll=()=>{if(inside||!vis)return;const mid=innerHeight*.52;let best=0,d=1e9;rows.forEach((r,i)=>{const b=r.getBoundingClientRect(),x=Math.abs(b.top+b.height/2-mid);if(x<d){d=x;best=i}});light(best)};
+  sec.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const b=sec.getBoundingClientRect();m.x=e.clientX-b.left;m.y=e.clientY-b.top;const o=e.target.closest(".cl");inside=!!o;if(o)light(rows.indexOf(o))});
+  sec.addEventListener("pointerleave",()=>{inside=false;byScroll()});
+  rows.forEach((r,i)=>{r.addEventListener("focusin",()=>light(i));
+    const go=()=>{const c=$$("#bSvc .chip").find(c=>c.textContent===r.dataset.s);if(c)c.click();$("#agendar").scrollIntoView({behavior:reduce?"auto":"smooth"})};
+    r.addEventListener("click",go);r.addEventListener("keydown",e=>{if(e.key==="Enter")go()})});
+  addEventListener("scroll",byScroll,{passive:true});
+  new IntersectionObserver(([e])=>{vis=e.isIntersecting;byScroll()}).observe(sec);
+  (function tick(){requestAnimationFrame(tick);if(!vis||on<0)return;const s=box.offsetWidth,mob=innerWidth<=760;let tx,ty;
+    if(inside){tx=m.x+24;ty=m.y-s*.62}else{const b=rows[on].getBoundingClientRect(),bs=sec.getBoundingClientRect();
+      if(mob){tx=b.left-bs.left-4;ty=b.top-bs.top+b.height-s-10}else{tx=b.left-bs.left+b.width*.56;ty=b.top-bs.top+b.height/2-s*.55}}
+    const vx=(tx-pos.x)*.16;pos.x+=vx;pos.y+=(ty-pos.y)*.16;pos.r+=(clamp(vx*(mob?.3:.9),-22,22)-pos.r)*.12;
+    box.style.transform=`translate3d(${pos.x.toFixed(1)}px,${pos.y.toFixed(1)}px,0) rotate(${pos.r.toFixed(2)}deg)`})()})();
+
+$$(".btn").forEach(b=>{if(!["cGo","sNext","sBack"].includes(b.id)&&!b.classList.contains("desk"))pill(b)});
 
 /* ---------- Galeria ---------- */
 const G=[["g-noite.jpg","Fachada à noite"],["g-corte2.jpg","Corte"],["g-obra.jpg","Diário de obra"],["g-barba2.jpg","Barba"],["g-equipe.jpg","Equipe"],["g-kids.jpg","Área Kids"],["g-barba1.jpg","Navalha"],["g-patrao.jpg","Bastidores"],["g-corte1.jpg","Atendimento"],["g-pb.jpg","Cadeira Hudson"],["g-pele.jpg","Limpeza de pele"],["g-corte3.jpg","Fim de tarde"]];
@@ -1253,11 +1298,8 @@ if(fine){const cur=$("#cur"),dot=$("#curdot");let mx=innerWidth/2,my=innerHeight
    MOTOR DE SCROLL (um único rAF)
    ========================================================= */
 const prog=(el)=>{const r=el.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-innerHeight),0,1)};
-const nav=$("#nav"),mbar=$("#mbar"),ritual=$("#ritual"),serv=$("#servicos"),htrack=$("#htrack"),esp=$("#espaco"),vcard=$("#vcard");
+const nav=$("#nav"),mbar=$("#mbar"),ritual=$("#ritual"),esp=$("#espaco"),vcard=$("#vcard");
 let lastY=scrollY,vel=0,last=performance.now();
-function sizeServ(){const extra=Math.max(0,htrack.scrollWidth-innerWidth);serv.style.height=`calc(100vh + ${extra}px)`;serv._extra=extra}
-addEventListener("resize",sizeServ);addEventListener("load",sizeServ);sizeServ();
-$$("#htrack img").forEach(i=>i.addEventListener("load",sizeServ));
 
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;const y=scrollY,dy=y-lastY;lastY=y;vel=lerp(vel,dy,.12);
   // progresso e nav
@@ -1278,8 +1320,6 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;const y=scrol
     if(f!==curF){curF=f;draw(f)}$("#barbaBar").style.transform=`scaleX(${p})`;
     let si=0;STEPS.forEach((s,i)=>{if(f>=s.f)si=i});setStep(si);
     $("#bgword").style.transform=`translate(${-p*60}%,-50%)`}
-  // serviços horizontal
-  const sr=serv.getBoundingClientRect();if(sr.top<innerHeight&&sr.bottom>0){const p=prog(serv);htrack.style.transform=`translateX(${-p*(serv._extra||0)}px)`}
   // espaço
   const er=esp.getBoundingClientRect();if(er.top<innerHeight&&er.bottom>0){const p=prog(esp),e=1-Math.pow(1-clamp(p/.55,0,1),3);
     const s=lerp(.42,1,e),rot=lerp(-7,0,e),rad=lerp(40,0,e);vcard.style.transform=`scale(${s}) rotate(${rot}deg)`;vcard.style.borderRadius=rad/s+"px";
