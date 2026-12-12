@@ -1,0 +1,57 @@
+[
+  {
+    "id": "01-fachada",
+    "titulo": "Fachada",
+    "img": "assets/tour/01-fachada.jpg"
+  },
+  {
+    "id": "02-fachada-lateral",
+    "titulo": "Fachada lateral",
+    "img": "assets/tour/02-fachada-lateral.jpg"
+  },
+  {
+    "id": "03-esquina",
+    "titulo": "Esquina",
+    "img": "assets/tour/03-esquina.jpg"
+  },
+  {
+    "id": "04-esquina-ao-entardecer",
+    "titulo": "Esquina ao entardecer",
+    "img": "assets/tour/04-esquina-ao-entardecer.jpg"
+  },
+  {
+    "id": "05-vista-da-rua",
+    "titulo": "Vista da rua",
+    "img": "assets/tour/05-vista-da-rua.jpg"
+  },
+  {
+    "id": "06-balcao-e-varanda",
+    "titulo": "Balcão e varanda",
+    "img": "assets/tour/06-balcao-e-varanda.jpg"
+  },
+  {
+    "id": "07-varanda-a-noite",
+    "titulo": "Varanda à noite",
+    "img": "assets/tour/07-varanda-a-noite.jpg"
+  },
+  {
+    "id": "08-salao",
+    "titulo": "Salão",
+    "img": "assets/tour/08-salao.jpg"
+  },
+  {
+    "id": "09-salao-a-noite",
+    "titulo": "Salão à noite",
+    "img": "assets/tour/09-salao-a-noite.jpg"
+  },
+  {
+    "id": "10-salao-e-espaco-kids",
+    "titulo": "Salão e espaço kids",
+    "img": "assets/tour/10-salao-e-espaco-kids.jpg"
+  },
+  {
+    "id": "11-espaco-kids",
+    "titulo": "Espaço kids",
+    "img": "assets/tour/11-espaco-kids.jpg"
+  }
+]
