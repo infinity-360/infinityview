@@ -12,17 +12,15 @@
   <script>
     (function () {
       var d = document.documentElement;
+      // a animação do logo liga antes de qualquer arquivo (a interface nasce escondida); sem o JS em 4 s, tudo aparece
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('abertura-on');
-      // a abertura toca sempre do topo (o navegador não devolve a rolagem antiga no recarregamento)
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-      // se o JS não subir em 4 s, a abertura cai e a página aparece normal
       setTimeout(function () { if (!window.__aberturaViva) { d.classList.remove('abertura-on'); d.classList.add('abertura-fim'); } }, 4000);
     })();
   </script>
-  <style>html{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;background:#070707}html:not(.assentou) *,html:not(.assentou) :before,html:not(.assentou) :after{transition:none!important}body{background:#070707;margin:0}.abertura-on body{overflow:hidden}html:not(.js-pronto) .cardapio{margin-top:0!important}.abertura-on .nav,.abertura-on [data-ui],.abertura-on .hero__p{opacity:0}.abertura-on .hero__cabelo{opacity:1}.hero__cabelo{opacity:0;background:#070707 50%/cover no-repeat;position:absolute;inset:0}.abertura-on .hero__cabelo{background-image:url(img/cabelo.webp)}</style>
-  <link rel="preload" href="./img/cabelo.webp" as="image" fetchpriority="high">
-  <script type="module" crossorigin src="./assets/index-Dz9sLQ7T.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CWQ9e8e2.css">
+  <style>html{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;background:#070707}html:not(.assentou) *,html:not(.assentou) :before,html:not(.assentou) :after{transition:none!important}body{background:#070707;margin:0}.abertura-on body{overflow:hidden}.abertura-on .nav,.abertura-on [data-ui],.abertura-on [data-logo]{opacity:0}</style>
+  <script type="module" crossorigin src="./assets/index-DRSUi90q.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BQcAEDdb.css">
 </head>
 <body>
   <a class="pular-conteudo" href="#cardapio">Pular para os serviços</a>
@@ -58,40 +56,28 @@
   </svg>
 
   <main id="topo">
-    <!-- HERO: abre como a tela da abertura (cabelo + pente passando) e assenta na coroa da França sob o foco -->
-    <section class="hero" data-cena aria-labelledby="hero-titulo">
-      <div class="hero__fixo">
-        <div class="hero__cabelo" aria-hidden="true"></div>
-        <div class="hero__foco" aria-hidden="true"></div>
-        <svg class="hero__trilha" aria-hidden="true"></svg>
-        <img class="hero__pente" src="./img/ferramentas/pente.webp" alt="" aria-hidden="true" decoding="async">
-
-        <h1 class="hero__nome" id="hero-titulo">
-          <span class="hero__frase" data-ui>
-            <span class="hero__frase-leve">21 anos em Apucarana.</span>
-            <span class="hero__frase-forte">Corte, barba e kids na</span>
-          </span>
-          <span class="hero__p hero__p--1" data-t="barbearia">barbearia</span>
-          <span class="hero__p hero__p--2" data-t="frança">frança</span>
+    <!-- HERO: só o logo da casa, montado por uma animação (argolas, coroa, faixa, BARBEARIA, FRANÇA) e a interface -->
+    <section class="hero" aria-labelledby="hero-titulo">
+      <div class="hero__brilho" aria-hidden="true"></div>
+      <div class="hero__logo">
+        <svg class="logo__coroa" viewBox="0 0 48 20" aria-hidden="true" data-logo>
+          <g class="logo__corpo" fill="currentColor"><path d="M8.6 17 6.4 6.9l8.5 6.2L24 5.2l9.1 7.9 8.5-6.2L39.4 17z"/></g>
+          <rect class="logo__faixa" x="8" y="17.6" width="32" height="2.2" rx="1.1" fill="currentColor"/>
+          <g class="logo__argolas" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="4.4" r="2.4"/><circle cx="24" cy="2.6" r="2.2"/><circle cx="42" cy="4.4" r="2.4"/></g>
+        </svg>
+        <h1 class="logo__nome" id="hero-titulo">
+          <span class="logo__barbearia" data-logo>Barbearia</span>
+          <span class="logo__franca" data-logo>França</span>
         </h1>
-        <div class="hero__gl hero__coroa" aria-hidden="true"><svg viewBox="0 0 48 20"><use href="#marca"/></svg></div>
-
-        <p class="hero__status mono" data-ui><span class="ponto" aria-hidden="true"></span><span data-status>Aberto agora · próxima cadeira 14:40</span></p>
-        <div class="hero__base" data-ui>
-          <p class="hero__texto">Tradição de 21 anos na Vila Feliz, do primeiro corte do seu filho à sua barba de sábado. <strong>Agende pelo site, pelo app ou no WhatsApp.</strong></p>
-          <div class="hero__botoes">
-            <button class="botao botao--claro botao--seta" type="button" data-agendar>Agendar cadeira</button>
-            <a class="botao botao--linha" href="#clube">França Club</a>
-          </div>
-          <p class="hero__nota mono"><span aria-hidden="true">★★★★★</span> 4,9 · 395 avaliações no Google</p>
+        <p class="hero__lema mono" data-ui>21 anos em Apucarana · corte, barba e kids</p>
+      </div>
+      <div class="hero__base" data-ui>
+        <p class="hero__status mono"><span class="ponto" aria-hidden="true"></span><span data-status>Aberto agora</span></p>
+        <div class="hero__botoes">
+          <button class="botao botao--claro botao--seta" type="button" data-agendar>Agendar cadeira</button>
+          <a class="botao botao--linha" href="#clube">França Club</a>
         </div>
-
-        <div class="abertura__ui" aria-hidden="true">
-          <p class="abertura__canto abertura__canto--se mono">Barbearia França · Apucarana</p>
-          <button class="abertura__pular mono" type="button" tabindex="-1">Pular →</button>
-          <p class="abertura__canto abertura__canto--ie mono">Corte · barba · kids</p>
-          <p class="abertura__canto abertura__canto--id mono">Pente <b data-contador>#8</b></p>
-        </div>
+        <p class="hero__nota mono"><span aria-hidden="true">★★★★★</span> 4,9 · 395 avaliações no Google</p>
       </div>
     </section>
 
@@ -469,6 +455,6 @@
       </footer>
     </aside>
   </div>
-
+
 </body>
 </html>
