@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Barbearia França · Apucarana</title>
+  <meta name="description" content="Barbearia França: 21 anos em Apucarana. Corte, barba e kids na Vila Feliz. França Club a partir de R$ 59,90. Agende pelo site, pelo app CashBarber ou no WhatsApp.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="./marca.svg" type="image/svg+xml">
+  <!-- primeira pintura: nunca a página crua. A abertura liga aqui, antes de qualquer arquivo, com o CSS crítico dela
+       inline (fundo preto, textura de cabelo, nome escondido até a fonte chegar); a folha do site vem em <link> -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('abertura-on');
+      // a abertura toca sempre do topo (o navegador não devolve a rolagem antiga no recarregamento)
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      // se o JS não subir em 4 s, a abertura cai e a página aparece normal
+      setTimeout(function () { if (!window.__aberturaViva) { d.classList.remove('abertura-on'); d.classList.add('abertura-fim'); } }, 4000);
+    })();
+  </script>
+  <style>html{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;background:#070707}html:not(.assentou) *,html:not(.assentou) :before,html:not(.assentou) :after{transition:none!important}body{background:#070707;margin:0}.abertura-on body{overflow:hidden}html:not(.js-pronto) .cardapio{margin-top:0!important}.abertura-on .nav,.abertura-on [data-ui],.abertura-on .hero__p{opacity:0}.abertura-on .hero__cabelo{opacity:1}.hero__cabelo{opacity:0;background:#070707 50%/cover no-repeat;position:absolute;inset:0}.abertura-on .hero__cabelo{background-image:url(img/cabelo.webp)}</style>
+  <link rel="preload" href="./img/cabelo.webp" as="image" fetchpriority="high">
+  <script type="module" crossorigin src="./assets/index-Dz9sLQ7T.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CWQ9e8e2.css">
+</head>
+<body>
+  <a class="pular-conteudo" href="#cardapio">Pular para os serviços</a>
+  <a class="whats-flutuante" href="https://wa.me/5543991533905?text=Ol%C3%A1%2C%20Fran%C3%A7a!%20Vim%20pelo%20site%20e%20quero%20agendar." target="_blank" rel="noopener" aria-label="Falar com a Barbearia França no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#whats"/></svg></a>
+
+  <header class="nav" data-tema="escuro">
+    <a class="nav__logo" href="#topo" aria-label="Barbearia França, voltar ao início">
+      <svg class="marca" viewBox="0 0 48 20" aria-hidden="true"><use href="#marca"/></svg>
+      <span>França</span>
+    </a>
+    <nav class="nav__links" aria-label="Seções">
+      <a href="#cardapio">Serviços</a>
+      <a href="#clube">França Club</a>
+      <a href="#agendar">Agendar</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#endereco">Endereço</a>
+    </nav>
+    <button class="botao botao--claro botao--seta nav__cta" type="button" data-agendar>Agendar</button>
+  </header>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- a marca: a coroa da França (as três pontas terminam em argolas, como as da tesoura do logo) -->
+      <symbol id="marca" viewBox="0 0 48 20">
+        <g fill="currentColor"><path d="M8.6 17 6.4 6.9l8.5 6.2L24 5.2l9.1 7.9 8.5-6.2L39.4 17z"/><rect x="8" y="17.6" width="32" height="2.2" rx="1.1"/></g>
+        <g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="4.4" r="2.4"/><circle cx="24" cy="2.6" r="2.2"/><circle cx="42" cy="4.4" r="2.4"/></g>
+      </symbol>
+      <symbol id="whats" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+      <symbol id="seta" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="mais" viewBox="0 0 16 16"><path d="M8 2.5v11M2.5 8h11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+      <symbol id="tesoura" viewBox="0 0 24 48"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M10.5 30L13 3.5M13.5 30L11 3.5"/><circle cx="7.5" cy="37.5" r="4.6"/><circle cx="16.5" cy="37.5" r="4.6"/><path d="M10.6 33.2l1.4-3.2 1.4 3.2"/></g></symbol>
+    </defs>
+  </svg>
+
+  <main id="topo">
+    <!-- HERO: abre como a tela da abertura (cabelo + pente passando) e assenta na coroa da França sob o foco -->
+    <section class="hero" data-cena aria-labelledby="hero-titulo">
+      <div class="hero__fixo">
+        <div class="hero__cabelo" aria-hidden="true"></div>
+        <div class="hero__foco" aria-hidden="true"></div>
+        <svg class="hero__trilha" aria-hidden="true"></svg>
+        <img class="hero__pente" src="./img/ferramentas/pente.webp" alt="" aria-hidden="true" decoding="async">
+
+        <h1 class="hero__nome" id="hero-titulo">
+          <span class="hero__frase" data-ui>
+            <span class="hero__frase-leve">21 anos em Apucarana.</span>
+            <span class="hero__frase-forte">Corte, barba e kids na</span>
+          </span>
+          <span class="hero__p hero__p--1" data-t="barbearia">barbearia</span>
+          <span class="hero__p hero__p--2" data-t="frança">frança</span>
+        </h1>
+        <div class="hero__gl hero__coroa" aria-hidden="true"><svg viewBox="0 0 48 20"><use href="#marca"/></svg></div>
+
+        <p class="hero__status mono" data-ui><span class="ponto" aria-hidden="true"></span><span data-status>Aberto agora · próxima cadeira 14:40</span></p>
+        <div class="hero__base" data-ui>
+          <p class="hero__texto">Tradição de 21 anos na Vila Feliz, do primeiro corte do seu filho à sua barba de sábado. <strong>Agende pelo site, pelo app ou no WhatsApp.</strong></p>
+          <div class="hero__botoes">
+            <button class="botao botao--claro botao--seta" type="button" data-agendar>Agendar cadeira</button>
+            <a class="botao botao--linha" href="#clube">França Club</a>
+          </div>
+          <p class="hero__nota mono"><span aria-hidden="true">★★★★★</span> 4,9 · 395 avaliações no Google</p>
+        </div>
+
+        <div class="abertura__ui" aria-hidden="true">
+          <p class="abertura__canto abertura__canto--se mono">Barbearia França · Apucarana</p>
+          <button class="abertura__pular mono" type="button" tabindex="-1">Pular →</button>
+          <p class="abertura__canto abertura__canto--ie mono">Corte · barba · kids</p>
+          <p class="abertura__canto abertura__canto--id mono">Pente <b data-contador>#8</b></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- #0 O CARDÁPIO: serviços numerados como os pentes da máquina; a ferramenta do serviço segue o cursor -->
+    <section class="cardapio secao secao--clara" id="cardapio" aria-labelledby="cardapio-titulo">
+      <div class="secao__miolo">
+        <p class="rotulo mono">#0 · Cardápio</p>
+        <h2 class="titulo" id="cardapio-titulo" data-titulo><span class="leve">Todo corte</span> <span class="forte">tem um número.</span></h2>
+        <p class="secao__texto">Preço avulso, sem surpresa na cadeira. Quem é do França Club corta quantas vezes quiser no mês.</p>
+        <!-- PREÇOS AVULSOS PROVISÓRIOS: confirmar com a barbearia. A calculadora do clube lê estes valores (data-calc). -->
+        <ol class="cardapio__lista" data-lista>
+          <li class="linha" data-servico="0" data-ferramenta="maquina" data-calc="corte">
+            <span class="linha__num">#0</span>
+            <span class="linha__nome"><strong>Corte</strong><small>máquina, tesoura ou degradê, do jeito que você pedir</small></span>
+            <span class="linha__tempo mono">40 min</span>
+            <span class="linha__preco">R$ 50</span>
+            <button class="pilula" type="button" data-agendar="0">Agendar</button>
+          </li>
+          <li class="linha" data-servico="1" data-ferramenta="navalha" data-calc="barba">
+            <span class="linha__num">#1</span>
+            <span class="linha__nome"><strong>Barba</strong><small>desenho, navalha e acabamento</small></span>
+            <span class="linha__tempo mono">30 min</span>
+            <span class="linha__preco">R$ 40</span>
+            <button class="pilula" type="button" data-agendar="1">Agendar</button>
+          </li>
+          <li class="linha" data-servico="2" data-ferramenta="aparador" data-calc="combo">
+            <span class="linha__num">#2</span>
+            <span class="linha__nome"><strong>Corte e barba</strong><small>os dois na mesma cadeira</small></span>
+            <span class="linha__tempo mono">70 min</span>
+            <span class="linha__preco">R$ 85</span>
+            <button class="pilula" type="button" data-agendar="2">Agendar</button>
+          </li>
+          <li class="linha" data-servico="3" data-ferramenta="tesoura">
+            <span class="linha__num">#3</span>
+            <span class="linha__nome"><strong>Corte kids</strong><small>com paciência: tem cliente que corta aqui desde 1 ano de idade</small></span>
+            <span class="linha__tempo mono">40 min</span>
+            <span class="linha__preco">R$ 45</span>
+            <button class="pilula" type="button" data-agendar="3">Agendar</button>
+          </li>
+          <li class="linha" data-servico="4" data-ferramenta="pente">
+            <span class="linha__num">#4</span>
+            <span class="linha__nome"><strong>Sobrancelha</strong><small>alinhada na navalha, sem exagero</small></span>
+            <span class="linha__tempo mono">10 min</span>
+            <span class="linha__preco">R$ 15</span>
+            <button class="pilula" type="button" data-agendar="4">Agendar</button>
+          </li>
+        </ol>
+        <p class="cardapio__pe mono">Assinante do França Club tem 10% nos extras: sobrancelha, orelha e nariz</p>
+      </div>
+      <div class="cardapio__ferramenta" aria-hidden="true"></div>
+    </section>
+
+    <!-- #1 POR QUE AGENDAR: a frase no meio; relógio, pomada e borrifador giram em volta e trocam o dado de baixo -->
+    <section class="manifesto secao--clara" id="porque" data-cena aria-labelledby="manifesto-titulo">
+      <div class="manifesto__fixo">
+        <p class="rotulo mono manifesto__rotulo">#1 · Por que agendar aqui</p>
+        <canvas class="manifesto__gl manifesto__gl--fundo" aria-hidden="true"></canvas>
+        <h2 class="manifesto__frase" id="manifesto-titulo" data-titulo>
+          <span class="leve">Ninguém merece mandar direct à meia-noite por</span>
+          <span class="forte">um horário às 14h.</span>
+        </h2>
+        <canvas class="manifesto__gl manifesto__gl--frente"></canvas>
+        <div class="manifesto__pilula" aria-live="polite">
+          <span class="manifesto__grande" data-fato-grande>−1 dia</span>
+          <span class="manifesto__legenda mono" data-fato-legenda>lembrete no WhatsApp na véspera</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- #2 AS CADEIRAS: quatro espelhos com luminária; o escolhido abre e acende -->
+    <section class="espelhos secao secao--escura" id="espelhos" data-cena aria-labelledby="espelhos-titulo">
+      <div class="espelhos__fixo">
+        <div class="secao__miolo">
+          <p class="rotulo mono">#2 · As cadeiras</p>
+          <h2 class="titulo" id="espelhos-titulo" data-titulo><span class="leve">Quatro cadeiras.</span> <span class="forte">Escolha a sua.</span></h2>
+          <p class="secao__texto">Cada barbeiro tem a própria bancada e a própria agenda. Escolha um espelho para acender a luz.</p>
+          <div class="espelhos__fila" role="tablist" aria-label="Barbeiros">
+            <button class="espelho is-ativo" type="button" role="tab" aria-selected="true" data-barbeiro="0">
+              <span class="espelho__luminaria" aria-hidden="true"><i></i></span>
+              <span class="espelho__vidro"><img src="./img/espelho-1.webp" alt="Barbeiro da cadeira 1 trabalhando, visto pelo espelho" loading="lazy" decoding="async"></span>
+              <span class="espelho__info"><span class="espelho__num">#1</span><span class="espelho__nome">Cadeira 1</span><span class="espelho__extra mono">Corte · barba · kids</span></span>
+            </button>
+            <button class="espelho" type="button" role="tab" aria-selected="false" data-barbeiro="1">
+              <span class="espelho__luminaria" aria-hidden="true"><i></i></span>
+              <span class="espelho__vidro"><img src="./img/espelho-2.webp" alt="Barbeiro da cadeira 2 trabalhando, visto pelo espelho" loading="lazy" decoding="async"></span>
+              <span class="espelho__info"><span class="espelho__num">#2</span><span class="espelho__nome">Cadeira 2</span><span class="espelho__extra mono">Corte · barba · kids</span></span>
+            </button>
+            <button class="espelho" type="button" role="tab" aria-selected="false" data-barbeiro="2">
+              <span class="espelho__luminaria" aria-hidden="true"><i></i></span>
+              <span class="espelho__vidro"><img src="./img/espelho-3.webp" alt="Barbeiro da cadeira 3 trabalhando, visto pelo espelho" loading="lazy" decoding="async"></span>
+              <span class="espelho__info"><span class="espelho__num">#3</span><span class="espelho__nome">Cadeira 3</span><span class="espelho__extra mono">Corte · barba · kids</span></span>
+            </button>
+            <button class="espelho" type="button" role="tab" aria-selected="false" data-barbeiro="3">
+              <span class="espelho__luminaria" aria-hidden="true"><i></i></span>
+              <span class="espelho__vidro"><img src="./img/espelho-4.webp" alt="Barbeiro da cadeira 4 trabalhando, visto pelo espelho" loading="lazy" decoding="async"></span>
+              <span class="espelho__info"><span class="espelho__num">#4</span><span class="espelho__nome">Cadeira 4</span><span class="espelho__extra mono">Corte · barba · kids</span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORTES: filtro por barbeiro; a foto vira de costas no hover (no toque, no toque) -->
+    <section class="cortes secao secao--escura" id="cortes" aria-labelledby="cortes-titulo">
+      <div class="secao__miolo">
+        <h2 class="sr" id="cortes-titulo">Cortes da casa</h2>
+        <div class="filtros" role="group" aria-label="Filtrar cortes por barbeiro">
+          <button class="filtro is-ativo" type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+          <button class="filtro" type="button" data-filtro="0" aria-pressed="false">Cadeira 1</button>
+          <button class="filtro" type="button" data-filtro="1" aria-pressed="false">Cadeira 2</button>
+          <button class="filtro" type="button" data-filtro="2" aria-pressed="false">Cadeira 3</button>
+          <button class="filtro" type="button" data-filtro="3" aria-pressed="false">Cadeira 4</button>
+        </div>
+        <ul class="cortes__grade">
+          <li class="corte" data-barbeiro="0">
+            <button class="corte__foto" type="button" aria-label="Ver o degradê com risca de costas">
+              <img class="corte__frente" src="./img/cortes/corte-1-frente.webp" alt="Degradê com risca, de frente" loading="lazy" decoding="async">
+              <img class="corte__costas" src="./img/cortes/corte-1-costas.webp" alt="" loading="lazy" decoding="async">
+              <span class="corte__dica mono">Ver de costas</span>
+            </button>
+            <div class="corte__pe"><h3>Degradê com risca</h3><button class="corte__agendar mono" type="button" data-agendar="0" data-com="0">Agendar este corte</button></div>
+          </li>
+          <li class="corte" data-barbeiro="1">
+            <button class="corte__foto" type="button" aria-label="Ver o cacheado disfarçado de costas">
+              <img class="corte__frente" src="./img/cortes/corte-2-frente.webp" alt="Cacheado com disfarçado, de frente" loading="lazy" decoding="async">
+              <img class="corte__costas" src="./img/cortes/corte-2-costas.webp" alt="" loading="lazy" decoding="async">
+              <span class="corte__dica mono">Ver de costas</span>
+            </button>
+            <div class="corte__pe"><h3>Cacheado disfarçado</h3><button class="corte__agendar mono" type="button" data-agendar="0" data-com="1">Agendar este corte</button></div>
+          </li>
+          <li class="corte" data-barbeiro="0">
+            <button class="corte__foto" type="button" aria-label="Ver a franja texturizada de costas">
+              <img class="corte__frente" src="./img/cortes/corte-3-frente.webp" alt="Franja texturizada, de frente" loading="lazy" decoding="async">
+              <img class="corte__costas" src="./img/cortes/corte-3-costas.webp" alt="" loading="lazy" decoding="async">
+              <span class="corte__dica mono">Ver de costas</span>
+            </button>
+            <div class="corte__pe"><h3>Franja texturizada</h3><button class="corte__agendar mono" type="button" data-agendar="0" data-com="0">Agendar este corte</button></div>
+          </li>
+          <li class="corte" data-barbeiro="2">
+            <button class="corte__foto" type="button" aria-label="Ver o social com risca de costas">
+              <img class="corte__frente" src="./img/cortes/corte-4-frente.webp" alt="Social com risca lateral, de frente" loading="lazy" decoding="async">
+              <img class="corte__costas" src="./img/cortes/corte-4-costas.webp" alt="" loading="lazy" decoding="async">
+              <span class="corte__dica mono">Ver de costas</span>
+            </button>
+            <div class="corte__pe"><h3>Social com risca</h3><button class="corte__agendar mono" type="button" data-agendar="0" data-com="2">Agendar este corte</button></div>
+          </li>
+          <li class="corte" data-barbeiro="3">
+            <button class="corte__foto" type="button" aria-label="Ver a máquina com contorno de costas">
+              <img class="corte__frente" src="./img/cortes/corte-5-frente.webp" alt="Máquina com contorno e barba, de frente" loading="lazy" decoding="async">
+              <img class="corte__costas" src="./img/cortes/corte-5-costas.webp" alt="" loading="lazy" decoding="async">
+              <span class="corte__dica mono">Ver de costas</span>
+            </button>
+            <div class="corte__pe"><h3>Máquina e barba</h3><button class="corte__agendar mono" type="button" data-agendar="2" data-com="3">Agendar este corte</button></div>
+          </li>
+          <li class="corte" data-barbeiro="2">
+            <button class="corte__foto" type="button" aria-label="Ver o topete solto de costas">
+              <img class="corte__frente" src="./img/cortes/corte-6-frente.webp" alt="Topete solto, de frente" loading="lazy" decoding="async">
+              <img class="corte__costas" src="./img/cortes/corte-6-costas.webp" alt="" loading="lazy" decoding="async">
+              <span class="corte__dica mono">Ver de costas</span>
+            </button>
+            <div class="corte__pe"><h3>Topete solto</h3><button class="corte__agendar mono" type="button" data-agendar="0" data-com="2">Agendar este corte</button></div>
+          </li>
+          <li class="corte" data-barbeiro="1">
+            <button class="corte__foto" type="button" aria-label="Ver o degradê com desenho de costas">
+              <img class="corte__frente" src="./img/cortes/corte-7-frente.webp" alt="Degradê com desenho na lateral, de frente" loading="lazy" decoding="async">
+              <img class="corte__costas" src="./img/cortes/corte-7-costas.webp" alt="" loading="lazy" decoding="async">
+              <span class="corte__dica mono">Ver de costas</span>
+            </button>
+            <div class="corte__pe"><h3>Degradê com desenho</h3><button class="corte__agendar mono" type="button" data-agendar="0" data-com="1">Agendar este corte</button></div>
+          </li>
+          <li class="corte" data-barbeiro="3">
+            <button class="corte__foto" type="button" aria-label="Ver a barba cheia de costas">
+              <img class="corte__frente" src="./img/cortes/corte-8-frente.webp" alt="Barba cheia desenhada com degradê baixo, de frente" loading="lazy" decoding="async">
+              <img class="corte__costas" src="./img/cortes/corte-8-costas.webp" alt="" loading="lazy" decoding="async">
+              <span class="corte__dica mono">Ver de costas</span>
+            </button>
+            <div class="corte__pe"><h3>Barba cheia</h3><button class="corte__agendar mono" type="button" data-agendar="2" data-com="3">Agendar este corte</button></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- #3 FRANÇA CLUB: planos do CashBarber em leque (base e Premium em cada card) e a calculadora de economia -->
+    <section class="clube secao secao--clara" id="clube" aria-labelledby="clube-titulo">
+      <div class="secao__miolo">
+        <p class="rotulo mono">#3 · França Club</p>
+        <h2 class="titulo" id="clube-titulo" data-titulo><span class="leve">Assine e corte</span> <span class="forte">quantas vezes quiser.</span></h2>
+        <p class="secao__texto">Um valor fixo por mês, sem limite de visitas. Plano de segunda a quinta, ou Premium para vir até sábado. Contratação pelo app CashBarber.</p>
+        <div class="clube__leque">
+          <article class="plano plano--a">
+            <h3 class="plano__nome mono">Cabelo</h3>
+            <p class="plano__preco"><span>R$ 99,90</span><small>/mês</small></p>
+            <p class="plano__premium mono">Premium · seg a sáb · <b>R$ 119,90</b></p>
+            <ul class="plano__itens"><li>Cortes ilimitados de segunda a quinta</li><li>10% de desconto nos produtos</li><li>10% nos extras: sobrancelha, orelha e nariz</li></ul>
+            <a class="botao botao--linha botao--pequeno" href="https://cashbarber.com.br/barbeariafranca/inicio/plano" target="_blank" rel="noopener">Assinar</a>
+          </article>
+          <article class="plano plano--b">
+            <span class="plano__selo mono">O completo</span>
+            <h3 class="plano__nome mono">Cabelo e barba</h3>
+            <p class="plano__preco"><span>R$ 179,90</span><small>/mês</small></p>
+            <p class="plano__premium mono">Premium · seg a sáb · <b>R$ 199,90</b></p>
+            <ul class="plano__itens"><li>Cortes e barbas ilimitados de segunda a quinta</li><li>10% de desconto nos produtos</li><li>10% nos extras: sobrancelha, orelha e nariz</li></ul>
+            <a class="botao botao--claro botao--seta" href="https://cashbarber.com.br/barbeariafranca/inicio/plano" target="_blank" rel="noopener">Entrar no clube</a>
+          </article>
+          <article class="plano plano--c">
+            <h3 class="plano__nome mono">Barba</h3>
+            <p class="plano__preco"><span>R$ 119,90</span><small>/mês</small></p>
+            <p class="plano__premium mono">Premium · seg a sáb · <b>R$ 142,90</b></p>
+            <ul class="plano__itens"><li>Barbas ilimitadas de segunda a quinta</li><li>10% de desconto nos produtos</li><li>10% nos extras: sobrancelha, orelha e nariz</li></ul>
+            <a class="botao botao--linha botao--pequeno" href="https://cashbarber.com.br/barbeariafranca/inicio/plano" target="_blank" rel="noopener">Assinar</a>
+          </article>
+        </div>
+        <p class="clube__estudante"><span class="mono">Estudante</span> <strong>Cabelo por R$ 59,90/mês.</strong> <a href="https://cashbarber.com.br/barbeariafranca/inicio/plano" target="_blank" rel="noopener">Ver regras no app →</a></p>
+        <p class="clube__nota mono">Valores do app CashBarber. Vagas limitadas por plano; regras de uso confirmadas na assinatura.</p>
+
+        <div class="calc">
+          <div class="calc__entrada">
+            <p class="rotulo mono">Calculadora</p>
+            <h3 class="calc__titulo"><span class="leve">Quanto você</span> <span class="forte">economiza?</span></h3>
+            <label class="calc__rotulo mono" for="freq">Quantas vezes por mês você vem à barbearia?</label>
+            <div class="calc__faixa"><output id="freqOut" for="freq">3</output><input type="range" id="freq" min="1" max="8" value="3" aria-label="Visitas por mês"></div>
+            <p class="calc__rotulo mono" id="calc-tipo">O que você costuma fazer?</p>
+            <div class="calc__seg" role="group" aria-labelledby="calc-tipo" data-tipo>
+              <button type="button" data-k="corte" aria-pressed="false">Corte</button>
+              <button type="button" data-k="barba" aria-pressed="false">Barba</button>
+              <button type="button" data-k="combo" aria-pressed="true">Corte + barba</button>
+            </div>
+            <p class="calc__rotulo mono" id="calc-dias">Em que dias você vem?</p>
+            <div class="calc__seg" role="group" aria-labelledby="calc-dias" data-dias>
+              <button type="button" data-k="semana" aria-pressed="true">Seg a qui</button>
+              <button type="button" data-k="premium" aria-pressed="false">Também sex e sáb</button>
+            </div>
+          </div>
+          <div class="calc__resultado" aria-live="polite">
+            <div class="calc__linha"><span>Pagando avulso</span><s data-c="av">R$ 0,00</s></div>
+            <div class="calc__linha"><span>Com o plano <b data-c="nome">Cabelo e Barba</b></span><b data-c="pl">R$ 0,00</b></div>
+            <div class="calc__grande"><span class="mono" data-c="lbl">Economia por mês</span><b data-c="eco">R$ 0,00</b><small data-c="ano"></small></div>
+            <a class="botao botao--claro botao--seta calc__ir" data-c="ir" href="https://cashbarber.com.br/barbeariafranca/inicio/plano" target="_blank" rel="noopener">Assinar o clube</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- #4 A BANCADA: o que o barbeiro usou, em pedestal sob o foco -->
+    <section class="loja secao secao--escura" id="loja" aria-labelledby="loja-titulo">
+      <div class="secao__miolo">
+        <p class="rotulo mono">#4 · A bancada</p>
+        <h2 class="titulo" id="loja-titulo" data-titulo><span class="leve">O que seu barbeiro</span> <span class="forte">usou em você.</span></h2>
+        <p class="secao__texto">Pomada, óleo e o que mais o seu barbeiro usar: leve na hora do corte. Quem é do França Club tem 10% de desconto.</p>
+        <ul class="loja__grade">
+          <li class="produto"><div class="produto__foto"><img src="./img/produtos/pomada.webp" alt="Lata de pomada num pedestal preto" loading="lazy" decoding="async"></div><div class="produto__pe"><h3>Pomadas</h3><span class="produto__det mono">fixação e brilho</span><a class="pilula pilula--escura" href="https://wa.me/5543991533905?text=Ol%C3%A1%2C%20Fran%C3%A7a!%20Quero%20saber%20das%20pomadas." target="_blank" rel="noopener">Consultar</a></div></li>
+          <li class="produto"><div class="produto__foto"><img src="./img/produtos/oleo.webp" alt="Frasco de óleo para barba com conta-gotas" loading="lazy" decoding="async"></div><div class="produto__pe"><h3>Óleo para barba</h3><span class="produto__det mono">hidratação</span><a class="pilula pilula--escura" href="https://wa.me/5543991533905?text=Ol%C3%A1%2C%20Fran%C3%A7a!%20Quero%20saber%20do%20%C3%B3leo%20para%20barba." target="_blank" rel="noopener">Consultar</a></div></li>
+          <li class="produto"><div class="produto__foto"><img src="./img/produtos/tonico.webp" alt="Frasco de tônico capilar de vidro fosco" loading="lazy" decoding="async"></div><div class="produto__pe"><h3>Tônico capilar</h3><span class="produto__det mono">cuidado diário</span><a class="pilula pilula--escura" href="https://wa.me/5543991533905?text=Ol%C3%A1%2C%20Fran%C3%A7a!%20Quero%20saber%20do%20t%C3%B4nico%20capilar." target="_blank" rel="noopener">Consultar</a></div></li>
+          <li class="produto"><div class="produto__foto"><img src="./img/produtos/pente.webp" alt="Pente de bolso de acetato" loading="lazy" decoding="async"></div><div class="produto__pe"><h3>Pentes</h3><span class="produto__det mono">de bolso</span><a class="pilula pilula--escura" href="https://wa.me/5543991533905?text=Ol%C3%A1%2C%20Fran%C3%A7a!%20Quero%20saber%20dos%20pentes." target="_blank" rel="noopener">Consultar</a></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- #5 DITO NA CADEIRA: a nota rola como hodômetro; os depoimentos estão numa pilha -->
+    <section class="avaliacoes secao secao--clara" id="avaliacoes" aria-labelledby="avaliacoes-titulo">
+      <div class="secao__miolo avaliacoes__miolo">
+        <div class="avaliacoes__nota">
+          <p class="rotulo mono">#5 · Dito na cadeira</p>
+          <h2 class="sr" id="avaliacoes-titulo">Nota 4,9 no Google</h2>
+          <p class="nota-grande" aria-hidden="true"><span class="odometro" data-valor="4">4</span><span class="nota-grande__virgula">,</span><span class="odometro" data-valor="9">9</span></p>
+          <p class="mono avaliacoes__fonte"><span aria-hidden="true">★★★★★</span> · 395 avaliações no Google</p>
+        </div>
+        <div class="pilha" aria-roledescription="carrossel" aria-label="Depoimentos">
+          <blockquote class="depo"><p>“Sou cliente há 17 anos da barbearia. E meu filho já é cliente há 7 anos. Sem dúvidas a melhor da cidade.”</p><footer class="mono">André V. · Google</footer></blockquote>
+          <blockquote class="depo"><p>“Meu filho corta o cabelo nessa barbearia desde 1 ano de idade. Os profissionais são pacientes e atenciosos.”</p><footer class="mono">Daniele V. · Google</footer></blockquote>
+          <blockquote class="depo"><p>“Atendimento diferenciado, lugar confortável e papo bom todos os sábados de manhã.”</p><footer class="mono">Mário B. · Google</footer></blockquote>
+          <button class="pilha__proximo mono" type="button"><span data-pilha-n>1 / 3</span> · Próximo →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- #6 ONDE FICA: endereço, horário (hoje marcado) e o Google Maps -->
+    <section class="endereco secao secao--escura" id="endereco" aria-labelledby="endereco-titulo">
+      <div class="secao__miolo endereco__miolo">
+        <div class="endereco__texto">
+          <p class="rotulo mono">#6 · Onde fica</p>
+          <h2 class="titulo titulo--duas" id="endereco-titulo" data-titulo><span class="leve">Na Vila Feliz,</span> <span class="forte">em Apucarana.</span></h2>
+          <address class="endereco__lugar">R. Padre Severino Cerutti, 259 · Vila Feliz<br>Apucarana · PR · 86808-080<br><a href="https://wa.me/5543991533905" class="endereco__fone" target="_blank" rel="noopener">WhatsApp (43) 99153-3905</a></address>
+          <dl class="horario mono">
+            <div data-dias="1"><dt>Segunda</dt><dd>14h – 20h</dd></div>
+            <div data-dias="2-5"><dt>Ter – sex</dt><dd>9h – 20h</dd></div>
+            <div data-dias="6"><dt>Sábado</dt><dd>7h – 19h30</dd></div>
+            <div data-dias="0"><dt>Domingo</dt><dd>Fechado</dd></div>
+          </dl>
+          <p class="adesivo mono">Sábado abre às 7h</p>
+        </div>
+        <figure class="mapa mapa--google">
+          <iframe title="Mapa: Barbearia França, R. Padre Severino Cerutti, 259, Apucarana" src="https://www.google.com/maps?q=Barbearia+Fran%C3%A7a,+R.+Padre+Severino+Cerutti,+259+-+Vila+Feliz,+Apucarana+-+PR&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <figcaption class="mono"><a href="https://www.google.com/maps/dir/?api=1&destination=Barbearia+Fran%C3%A7a+Apucarana" target="_blank" rel="noopener">Como chegar →</a></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ANTES DE AGENDAR: o título sai do desfoque; perguntas em acordeão; a vaga para barbeiros -->
+    <section class="duvidas secao secao--escura" id="duvidas" aria-labelledby="duvidas-titulo">
+      <div class="secao__miolo duvidas__miolo">
+        <h2 class="titulo duvidas__titulo" id="duvidas-titulo" data-titulo="desfoque"><span class="leve">Antes de</span> <span class="forte">agendar.</span></h2>
+        <div class="acordeao">
+          <details><summary>Como eu agendo?<svg viewBox="0 0 16 16"><use href="#mais"/></svg></summary><div class="acordeao__corpo"><p>Do jeito que preferir: aqui pelo site (o pedido chega no nosso WhatsApp), pelo app CashBarber ou mandando mensagem direto no WhatsApp (43) 99153-3905.</p></div></details>
+          <details><summary>Como funciona o França Club?<svg viewBox="0 0 16 16"><use href="#mais"/></svg></summary><div class="acordeao__corpo"><p>Você paga um valor fixo por mês e vem quantas vezes quiser: de segunda a quinta nos planos comuns, até sábado nos Premium. Ainda ganha 10% nos produtos e nos extras. A assinatura é feita pelo app CashBarber.</p></div></details>
+          <details><summary>Vocês cortam cabelo de criança?<svg viewBox="0 0 16 16"><use href="#mais"/></svg></summary><div class="acordeao__corpo"><p>Sim. Corte kids é com a gente há anos, com calma e paciência para a criança ficar à vontade na cadeira.</p></div></details>
+          <details><summary>Abre no domingo?<svg viewBox="0 0 16 16"><use href="#mais"/></svg></summary><div class="acordeao__corpo"><p>Não. Segunda das 14h às 20h, de terça a sexta das 9h às 20h e sábado das 7h às 19h30.</p></div></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- AGENDAR: os três caminhos (site, app CashBarber e WhatsApp) -->
+    <section class="canais secao secao--escura" id="agendar" aria-labelledby="canais-titulo">
+      <div class="secao__miolo">
+        <p class="rotulo mono">#7 · Agendar</p>
+        <h2 class="titulo" id="canais-titulo" data-titulo><span class="leve">Três jeitos de</span> <span class="forte">sentar na cadeira.</span></h2>
+        <ul class="canais__grade">
+          <li class="canal canal--destaque">
+            <span class="canal__num mono">01 · Pelo site</span>
+            <h3>Escolha aqui mesmo</h3>
+            <p>Serviço, barbeiro e horário em menos de um minuto. O pedido chega pronto no nosso WhatsApp.</p>
+            <button class="botao botao--claro botao--seta" type="button" data-agendar>Agendar pelo site</button>
+          </li>
+          <li class="canal">
+            <span class="canal__num mono">02 · Pelo app</span>
+            <h3>CashBarber</h3>
+            <p>Agende, acompanhe seus horários e assine o França Club pelo aplicativo.</p>
+            <a class="botao botao--linha" href="https://cashbarber.com.br/barbeariafranca" target="_blank" rel="noopener">Abrir o CashBarber</a>
+          </li>
+          <li class="canal">
+            <span class="canal__num mono">03 · Pelo WhatsApp</span>
+            <h3>(43) 99153-3905</h3>
+            <p>Prefere conversar? Mande uma mensagem e a gente encaixa você.</p>
+            <a class="botao botao--linha" href="https://wa.me/5543991533905?text=Ol%C3%A1%2C%20Fran%C3%A7a!%20Quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FECHO: o próximo horário de verdade e o nome inteiro, aceso pelo foco -->
+    <section class="fecho secao--escura" id="fecho" data-fecho aria-labelledby="fecho-titulo">
+      <div class="secao__miolo fecho__linha">
+        <h2 class="fecho__titulo" id="fecho-titulo" data-titulo><span class="leve" data-fecho-leve>A cadeira fica livre</span> <span class="forte" data-fecho-hora>às 14:40.</span></h2>
+        <button class="botao botao--claro botao--seta" type="button" data-agendar>Agendar cadeira</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p class="rodape__nome" aria-hidden="true"><span>barbearia</span> <span>frança</span></p>
+    <div class="rodape__pe">
+      <nav class="rodape__links" aria-label="Rodapé">
+        <a href="#cardapio">Serviços</a><a href="#clube">França Club</a><a href="#agendar">Agendar</a><a href="#endereco">Endereço</a><a href="https://www.instagram.com/barbeariafranca/" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/5543991533905" target="_blank" rel="noopener">WhatsApp</a><a href="https://cashbarber.com.br/barbeariafranca" target="_blank" rel="noopener">CashBarber</a>
+      </nav>
+      <p class="rodape__nota mono">Barbearia França · R. Padre Severino Cerutti, 259 · Vila Feliz · Apucarana-PR · (43) 99153-3905</p>
+    </div>
+    <a class="rodape__dev" href="https://infinityview360.com.br" target="_blank" rel="noopener"><span class="mono">Desenvolvido por:</span><img src="./img/infinity.png" alt="Infinity 360" width="517" height="97" loading="lazy" decoding="async"></a>
+  </footer>
+
+  <!-- AGENDAMENTO: gaveta em quatro passos; o conteúdo é montado pelo src/agenda.js -->
+  <div class="agenda" hidden>
+    <div class="agenda__veu" data-fechar></div>
+    <aside class="agenda__gaveta" role="dialog" aria-modal="true" aria-labelledby="agenda-titulo">
+      <header class="agenda__topo">
+        <p class="agenda__passo mono" data-passo-rotulo>Passo 1 de 4</p>
+        <h2 class="agenda__titulo" id="agenda-titulo" data-passo-titulo>Escolha o serviço</h2>
+        <span class="agenda__barra" aria-hidden="true"><i></i></span>
+        <button class="agenda__fechar" type="button" data-fechar aria-label="Fechar o agendamento"><svg viewBox="0 0 16 16"><use href="#mais"/></svg></button>
+      </header>
+      <div class="agenda__corpo" data-corpo></div>
+      <footer class="agenda__rodape">
+        <p class="agenda__resumo mono" data-resumo>Nada escolhido ainda</p>
+        <button class="agenda__voltar" type="button" data-voltar>Voltar</button>
+        <button class="botao botao--claro botao--pequeno agenda__seguir" type="button" data-seguir disabled>Continuar</button>
+      </footer>
+    </aside>
+  </div>
+
+</body>
+</html>
