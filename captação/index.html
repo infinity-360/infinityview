@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar Local | Infinity 360</title>
+<meta name="description" content="Descubra quais negócios locais estão sem site e com o perfil do Google desatualizado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topo">
+  <a href="https://infinityview360.com.br" class="logo"><img src="https://infinityview360.com.br/logo-horizontal.png" alt="Infinity 360" height="34"></a>
+  <a href="#diagnostico" class="btn btn-azul btn-sm">Diagnóstico grátis</a>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="selo">Radar de negócios locais no Google</span>
+    <h1>Quem na sua cidade está <span class="destaque">invisível no Google?</span></h1>
+    <p class="sub">Digite uma categoria e a cidade. Mostramos quem tem site, quem não tem e quem está com o perfil do Google parado.</p>
+    <form id="busca" class="busca" role="search">
+      <label class="campo"><span>Categoria</span>
+        <input name="categoria" list="categorias" placeholder="ex.: pizzaria, oficina mecânica" required maxlength="60"></label>
+      <label class="campo"><span>Cidade</span>
+        <input name="cidade" list="cidades" placeholder="ex.: Maringá PR" maxlength="60"></label>
+      <button class="btn btn-azul" type="submit">Buscar</button>
+      <datalist id="categorias">
+        <option>Oficina mecânica</option><option>Salão de beleza</option><option>Barbearia</option><option>Pet shop</option>
+        <option>Restaurante</option><option>Pizzaria</option><option>Padaria</option><option>Lava car</option>
+        <option>Auto elétrica</option><option>Marcenaria</option><option>Vidraçaria</option>
+      </datalist>
+      <datalist id="cidades"><option>Maringá</option><option>Apucarana</option></datalist>
+    </form>
+    <p id="fonte" class="fonte"></p>
+  </section>
+
+  <section id="painel" class="painel" hidden>
+    <div class="kpis" id="kpis"></div>
+
+    <div class="graficos">
+      <article class="carta">
+        <h2>Presença digital</h2>
+        <p class="nota">Quantos negócios têm site próprio, só rede social ou nada.</p>
+        <div id="g-presenca"></div>
+      </article>
+      <article class="carta">
+        <h2>Saúde do perfil no Google</h2>
+        <p class="nota">Quantos negócios em cada faixa de nota (0 = abandonado, 100 = completo).</p>
+        <div id="g-score"></div>
+      </article>
+      <article class="carta largo">
+        <h2>Problemas mais comuns</h2>
+        <p class="nota">Percentual dos negócios encontrados que têm cada problema.</p>
+        <div id="g-problemas"></div>
+      </article>
+    </div>
+
+    <div class="filtros" role="group" aria-label="Filtrar resultados">
+      <button class="chip ativo" data-f="todos">Todos</button>
+      <button class="chip" data-f="nenhum">Sem site</button>
+      <button class="chip" data-f="rede">Só rede social</button>
+      <button class="chip" data-f="desatualizado">Perfil desatualizado</button>
+      <button class="chip" data-f="proprio">Com site</button>
+      <button class="btn btn-linha btn-sm" id="exportar">Exportar CSV</button>
+    </div>
+    <div id="lista" class="lista"></div>
+  </section>
+
+  <section id="diagnostico" class="cta">
+    <div>
+      <h2>Seu negócio apareceu aqui?</h2>
+      <p>A Infinity 360 cria seu site, arruma seu perfil no Google e produz fotos, tour 360° e vídeo. Deixe seu contato e receba um diagnóstico grátis do seu perfil.</p>
+    </div>
+    <form id="contato" class="form-contato">
+      <input name="nome" placeholder="Seu nome" required maxlength="120" autocomplete="name">
+      <input name="empresa" placeholder="Nome do negócio" maxlength="120" autocomplete="organization">
+      <input name="whatsapp" placeholder="WhatsApp com DDD" required maxlength="20" inputmode="tel" autocomplete="tel">
+      <input name="cidade" placeholder="Cidade" maxlength="60">
+      <button class="btn btn-azul" type="submit">Quero meu diagnóstico</button>
+      <p id="contato-msg" class="fonte" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="rodape">© Infinity 360 · Apucarana-PR · <a href="https://infinityview360.com.br">infinityview360.com.br</a></footer>
+
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<a class="whats" href="https://wa.me/5544999750719?text=Ol%C3%A1%2C%20Infinity%20360%21%20Vim%20pelo%20Radar%20Local." aria-label="Falar com a Infinity 360 no WhatsApp">
+  <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.5-.3Z"/></svg>
+</a>
+<script src="app.js"></script>
+</body>
+</html>
