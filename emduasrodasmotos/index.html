@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Em Duas Rodas Motos | Velot Motors — Maringá</title>
+<meta name="description" content="Em Duas Rodas Motos | Velot Motors, Maringá. Motos 0 km com crediário próprio em até 48x no boleto. Av. Centenário, 711 – Maringá/PR.">
+<meta property="og:title" content="Em Duas Rodas Motos | Velot Motors">
+<meta property="og:description" content="Motos com crediário próprio em até 48x no boleto. Av. Centenário, 711 – Maringá/PR.">
+<meta property="og:image" content="https://infinityview360.com.br/emduasrodasmotos/img/loja.jpg">
+<meta name="theme-color" content="#111111">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Archivo+Narrow:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#d7161f; --red-dk:#a80f16;
+  --ink:#121212; --ink-2:#1c1c1c; --line:#2b2b2b;
+  --paper:#f3f1ed; --mute:#8b8b8b;
+  --narrow:"Archivo Narrow", "Arial Narrow", sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.55 Archivo, system-ui, sans-serif;color:var(--ink);background:var(--paper)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--narrow);font-weight:700;line-height:.95;letter-spacing:-.01em;text-transform:uppercase}
+.eyebrow{font:600 13px/1 Archivo, sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+
+/* topo */
+.top{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.brand{display:flex;align-items:baseline;gap:8px;text-decoration:none}
+.brand{align-items:center;gap:12px}
+.brand img{width:auto}
+.brand .b1{height:50px}
+.brand .b2{height:30px;padding-left:12px;border-left:1px solid var(--line);box-sizing:content-box}
+.brand small{font-size:11px;color:var(--mute);letter-spacing:.14em;padding-left:12px;border-left:1px solid var(--line)}
+.top nav{margin-left:auto;display:flex;gap:24px;font-size:15px}
+.top nav a{text-decoration:none;color:#cfcfcf}
+.top nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:13px 20px;border-radius:2px;transition:background .15s}
+.btn:hover{background:var(--red-dk)}
+.btn.ghost{background:transparent;border:1px solid #fff3;color:#fff}
+.btn.ghost:hover{border-color:#fff}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* hero */
+.hero{background:var(--ink);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;align-items:stretch;min-height:min(86vh,760px)}
+.hero-txt{padding:72px 48px 64px 0;display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(52px,7.4vw,104px);margin:18px 0 24px}
+.hero h1 span{color:var(--red)}
+.hero p.lead{max-width:30em;color:#c9c9c9;font-size:19px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hero-img{position:relative;margin-right:calc((100vw - min(1180px,100vw - 40px))/-2)}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.facts{display:flex;gap:36px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+.facts div{font-size:14px;color:var(--mute)}
+.facts strong{display:block;font:700 34px/1 var(--narrow);color:#fff;margin-bottom:4px}
+
+/* nome novo */
+.rename{background:var(--red);color:#fff}
+.rename .wrap{display:flex;gap:32px;align-items:center;padding:22px 0;font-size:17px}
+.rename b{font:700 22px/1.1 var(--narrow);text-transform:uppercase;white-space:nowrap}
+
+/* crediário */
+section{padding:104px 0;scroll-margin-top:72px}
+.credito .wrap{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:start}
+.credito h2{font-size:clamp(44px,5.4vw,76px);margin-top:14px}
+.big48{font:700 clamp(120px,15vw,200px)/.8 var(--narrow);color:var(--red);letter-spacing:-.03em;margin:36px 0 10px}
+.big48{white-space:nowrap}
+.big48 small{font-size:.32em;color:var(--ink);letter-spacing:0;margin-left:6px}
+.credito .note{color:#555;max-width:26em}
+.steps{list-style:none;counter-reset:s;border-top:2px solid var(--ink)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:64px 1fr;gap:8px 20px;padding:28px 0;border-bottom:1px solid #d9d5ce}
+.steps li::before{content:"0" counter(s);font:700 28px/1 var(--narrow);color:var(--red);grid-row:span 2}
+.steps h3{font-size:26px}
+.steps p{color:#444}
+.callout{margin-top:32px;background:#fff;border-left:4px solid var(--red);padding:22px 24px}
+.callout strong{display:block;margin-bottom:4px}
+
+/* loja / fotos */
+.loja{background:var(--ink);color:#fff}
+.loja-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:44px}
+.loja h2{font-size:clamp(44px,5.4vw,76px);margin-top:14px}
+.loja-head p{max-width:28em;color:#bdbdbd}
+.mosaic{display:grid}
+.mosaic figure{aspect-ratio:16/9}
+.mosaic figure{position:relative;overflow:hidden;background:#000}
+.mosaic img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.mosaic figcaption{position:absolute;left:0;bottom:0;padding:10px 14px;font-size:13px;background:#121212cc;color:#ddd}
+
+/* destaque */
+.destaque .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end}
+.destaque h2{font-size:clamp(72px,10vw,150px);margin-top:14px}
+.destaque h2 span{color:var(--red)}
+.destaque ul{list-style:none;margin:26px 0 32px}
+.destaque li{padding:12px 0;border-bottom:1px solid #d9d5ce;display:flex;justify-content:space-between;gap:20px}
+.destaque li span{color:#666}
+.destaque-img{width:100%;margin-top:28px}
+
+/* modelos */
+.modelos{padding-top:0}
+.modelos-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:40px;padding-top:72px;border-top:1px solid #d9d5ce}
+.modelos h2{font-size:clamp(40px,4.6vw,64px);margin-top:14px}
+.modelos-head p{max-width:27em;color:#555}
+.motos{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.moto{background:#fff;display:flex;flex-direction:column;transition:transform .2s}
+.moto:hover{transform:translateY(-3px)}
+.moto img{width:100%;aspect-ratio:1000/620;object-fit:contain;background:linear-gradient(#fff 70%,#ece9e3);padding:14px 10px 0}
+.moto div{padding:18px 20px 8px;display:flex;flex-direction:column;gap:4px}
+.moto h3{font-size:26px}
+.moto span{font-size:13px;color:var(--mute)}
+.moto a{margin:auto 20px 20px;padding-top:12px;border-top:1px solid #eee;font-weight:600;font-size:15px;color:var(--red);text-decoration:none}
+.moto a:hover{color:var(--red-dk)}
+
+/* visita */
+.visita{background:#e8e5df}
+.visita .wrap{display:grid;grid-template-columns:5fr 7fr;gap:56px}
+.visita h2{font-size:clamp(44px,5vw,70px);margin:14px 0 28px}
+.info dt{font:600 13px/1 Archivo, system-ui, sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:24px}
+.info dd{font-size:20px;margin-top:6px}
+.info dd a{text-decoration:none;border-bottom:2px solid var(--red)}
+.map{display:block;min-height:460px;border:0;width:100%;height:100%;background:#d8d4cc}
+.rotas{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.rotas .btn.alt{background:var(--ink)}
+.rotas .btn.alt:hover{background:#000}
+
+footer{background:var(--ink);color:var(--mute);font-size:14px;padding:36px 0}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer a{color:#cfcfcf}
+
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#1fae54;display:grid;place-items:center;box-shadow:0 6px 18px #0004}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+
+@media (max-width:900px){
+  .top nav{display:none}
+  .top .btn{margin-left:auto;padding:10px 14px}
+  .hero .wrap{grid-template-columns:1fr}
+  .hero-txt{padding:56px 0 40px}
+  .hero-img{margin:0 -20px;height:62vh}
+  .rename .wrap{flex-direction:column;align-items:flex-start;gap:6px}
+  section{padding:72px 0}
+  .credito .wrap,.destaque .wrap,.visita .wrap{grid-template-columns:1fr;gap:40px}
+  .loja-head{flex-direction:column;align-items:start}
+  .mosaic figure{aspect-ratio:4/3}
+  .modelos-head{flex-direction:column;align-items:start}
+  .motos{grid-template-columns:1fr 1fr}
+  .facts{gap:24px}
+}
+@media (max-width:520px){.motos{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.moto{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Em Duas Rodas Motos, uma loja Velot Motors"><img class="b1" src="img/logo-emduasrodas.png" width="227" height="147" alt="Em Duas Rodas Motos"><img class="b2" src="img/logo-velot.png" width="378" height="189" alt="Velot Motors"></a>
+    <nav aria-label="Principal">
+      <a href="#crediario">Crediário</a>
+      <a href="#loja">A loja</a>
+      <a href="#modelos">Motos</a>
+      <a href="#visita">Como chegar</a>
+    </nav>
+    <a class="btn" href="https://wa.me/5544991006091?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20as%20motos." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
+      (44) 99100-6091
+    </a>
+  </div>
+</header>
+
+<main id="inicio">
+
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div class="hero-txt">
+      <span class="eyebrow">Loja de motos em Maringá/PR</span>
+      <h1>Sua moto<br>sai daqui.<br><span>No boleto.</span></h1>
+      <p class="lead">Somos a Em Duas Rodas Motos, agora com a bandeira Velot Motors. Mais de 15 anos vendendo moto em Maringá, com crediário próprio e aprovação facilitada, inclusive para quem está com o score baixo.</p>
+      <div class="ctas">
+        <a class="btn" href="https://wa.me/5544991006091?text=Ol%C3%A1!%20Quero%20fazer%20uma%20simula%C3%A7%C3%A3o%20no%20credi%C3%A1rio." target="_blank" rel="noopener">Simular no WhatsApp</a>
+        <a class="btn ghost" href="#visita">Av. Centenário, 711</a>
+      </div>
+      <div class="facts">
+        <div><strong>+15</strong>anos no mercado</div>
+        <div><strong>48x</strong>no boleto</div>
+        <div><strong>0 km</strong>rua, trail e scooter</div>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="img/hero.webp" width="1200" height="1407" alt="Motociclista em estrada ao pôr do sol com a marca Velot Motors">
+    </div>
+  </div>
+</section>
+
+<div class="rename">
+  <div class="wrap">
+    <b>Em Duas Rodas + Velot Motors</b>
+    <span>A Em Duas Rodas Motos agora caminha junto com a Velot Motors. Mesma loja, mesma equipe e o mesmo compromisso com quem vive sobre duas rodas.</span>
+  </div>
+</div>
+
+<section class="credito" id="crediario">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Crediário próprio</span>
+      <h2>Parcela que cabe no mês.</h2>
+      <div class="big48">48x<small>no boleto</small></div>
+      <p class="note">Financiamento direto com a loja, sem depender de banco. A análise é feita aqui mesmo, com quem conhece você pelo nome.</p>
+    </div>
+    <div>
+      <ol class="steps">
+        <li><h3>Chama no WhatsApp</h3><p>Diz qual moto você quer — ou pede ajuda pra escolher. A gente responde rápido.</p></li>
+        <li><h3>Análise de crédito</h3><p>Avaliamos sua situação com a facilidade de aprovação do crediário próprio. Score baixo não é motivo pra desistir.</p></li>
+        <li><h3>Parcelas no boleto</h3><p>Monte o plano em até 48 vezes e pague todo mês sem cartão.</p></li>
+        <li><h3>Sai rodando</h3><p>Aprovou, assinou, combinou a entrega. A chave é sua.</p></li>
+      </ol>
+      <div class="callout">
+        <strong>É estrangeiro e mora no Brasil?</strong>
+        Também atendemos quem ainda está construindo histórico de crédito por aqui. Fale com a gente e veja as condições.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="loja" id="loja">
+  <div class="wrap">
+    <div class="loja-head">
+      <div>
+        <span class="eyebrow">A loja</span>
+        <h2>Na Centenário,<br>de porta aberta.</h2>
+      </div>
+      <p>Showroom com motos de rua, trail e scooters 0 km. Vem ver de perto, sentar na moto e conversar com a equipe sem compromisso.</p>
+    </div>
+    <div class="mosaic">
+      <figure class="main">
+        <img src="img/loja.webp" width="1600" height="1152" loading="lazy" alt="Fachada da loja Em Duas Rodas Motos / Velot na Avenida Centenário, com clientes recebendo uma scooter vermelha com laço">
+        <figcaption>Entrega de moto nova na frente da loja</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="destaque" id="destaque">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Chegou na loja</span>
+      <h2>SHI 250<br><span>0 km</span></h2>
+      <img class="destaque-img" src="img/moto-shi250.webp" width="1000" height="620" loading="lazy" alt="Shineray SHI 250 trail com para-brisa">
+    </div>
+    <div>
+      <p>A trail que estava fazendo falta no pátio. Posição de pilotagem alta, para-brisa e jeitão de aventura — serve pro dia a dia em Maringá e pra estrada no fim de semana.</p>
+      <ul>
+        <li>Condição <span>0 km</span></li>
+        <li>Pagamento <span>até 48x no boleto</span></li>
+        <li>Crédito <span>crediário próprio</span></li>
+      </ul>
+      <a class="btn" href="https://wa.me/5544991006091?text=Ol%C3%A1!%20Quero%20saber%20o%20valor%20da%20SHI%20250%200%20km." target="_blank" rel="noopener">Perguntar valor da SHI 250</a>
+    </div>
+  </div>
+</section>
+
+<section class="modelos" id="modelos">
+  <div class="wrap">
+    <div class="modelos-head">
+      <div>
+        <span class="eyebrow">Linha Shineray</span>
+        <h2>Tem moto pra<br>cada tipo de rolê.</h2>
+      </div>
+      <p>Da cinquentinha pra ir trabalhar até a trail pra pegar estrada. Estoque e cores mudam toda semana — chama no WhatsApp pra saber o que tem no pátio hoje.</p>
+    </div>
+    <div class="motos">
+      <article class="moto">
+        <img src="img/moto-storm200.webp" width="1000" height="620" loading="lazy" alt="Shineray Storm 200">
+        <div><h3>Storm 200</h3><span>Street · 200 cc</span></div>
+        <a href="https://wa.me/5544991006091?text=Ol%C3%A1!%20Quero%20saber%20o%20valor%20da%20Storm%20200." target="_blank" rel="noopener">Consultar valor →</a>
+      </article>
+      <article class="moto">
+        <img src="img/moto-shi175.webp" width="1000" height="620" loading="lazy" alt="Shineray SHI 175">
+        <div><h3>SHI 175</h3><span>Trail · 175 cc</span></div>
+        <a href="https://wa.me/5544991006091?text=Ol%C3%A1!%20Quero%20saber%20o%20valor%20da%20SHI%20175." target="_blank" rel="noopener">Consultar valor →</a>
+      </article>
+      <article class="moto">
+        <img src="img/moto-jet125.webp" width="1000" height="620" loading="lazy" alt="Shineray Jet 125">
+        <div><h3>Jet 125</h3><span>Scooter · 125 cc</span></div>
+        <a href="https://wa.me/5544991006091?text=Ol%C3%A1!%20Quero%20saber%20o%20valor%20da%20Jet%20125." target="_blank" rel="noopener">Consultar valor →</a>
+      </article>
+      <article class="moto">
+        <img src="img/moto-phoenix50.webp" width="1000" height="620" loading="lazy" alt="Shineray Phoenix 50">
+        <div><h3>Phoenix 50</h3><span>Cinquentinha · 50 cc</span></div>
+        <a href="https://wa.me/5544991006091?text=Ol%C3%A1!%20Quero%20saber%20o%20valor%20da%20Phoenix%2050." target="_blank" rel="noopener">Consultar valor →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="visita" id="visita">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Como chegar</span>
+      <h2>Vem ver<br>de perto.</h2>
+      <dl class="info">
+        <dt>Endereço</dt>
+        <dd>Av. Centenário, 711 – Vila Christino<br>Maringá – PR, 87050-040</dd>
+        <dt>WhatsApp</dt>
+        <dd><a href="https://wa.me/5544991006091" target="_blank" rel="noopener">(44) 99100-6091</a></dd>
+        <dt>Horário</dt>
+        <dd>Confirme o horário do dia pelo WhatsApp — em dezembro a loja tem horário especial.</dd>
+        <dt>Redes</dt>
+        <dd><a href="https://www.instagram.com/em_2_rodas_motos/" target="_blank" rel="noopener">@em_2_rodas_motos</a></dd>
+      </dl>
+      <div class="rotas">
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Av.+Centen%C3%A1rio,+711+-+Maring%C3%A1+-+PR" target="_blank" rel="noopener">Traçar rota no Google Maps</a>
+        <a class="btn alt" href="https://waze.com/ul?q=Av.%20Centen%C3%A1rio%2C%20711%2C%20Maring%C3%A1&navigate=yes" target="_blank" rel="noopener">Abrir no Waze</a>
+      </div>
+    </div>
+    <iframe class="map" title="Mapa: Av. Centenário, 711, Maringá" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://www.google.com/maps?q=Av.+Centen%C3%A1rio,+711+-+Maring%C3%A1+-+PR&z=17&output=embed"></iframe>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span style="display:flex;align-items:center;gap:14px"><img src="img/logo-emduasrodas.png" width="227" height="147" alt="Em Duas Rodas Motos" style="height:56px;width:auto"><img src="img/logo-velot.png" width="378" height="189" alt="Velot Motors" style="height:30px;width:auto"></span>
+    <span>© <span id="ano">2026</span> Em Duas Rodas Motos | Velot Motors</span>
+    <span>Av. Centenário, 711 – Maringá/PR · <a href="https://wa.me/5544991006091">(44) 99100-6091</a></span>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5544991006091?text=Ol%C3%A1!%20Vim%20pelo%20site." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
+</a>
+
+<script>document.getElementById('ano').textContent=new Date().getFullYear()</script>
+</body>
+</html>
