@@ -19,8 +19,8 @@
     })();
   </script>
   <style>html{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;background:#070707}html:not(.assentou) *,html:not(.assentou) :before,html:not(.assentou) :after{transition:none!important}body{background:#070707;margin:0}.abertura-on body{overflow:hidden}.abertura-on .nav,.abertura-on [data-ui],.abertura-on [data-logo]{opacity:0}</style>
-  <script type="module" crossorigin src="./assets/index-DRSUi90q.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BQcAEDdb.css">
+  <script type="module" crossorigin src="./assets/index-g0pJwQ54.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DXl8J1Vi.css">
 </head>
 <body>
   <a class="pular-conteudo" href="#cardapio">Pular para os serviços</a>
@@ -28,7 +28,7 @@
 
   <header class="nav" data-tema="escuro">
     <a class="nav__logo" href="#topo" aria-label="Barbearia França, voltar ao início">
-      <svg class="marca" viewBox="0 0 48 20" aria-hidden="true"><use href="#marca"/></svg>
+      <img class="nav__coroa" src="./img/logo-coroa.webp" alt="" width="379" height="299">
       <span>França</span>
     </a>
     <nav class="nav__links" aria-label="Seções">
@@ -60,15 +60,13 @@
     <section class="hero" aria-labelledby="hero-titulo">
       <div class="hero__brilho" aria-hidden="true"></div>
       <div class="hero__logo">
-        <svg class="logo__coroa" viewBox="0 0 48 20" aria-hidden="true" data-logo>
-          <g class="logo__corpo" fill="currentColor"><path d="M8.6 17 6.4 6.9l8.5 6.2L24 5.2l9.1 7.9 8.5-6.2L39.4 17z"/></g>
-          <rect class="logo__faixa" x="8" y="17.6" width="32" height="2.2" rx="1.1" fill="currentColor"/>
-          <g class="logo__argolas" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="4.4" r="2.4"/><circle cx="24" cy="2.6" r="2.2"/><circle cx="42" cy="4.4" r="2.4"/></g>
-        </svg>
-        <h1 class="logo__nome" id="hero-titulo">
-          <span class="logo__barbearia" data-logo>Barbearia</span>
-          <span class="logo__franca" data-logo>França</span>
-        </h1>
+        <h1 class="sr" id="hero-titulo">Barbearia França</h1>
+        <!-- o logo original da casa em três peças (coroa, BARBEARIA, FRANÇA), para a animação montar uma de cada vez -->
+        <div class="logo" aria-hidden="true">
+          <img class="logo__coroa" src="./img/logo-coroa.webp" alt="" width="379" height="299" decoding="async" fetchpriority="high" data-logo>
+          <img class="logo__barbearia" src="./img/logo-barbearia.webp" alt="" width="1022" height="84" decoding="async" fetchpriority="high" data-logo>
+          <span class="logo__franca" data-logo><img src="./img/logo-franca.webp" alt="" width="1025" height="387" decoding="async" fetchpriority="high"><i class="logo__reflexo"></i></span>
+        </div>
         <p class="hero__lema mono" data-ui>21 anos em Apucarana · corte, barba e kids</p>
       </div>
       <div class="hero__base" data-ui>
