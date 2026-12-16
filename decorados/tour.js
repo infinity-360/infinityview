@@ -17,11 +17,15 @@ const $ = s => document.querySelector(s);
 const canvas = $('#pano');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.outputColorSpace = THREE.SRGBColorSpace;
+// pixels pass through untouched (sRGB in, sRGB out), also through the transition render targets
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(75, 1, .1, 100);
 camera.rotation.order = 'YXZ';
 const ANISO = renderer.capabilities.getMaxAnisotropy();
+// if the phone reclaims the GPU anyway, come back on the same room instead of staying black
+canvas.addEventListener('webglcontextlost', e => e.preventDefault());
+canvas.addEventListener('webglcontextrestored', () => location.reload());
 
 // cube faces: [centre, right, up] — must match gen.py
 const FACES = { f: [[0, 0, -1], [1, 0, 0], [0, 1, 0]], r: [[1, 0, 0], [0, 0, 1], [0, 1, 0]], b: [[0, 0, 1], [-1, 0, 0], [0, 1, 0]],
@@ -36,22 +40,32 @@ const GEOS = Object.fromEntries(Object.entries(FACES).map(([k, [c, r, u]]) => {
   return [k, g];
 }));
 
-// ImageBitmap decodes off the main thread; initTexture uploads to the GPU ahead of time,
-// so the swap itself never stalls a frame.
-const loader = new THREE.ImageBitmapLoader().setOptions({ imageOrientation: 'flipY', premultiplyAlpha: 'none' });
-const loadTex = url => new Promise((res, rej) => loader.load(url, bmp => {
-  const t = new THREE.Texture(bmp);
-  t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = ANISO; t.needsUpdate = true;
-  uploads.push(() => { renderer.initTexture(t); res(t); });
-}, undefined, rej));
-const uploads = []; // one GPU upload per frame, drained in the render loop
+// Phones (iOS Safari above all) drop textures when GPU memory runs out and the pano turns black:
+// they get 1024 px faces and a small cache; desktops get 2048 px faces.
+const MOBILE = matchMedia('(pointer: coarse)').matches || /iPhone|iPad|Android/i.test(navigator.userAgent);
+const FACE_DIR = MOBILE ? 'm/' : '';
+const MAX_CACHE = MOBILE ? 4 : 6;
 
-const cache = new Map(); // key -> Promise<Group>
-const MAX_CACHE = 12;
+// img.decode() decodes off the main thread in every browser; initTexture uploads to the GPU
+// one texture per frame ahead of time, so the swap itself never stalls.
+const loadTex = url => new Promise((res, rej) => {
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.src = url;
+  img.decode().then(() => {
+    const t = new THREE.Texture(img);
+    t.colorSpace = THREE.NoColorSpace; t.anisotropy = Math.min(ANISO, MOBILE ? 4 : 8); t.needsUpdate = true;
+    uploads.push(() => { renderer.initTexture(t); res(t); });
+  }, rej);
+});
+const uploads = []; // drained in the render loop
+
+const disposeGroup = g => g.children.forEach(m => { m.material.map.dispose(); m.material.dispose(); });
+const cache = new Map(); // key -> Promise<Group>, most recent last
 function getPano(deck, id) {
   const key = `${deck}/${id}`;
   if (cache.has(key)) { const p = cache.get(key); cache.delete(key); cache.set(key, p); return p; }
-  const p = Promise.all(Object.keys(FACES).map(k => loadTex(`${deck}/${pad(id)}/${k}.jpg`))).then(texs => {
+  const p = Promise.all(Object.keys(FACES).map(k => loadTex(`${deck}/${pad(id)}/${FACE_DIR}${k}.jpg`))).then(texs => {
     const g = new THREE.Group();
     Object.keys(FACES).forEach((k, i) => {
       const m = new THREE.Mesh(GEOS[k], new THREE.MeshBasicMaterial({ map: texs[i], side: THREE.DoubleSide,
@@ -67,9 +81,52 @@ function getPano(deck, id) {
     if (cache.size <= MAX_CACHE) break;
     if (k === `${S.deck}/${S.cur?.id}` || k === key) continue;
     cache.delete(k);
-    old.then(g => { if (g.parent) return; g.children.forEach(m => { m.material.map.dispose(); m.material.map.image?.close?.(); m.material.dispose(); }); }).catch(() => {});
+    old.then(g => { if (!g.parent) disposeGroup(g); }).catch(() => {}); // on screen: freed when go() removes it
   }
   return p;
+}
+// ---------- zoom-blur transition: each pano renders to its own target, then one radial-blur pass ----------
+const rtA = new THREE.WebGLRenderTarget(1, 1), rtB = new THREE.WebGLRenderTarget(1, 1);
+const fxMat = new THREE.ShaderMaterial({
+  uniforms: { tA: { value: rtA.texture }, tB: { value: rtB.texture }, cA: { value: new THREE.Vector2(.5, .5) },
+    zA: { value: 1 }, bA: { value: 0 }, zB: { value: 1 }, bB: { value: 0 }, mixK: { value: 0 } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
+  fragmentShader: `varying vec2 vUv;
+    uniform sampler2D tA, tB; uniform vec2 cA; uniform float zA, bA, zB, bB, mixK;
+    vec4 zb(sampler2D t, vec2 c, float z, float b) {
+      vec2 u = c + (vUv - c) / z; vec4 acc = vec4(0.);
+      for (int i = 0; i < 24; i++) acc += texture2D(t, c + (u - c) * (1. - b * float(i) / 23.));
+      return acc / 24.;
+    }
+    void main() {
+      vec4 o = mixK < 1. ? zb(tA, cA, zA, bA) : vec4(0.);
+      vec4 n = mixK > 0. ? zb(tB, vec2(.5), zB, bB) : vec4(0.);
+      gl_FragColor = mix(o, n, mixK);
+    }`,
+  depthTest: false, depthWrite: false,
+});
+const fxScene = new THREE.Scene();
+fxScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), fxMat));
+const fxCam = new THREE.Camera();
+function renderFx(fx) {
+  const size = renderer.getDrawingBufferSize(new THREE.Vector2());
+  if (rtA.width !== size.x || rtA.height !== size.y) { rtA.setSize(size.x, size.y); rtB.setSize(size.x, size.y); }
+  const u = fxMat.uniforms;
+  if (fx.old && fx.mix < 1) {
+    if (fx.neu) fx.neu.visible = false;
+    renderer.setRenderTarget(rtA); renderer.render(scene, camera);
+    if (fx.neu) fx.neu.visible = true;
+  }
+  if (fx.neu) {
+    if (fx.old) fx.old.visible = false;
+    camera.rotation.x = 0; camera.fov = fx.fn; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+    renderer.setRenderTarget(rtB); renderer.render(scene, camera);
+    if (fx.old) fx.old.visible = true;
+  }
+  renderer.setRenderTarget(null);
+  u.cA.value.set(...fx.c); u.zA.value = fx.zo; u.bA.value = fx.bo; u.zB.value = fx.zn; u.bB.value = fx.bn;
+  u.mixK.value = fx.old ? fx.mix : 1;
+  renderer.render(fxScene, fxCam);
 }
 function setOpacity(g, o, order) {
   g.children.forEach(m => { m.material.opacity = o; if (order !== undefined) m.renderOrder = order; });
@@ -181,7 +238,7 @@ function placeHotspots() {
   }
 }
 
-// ---------- navigation (3DVista-like: turn, zoom in, crossfade, open up) ----------
+// ---------- navigation ----------
 let spinner;
 async function go(id, link = null, opt = {}) {
   if (S.busy || id === S.cur?.id || !S.byId[id]) return;
@@ -192,40 +249,53 @@ async function go(id, link = null, opt = {}) {
   const slow = setTimeout(() => { spinner = document.createElement('div'); spinner.className = 'spin'; document.body.append(spinner); }, 900);
   const f0 = opt.intro ? baseFov() : S.fov;
   try {
-    const g = await load;
-    clearTimeout(slow); spinner?.remove(); spinner = null;
     // where to face on arrival, in the target's own frame
     let A;
     const back = from && to.links.find(l => l.to === from.id);
     if (link) A = back ? wrap(back.yaw + 180) : wrap(bearing(from, to) + to.north);
     else if (from) A = wrap(S.yaw - from.north + to.north);
     else A = 0;
-    // no camera move: keep the view's offset from the walking direction (link.yaw old frame -> A new frame)
-    const theta = link ? wrap(A - link.yaw) : wrap(A - S.yaw);
-    g.rotation.y = rad(theta);
-    setOpacity(g, 0, 1);
-    scene.add(g);
+    const theta = wrap(A - S.yaw); // arrival direction lands at the screen centre
     const old = S.group;
-    if (old) setOpacity(old, 1, 0);
+    let g;
     if (opt.intro) {
+      g = await load;
+      clearTimeout(slow); spinner?.remove(); spinner = null;
+      g.rotation.y = rad(theta); setOpacity(g, 1, 0); scene.add(g);
       S.yaw = A - 50 - theta; S.pitch = -8; S.fov = 110;
-      setOpacity(g, 1);
       if (opt.first) $('#loader').classList.add('done');
       $('#veil').classList.add('off');
       const y0 = S.yaw;
       await tween(2600, k => { S.yaw = y0 + 50 * k; S.pitch = -8 * (1 - k); S.fov = 110 + (f0 - 110) * k; }, easeOut);
     } else {
-      // plain, motionless crossfade
-      await tween(900, k => setOpacity(g, k), t => t * t * (3 - 2 * t));
+      // 3DVista-style zoom blur: the view rushes (radial blur) into the clicked point,
+      // the next room cuts in blurred and slightly enlarged, then settles sharp. No camera turn.
+      const fx = S.fx = { old, neu: null, c: [.5, .5], zo: 1, bo: 0, zn: 1.45, bn: .28, mix: 0, fn: baseFov() };
+      if (link) {
+        const y = rad(link.yaw), p = rad(link.pitch);
+        tmp.set(Math.sin(y) * Math.cos(p), -Math.sin(p), -Math.cos(y) * Math.cos(p)).project(camera);
+        fx.c = [clamp((tmp.x + 1) / 2, .12, .88), clamp((tmp.y + 1) / 2, .12, .88)];
+      }
+      await tween(460, k => { fx.zo = 1 + 1.3 * k * k; fx.bo = .3 * k * k; }, t => t);
+      g = await load; // usually preloaded; otherwise we hold at full blur
+      clearTimeout(slow); spinner?.remove(); spinner = null;
+      g.rotation.y = rad(theta); setOpacity(g, 1, 0); scene.add(g);
+      fx.neu = g;
+      await tween(560, k => {
+        const e = easeOut(k);
+        fx.mix = Math.min(1, k / .3);
+        fx.zo = 2.3 + .6 * k; fx.bo = .3;
+        fx.zn = 1 + .45 * (1 - e); fx.bn = .28 * (1 - e);
+      }, t => t);
+      S.pitch = 0; S.fov = fx.fn; S.fx = null;
     }
-    if (old) scene.remove(old);
+    if (old) { scene.remove(old); if (!cache.has(old.userData.key)) disposeGroup(old); }
     // normalise: no mesh rotation, camera carries it
     g.rotation.y = 0; S.yaw = wrap(S.yaw + theta);
-    setOpacity(g, 1, 0);
     S.group = g; S.cur = to;
     updateUI(); buildHotspots();
     // warm up neighbours
-    to.links.forEach(l => getPano(S.deck, l.to).catch(() => {}));
+    to.links.slice(0, MAX_CACHE - 1).forEach(l => getPano(S.deck, l.to).catch(() => {}));
   } catch (e) {
     console.error(e);
     clearTimeout(slow); spinner?.remove();
@@ -302,7 +372,8 @@ renderer.setAnimationLoop(now => {
   }
   camera.rotation.set(rad(S.pitch), -rad(S.yaw), 0);
   camera.fov = S.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
-  renderer.render(scene, camera);
+  if (S.fx) renderFx(S.fx);
+  else renderer.render(scene, camera);
   uploads.shift()?.();
   placeHotspots();
   if (S.cur) {
