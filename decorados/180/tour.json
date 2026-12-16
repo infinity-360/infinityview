@@ -1,0 +1,468 @@
+{
+ "id": "180",
+ "scenes": [
+  {
+   "id": 1,
+   "name": "Hall de entrada",
+   "x": 0.1032,
+   "y": 0.5,
+   "north": -146.4,
+   "links": [
+    {
+     "to": 2,
+     "yaw": 45,
+     "pitch": 27.5
+    },
+    {
+     "to": 6,
+     "yaw": -35,
+     "pitch": 14.7
+    },
+    {
+     "to": 7,
+     "yaw": -100,
+     "pitch": 25.2
+    },
+    {
+     "to": 3,
+     "yaw": 5,
+     "pitch": 13
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "name": "Living",
+   "x": 0.1548,
+   "y": 0.6358,
+   "north": -140.4,
+   "links": [
+    {
+     "to": 1,
+     "yaw": -170,
+     "pitch": 27.5
+    },
+    {
+     "to": 6,
+     "yaw": -45,
+     "pitch": 20.3
+    },
+    {
+     "to": 7,
+     "yaw": -105,
+     "pitch": 18.1
+    },
+    {
+     "to": 3,
+     "yaw": 10,
+     "pitch": 17.0
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "name": "Terraco gourmet - mesa",
+   "x": 0.2516,
+   "y": 0.8642,
+   "north": -126.9,
+   "links": [
+    {
+     "to": 2,
+     "yaw": -150,
+     "pitch": 17.0
+    },
+    {
+     "to": 4,
+     "yaw": -40,
+     "pitch": 34.0
+    },
+    {
+     "to": 6,
+     "yaw": -100,
+     "pitch": 16.5
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Terraco gourmet - bancada",
+   "x": 0.3677,
+   "y": 0.858,
+   "north": 172.3,
+   "links": [
+    {
+     "to": 3,
+     "yaw": 100,
+     "pitch": 34.0
+    },
+    {
+     "to": 5,
+     "yaw": -90,
+     "pitch": 36
+    },
+    {
+     "to": 2,
+     "yaw": 150,
+     "pitch": 14.0
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name": "Terraco gourmet - ilha",
+   "x": 0.4323,
+   "y": 0.9383,
+   "north": 107.6,
+   "links": [
+    {
+     "to": 4,
+     "yaw": 70,
+     "pitch": 36
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "name": "Living - TV",
+   "x": 0.3677,
+   "y": 0.6358,
+   "north": -144.6,
+   "links": [
+    {
+     "to": 2,
+     "yaw": 130,
+     "pitch": 20.3
+    },
+    {
+     "to": 7,
+     "yaw": -150,
+     "pitch": 17.6
+    },
+    {
+     "to": 3,
+     "yaw": 60,
+     "pitch": 16.5
+    },
+    {
+     "to": 12,
+     "yaw": -110,
+     "pitch": 17.4
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Cozinha - bancada",
+   "x": 0.2516,
+   "y": 0.4259,
+   "north": -59.1,
+   "links": [
+    {
+     "to": 8,
+     "yaw": -150,
+     "pitch": 26.9
+    },
+    {
+     "to": 6,
+     "yaw": 120,
+     "pitch": 17.6
+    },
+    {
+     "to": 12,
+     "yaw": 80,
+     "pitch": 13
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "name": "Cozinha",
+   "x": 0.2581,
+   "y": 0.2778,
+   "north": -31.8,
+   "links": [
+    {
+     "to": 7,
+     "yaw": 130,
+     "pitch": 26.9
+    },
+    {
+     "to": 9,
+     "yaw": 0,
+     "pitch": 21.5
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "name": "Servico",
+   "x": 0.2968,
+   "y": 0.0901,
+   "north": -18.6,
+   "links": [
+    {
+     "to": 8,
+     "yaw": 150,
+     "pitch": 21.5
+    },
+    {
+     "to": 10,
+     "yaw": -120,
+     "pitch": 35.8
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "name": "Servico - acesso WC",
+   "x": 0.2065,
+   "y": 0.1481,
+   "north": 59.9,
+   "links": [
+    {
+     "to": 9,
+     "yaw": 170,
+     "pitch": 35.8
+    },
+    {
+     "to": 11,
+     "yaw": -110,
+     "pitch": 29.5
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "name": "WC servico",
+   "x": 0.0813,
+   "y": 0.2062,
+   "north": 60.9,
+   "links": [
+    {
+     "to": 10,
+     "yaw": 125,
+     "pitch": 29.5
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "name": "Circulacao",
+   "x": 0.5871,
+   "y": 0.5185,
+   "north": -105.7,
+   "links": [
+    {
+     "to": 7,
+     "yaw": -150,
+     "pitch": 13
+    },
+    {
+     "to": 6,
+     "yaw": 130,
+     "pitch": 17.4
+    },
+    {
+     "to": 13,
+     "yaw": 0,
+     "pitch": 36
+    },
+    {
+     "to": 14,
+     "yaw": 45,
+     "pitch": 33.9
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "name": "Circulacao - lavabo",
+   "x": 0.6516,
+   "y": 0.537,
+   "north": -100.9,
+   "links": [
+    {
+     "to": 12,
+     "yaw": -170,
+     "pitch": 36
+    },
+    {
+     "to": 14,
+     "yaw": 75,
+     "pitch": 35.6
+    },
+    {
+     "to": 15,
+     "yaw": -10,
+     "pitch": 36
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "name": "Lavabo",
+   "x": 0.6,
+   "y": 0.6296,
+   "north": -128.1,
+   "links": [
+    {
+     "to": 13,
+     "yaw": -100,
+     "pitch": 35.6
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "name": "Circulacao intima",
+   "x": 0.7032,
+   "y": 0.5123,
+   "north": -2.6,
+   "links": [
+    {
+     "to": 13,
+     "yaw": -105,
+     "pitch": 36
+    },
+    {
+     "to": 16,
+     "yaw": -35,
+     "pitch": 28.1
+    },
+    {
+     "to": 18,
+     "yaw": 80,
+     "pitch": 24.4
+    },
+    {
+     "to": 20,
+     "yaw": 160,
+     "pitch": 34.9
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "name": "Suite 1",
+   "x": 0.6323,
+   "y": 0.3889,
+   "north": 2.2,
+   "links": [
+    {
+     "to": 15,
+     "yaw": 155,
+     "pitch": 28.1
+    },
+    {
+     "to": 17,
+     "yaw": -55,
+     "pitch": 19.4
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "name": "BWC suite 1",
+   "x": 0.4477,
+   "y": 0.2679,
+   "north": 35.6,
+   "links": [
+    {
+     "to": 16,
+     "yaw": 160,
+     "pitch": 19.4
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "name": "Suite 2",
+   "x": 0.8581,
+   "y": 0.4383,
+   "north": -24.3,
+   "links": [
+    {
+     "to": 15,
+     "yaw": -165,
+     "pitch": 24.4
+    },
+    {
+     "to": 19,
+     "yaw": -5,
+     "pitch": 23.1
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "name": "BWC suite 2",
+   "x": 0.8426,
+   "y": 0.263,
+   "north": 84.8,
+   "links": [
+    {
+     "to": 18,
+     "yaw": -100,
+     "pitch": 23.1
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "name": "Acesso suite master",
+   "x": 0.6774,
+   "y": 0.6173,
+   "north": -165.9,
+   "links": [
+    {
+     "to": 15,
+     "yaw": -170,
+     "pitch": 34.9
+    },
+    {
+     "to": 21,
+     "yaw": 45,
+     "pitch": 23.4
+    },
+    {
+     "to": 22,
+     "yaw": -95,
+     "pitch": 26.2
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "name": "Suite master",
+   "x": 0.729,
+   "y": 0.784,
+   "north": 135.9,
+   "links": [
+    {
+     "to": 20,
+     "yaw": 165,
+     "pitch": 23.4
+    },
+    {
+     "to": 22,
+     "yaw": 125,
+     "pitch": 22.7
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "name": "BWC master",
+   "x": 0.8361,
+   "y": 0.6358,
+   "north": 123.0,
+   "links": [
+    {
+     "to": 20,
+     "yaw": 40,
+     "pitch": 26.2
+    }
+   ]
+  }
+ ]
+}

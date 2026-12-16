@@ -1,0 +1,483 @@
+{
+ "id": "253",
+ "scenes": [
+  {
+   "id": 1,
+   "name": "Hall de entrada",
+   "x": 0.6,
+   "y": 0.4647,
+   "north": 56.8,
+   "links": [
+    {
+     "to": 2,
+     "yaw": -20,
+     "pitch": 24.1
+    },
+    {
+     "to": 3,
+     "yaw": 25,
+     "pitch": 16.7
+    },
+    {
+     "to": 4,
+     "yaw": 75,
+     "pitch": 21.8
+    },
+    {
+     "to": 11,
+     "yaw": -110,
+     "pitch": 23.5
+    },
+    {
+     "to": 10,
+     "yaw": -178,
+     "pitch": 29.8
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "name": "Living",
+   "x": 0.4074,
+   "y": 0.4176,
+   "north": 154.4,
+   "links": [
+    {
+     "to": 1,
+     "yaw": -110,
+     "pitch": 24.1
+    },
+    {
+     "to": 3,
+     "yaw": 150,
+     "pitch": 26.9
+    },
+    {
+     "to": 4,
+     "yaw": -145,
+     "pitch": 15.4
+    },
+    {
+     "to": 5,
+     "yaw": -170,
+     "pitch": 15.7
+    },
+    {
+     "to": 9,
+     "yaw": 70,
+     "pitch": 17.6
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "name": "Living - sofa",
+   "x": 0.4148,
+   "y": 0.2765,
+   "north": 23.8,
+   "links": [
+    {
+     "to": 1,
+     "yaw": 160,
+     "pitch": 16.7
+    },
+    {
+     "to": 2,
+     "yaw": -150,
+     "pitch": 26.9
+    },
+    {
+     "to": 4,
+     "yaw": 110,
+     "pitch": 17.2
+    },
+    {
+     "to": 9,
+     "yaw": -95,
+     "pitch": 13.4
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Home",
+   "x": 0.7037,
+   "y": 0.3059,
+   "north": -1.7,
+   "links": [
+    {
+     "to": 1,
+     "yaw": 160,
+     "pitch": 21.8
+    },
+    {
+     "to": 2,
+     "yaw": -110,
+     "pitch": 15.4
+    },
+    {
+     "to": 3,
+     "yaw": -65,
+     "pitch": 17.2
+    },
+    {
+     "to": 5,
+     "yaw": -30,
+     "pitch": 27.6
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name": "Living - home",
+   "x": 0.5852,
+   "y": 0.2059,
+   "north": 7.5,
+   "links": [
+    {
+     "to": 6,
+     "yaw": 0,
+     "pitch": 31.0
+    },
+    {
+     "to": 4,
+     "yaw": 120,
+     "pitch": 27.6
+    },
+    {
+     "to": 2,
+     "yaw": -140,
+     "pitch": 15.7
+    },
+    {
+     "to": 3,
+     "yaw": -105,
+     "pitch": 25.2
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "name": "Cozinha",
+   "x": 0.5156,
+   "y": 0.1,
+   "north": 19.7,
+   "links": [
+    {
+     "to": 5,
+     "yaw": -165,
+     "pitch": 31.0
+    },
+    {
+     "to": 7,
+     "yaw": -100,
+     "pitch": 19.8
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Terraco gourmet - churrasqueira",
+   "x": 0.2667,
+   "y": 0.1235,
+   "north": 117.4,
+   "links": [
+    {
+     "to": 6,
+     "yaw": -175,
+     "pitch": 19.8
+    },
+    {
+     "to": 8,
+     "yaw": 0,
+     "pitch": 30.7
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "name": "Terraco gourmet",
+   "x": 0.1556,
+   "y": 0.2059,
+   "north": 175.9,
+   "links": [
+    {
+     "to": 7,
+     "yaw": -140,
+     "pitch": 30.7
+    },
+    {
+     "to": 9,
+     "yaw": 10,
+     "pitch": 14.8
+    },
+    {
+     "to": 2,
+     "yaw": -55,
+     "pitch": 13.8
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "name": "Terraco gourmet - mesa",
+   "x": 0.1333,
+   "y": 0.4765,
+   "north": -169.3,
+   "links": [
+    {
+     "to": 8,
+     "yaw": -165,
+     "pitch": 14.8
+    },
+    {
+     "to": 2,
+     "yaw": -95,
+     "pitch": 17.6
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "name": "Lavabo",
+   "x": 0.7185,
+   "y": 0.5471,
+   "north": -116.2,
+   "links": [
+    {
+     "to": 1,
+     "yaw": -165,
+     "pitch": 29.8
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "name": "Circulacao intima",
+   "x": 0.6,
+   "y": 0.6294,
+   "north": 156.2,
+   "links": [
+    {
+     "to": 1,
+     "yaw": -175,
+     "pitch": 23.5
+    },
+    {
+     "to": 12,
+     "yaw": 0,
+     "pitch": 34.0
+    },
+    {
+     "to": 13,
+     "yaw": -60,
+     "pitch": 15.6
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "name": "Circulacao suites",
+   "x": 0.5926,
+   "y": 0.7353,
+   "north": -179.4,
+   "links": [
+    {
+     "to": 11,
+     "yaw": -175,
+     "pitch": 34.0
+    },
+    {
+     "to": 16,
+     "yaw": 0,
+     "pitch": 34.1
+    },
+    {
+     "to": 13,
+     "yaw": -100,
+     "pitch": 24.3
+    },
+    {
+     "to": 18,
+     "yaw": 95,
+     "pitch": 29.2
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "name": "Suite 2",
+   "x": 0.4889,
+   "y": 0.8706,
+   "north": 108.9,
+   "links": [
+    {
+     "to": 12,
+     "yaw": 118,
+     "pitch": 24.3
+    },
+    {
+     "to": 14,
+     "yaw": -160,
+     "pitch": 36
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "name": "Suite 2 - closet",
+   "x": 0.5852,
+   "y": 0.8412,
+   "north": -162.2,
+   "links": [
+    {
+     "to": 13,
+     "yaw": 60,
+     "pitch": 36
+    },
+    {
+     "to": 15,
+     "yaw": 0,
+     "pitch": 32.5
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "name": "BWC suite 2",
+   "x": 0.6844,
+   "y": 0.9212,
+   "north": -165.4,
+   "links": [
+    {
+     "to": 14,
+     "yaw": 150,
+     "pitch": 32.5
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "name": "Suite 1",
+   "x": 0.7259,
+   "y": 0.7353,
+   "north": -174.6,
+   "links": [
+    {
+     "to": 12,
+     "yaw": 155,
+     "pitch": 34.1
+    },
+    {
+     "to": 17,
+     "yaw": -150,
+     "pitch": 31.2
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "name": "BWC suite 1",
+   "x": 0.8741,
+   "y": 0.7235,
+   "north": 175.7,
+   "links": [
+    {
+     "to": 16,
+     "yaw": 80,
+     "pitch": 31.2
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "name": "Closet",
+   "x": 0.4415,
+   "y": 0.6906,
+   "north": -157.8,
+   "links": [
+    {
+     "to": 12,
+     "yaw": -45,
+     "pitch": 29.2
+    },
+    {
+     "to": 19,
+     "yaw": 100,
+     "pitch": 30.2
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "name": "Closet - acesso sala de banho",
+   "x": 0.2889,
+   "y": 0.7118,
+   "north": -173.0,
+   "links": [
+    {
+     "to": 18,
+     "yaw": -90,
+     "pitch": 30.2
+    },
+    {
+     "to": 20,
+     "yaw": 100,
+     "pitch": 28.8
+    },
+    {
+     "to": 21,
+     "yaw": 25,
+     "pitch": 30.7
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "name": "Sala de banho",
+   "x": 0.1333,
+   "y": 0.6706,
+   "north": 141.6,
+   "links": [
+    {
+     "to": 19,
+     "yaw": -110,
+     "pitch": 28.8
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "name": "Suite master",
+   "x": 0.2741,
+   "y": 0.8318,
+   "north": 156.3,
+   "links": [
+    {
+     "to": 19,
+     "yaw": -165,
+     "pitch": 30.7
+    },
+    {
+     "to": 22,
+     "yaw": 15,
+     "pitch": 30.0
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "name": "Suite master - cama",
+   "x": 0.1259,
+   "y": 0.8706,
+   "north": 108.3,
+   "links": [
+    {
+     "to": 21,
+     "yaw": 180,
+     "pitch": 30.0
+    }
+   ]
+  }
+ ]
+}
