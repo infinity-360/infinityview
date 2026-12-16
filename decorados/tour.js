@@ -192,16 +192,6 @@ async function go(id, link = null, opt = {}) {
   const slow = setTimeout(() => { spinner = document.createElement('div'); spinner.className = 'spin'; document.body.append(spinner); }, 900);
   const f0 = opt.intro ? baseFov() : S.fov;
   try {
-    let pt = 0;
-    if (link) {
-      // turn toward the hotspot while the zoom accelerates; the zoom never stops, so there is no pause
-      const y0 = S.yaw, p0 = S.pitch, dy = wrap(link.yaw - y0);
-      pt = -link.pitch * .4;
-      const T1 = 520 + Math.min(380, Math.abs(dy) * 2.2);
-      await tween(T1, k => { const e = ease(k); S.yaw = y0 + dy * e; S.pitch = p0 + (pt - p0) * e; S.fov = f0 * (1 - .22 * k * k); }, t => t);
-      let ready = false; load.then(() => ready = true, () => ready = true);
-      while (!ready) { S.fov = Math.max(f0 * .4, S.fov * .996); await new Promise(requestAnimationFrame); }
-    }
     const g = await load;
     clearTimeout(slow); spinner?.remove(); spinner = null;
     // where to face on arrival, in the target's own frame
@@ -210,7 +200,8 @@ async function go(id, link = null, opt = {}) {
     if (link) A = back ? wrap(back.yaw + 180) : wrap(bearing(from, to) + to.north);
     else if (from) A = wrap(S.yaw - from.north + to.north);
     else A = 0;
-    const theta = wrap(A - S.yaw);
+    // no camera move: keep the view's offset from the walking direction (link.yaw old frame -> A new frame)
+    const theta = link ? wrap(A - link.yaw) : wrap(A - S.yaw);
     g.rotation.y = rad(theta);
     setOpacity(g, 0, 1);
     scene.add(g);
@@ -223,21 +214,9 @@ async function go(id, link = null, opt = {}) {
       $('#veil').classList.add('off');
       const y0 = S.yaw;
       await tween(2600, k => { S.yaw = y0 + 50 * k; S.pitch = -8 * (1 - k); S.fov = 110 + (f0 - 110) * k; }, easeOut);
-    } else if (link) {
-      // old view keeps pushing forward while the new one fades in zoomed and opens up (two fovs, see render loop)
-      const fz = S.fov, rate = f0 * .44 / 900, p1 = S.pitch;
-      S.next = g; S.fovNew = f0 * .62;
-      await tween(950, k => {
-        S.fov = Math.max(12, fz - rate * 950 * k);
-        S.fovNew = f0 * .62 + f0 * .38 * easeOut(k);
-        S.pitch = p1 + (pt * .3 - p1) * easeOut(k);
-        setOpacity(g, Math.min(1, k / .6) ** 2 * (3 - 2 * Math.min(1, k / .6)));
-      }, t => t);
-      S.fov = f0; S.next = null;
     } else {
-      const fz = S.fov;
-      await Promise.all([tween(800, k => setOpacity(g, k)), tween(800, k => { S.fov = fz * (1 + .08 * (1 - Math.sin(k * Math.PI / 2))) ; })]);
-      S.fov = fz;
+      // plain, motionless crossfade
+      await tween(900, k => setOpacity(g, k), t => t * t * (3 - 2 * t));
     }
     if (old) scene.remove(old);
     // normalise: no mesh rotation, camera carries it
@@ -322,20 +301,8 @@ renderer.setAnimationLoop(now => {
     }
   }
   camera.rotation.set(rad(S.pitch), -rad(S.yaw), 0);
-  if (S.next && S.group) {
-    // transition: old pano at its own (zooming) fov, new pano on top at the opening fov
-    renderer.autoClear = false; renderer.clear();
-    S.next.visible = false;
-    camera.fov = S.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
-    renderer.render(scene, camera);
-    S.next.visible = true; S.group.visible = false;
-    camera.fov = S.fovNew; camera.updateProjectionMatrix();
-    renderer.render(scene, camera);
-    S.group.visible = true; renderer.autoClear = true;
-  } else {
-    camera.fov = S.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
-    renderer.render(scene, camera);
-  }
+  camera.fov = S.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+  renderer.render(scene, camera);
   uploads.shift()?.();
   placeHotspots();
   if (S.cur) {
