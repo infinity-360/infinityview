@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <base href="https://marcianoschuster.aeronsolutions.com.br/imovel-1/">
+    <title>Casa com piscina · Tour 360° · Marciano Schuster Imobiliária</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <!-- AERON: escala geral 1 preserva os breakpoints da skin no mobile (lição 43). -->
+    <meta name="viewport" id="metaViewport" content="initial-scale=1, width=device-width, viewport-fit=cover" data-tdv-general-scale="1"/>
+    <meta name="apple-mobile-web-app-capable" content="yes"/>
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="preload" href="https://infinityview360.com.br/imovel142/pt.txt" as="fetch" crossorigin="anonymous"/>
+    <script>(function () { var N = "https://infinityview360.com.br/imovel142/pt.txt", f = function (u) { return /locale\/pt\.txt/.test(String(u)) ? N : u; };
+      var o = XMLHttpRequest.prototype.open; XMLHttpRequest.prototype.open = function (m, u) { arguments[1] = f(u); return o.apply(this, arguments); };
+      var g = window.fetch; window.fetch = function (u, i) { return g.call(this, typeof u === "string" ? f(u) : u, i); }; })();</script>
+	<link rel="preload" href="script.js?v=1796517034136" as="script"/>
+	<link rel="preload" href="media/panorama_4C89F9A3_47ED_67F5_41CD_35AE3767A509_0/r/2/0_0.jpg?v=1796517034136" as="image"/>
+	<link rel="preload" href="media/panorama_4C89F9A3_47ED_67F5_41CD_35AE3767A509_0/l/2/0_0.jpg?v=1796517034136" as="image"/>
+	<link rel="preload" href="media/panorama_4C89F9A3_47ED_67F5_41CD_35AE3767A509_0/u/2/0_0.jpg?v=1796517034136" as="image"/>
+	<link rel="preload" href="media/panorama_4C89F9A3_47ED_67F5_41CD_35AE3767A509_0/d/2/0_0.jpg?v=1796517034136" as="image"/>
+	<link rel="preload" href="media/panorama_4C89F9A3_47ED_67F5_41CD_35AE3767A509_0/f/2/0_0.jpg?v=1796517034136" as="image"/>
+	<link rel="preload" href="media/panorama_4C89F9A3_47ED_67F5_41CD_35AE3767A509_0/b/2/0_0.jpg?v=1796517034136" as="image"/>
+	<meta name="description" content="Tour virtual em 360° de uma casa com piscina, quiosque e área gourmet, apresentada pela Marciano Schuster Imobiliária, de Venâncio Aires/RS."/>
+	<meta name="theme-color" content="#012040"/>
+    <meta name="robots" content="noindex, nofollow">
+    <!-- AERON: Open Graph (prévia do WhatsApp). Ao publicar em outro endereço, trocar og:url e og:image pela URL nova. -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Marciano Schuster Imobiliária">
+    <meta property="og:title" content="Casa com piscina · Tour 360° · Marciano Schuster Imobiliária">
+    <meta property="og:description" content="Conheça a casa por dentro e por fora em um tour virtual 360°, com piscina, quiosque e área gourmet.">
+    <meta property="og:url" content="https://infinityview360.com.br/imovel142/">
+    <meta property="og:image" content="https://infinityview360.com.br/imovel142/capa.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Vista aérea da piscina e do jardim da casa">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- AERON: player com assinatura contextual AERON; cache-buster próprio. -->
+    <script src="lib/tdvplayer.js?v=20261205-aeron1"></script>
+    <script src="script.js?v=1796517034136"></script>
+    <script type="text/javascript">
+        var tour;
+        var devicesUrl = {"general":"script_general.js?v=20261210-1-nadir2"};
+
+        (function()
+        {
+            var deviceType = ['general'];
+            if(TDV.PlayerAPI.mobile)
+                deviceType.unshift('mobile');
+            if(TDV.PlayerAPI.device == TDV.PlayerAPI.DEVICE_IPAD)
+                deviceType.unshift('ipad');
+            var url;
+            for(var i=0; i<deviceType.length; ++i) {
+                var d = deviceType[i];
+                if(d in devicesUrl) {
+                    url = devicesUrl[d];
+                    break;
+                }
+            }
+            if(typeof url == "object") {
+                var orient = TDV.PlayerAPI.getOrientation();
+                if(orient in url) {
+                    url = url[orient];
+                }
+            }
+            var link = document.createElement('link');
+            link.rel = 'preload';
+            link.href = url;
+            link.as = 'script';
+            var el = document.getElementsByTagName('script')[0];
+            el.parentNode.insertBefore(link, el);
+        })();
+
+        function loadTour()
+        {
+            if(tour) return;
+
+            if (/AppleWebKit/.test(navigator.userAgent) && /Mobile\/\w+/.test(navigator.userAgent)) {
+                var preloadContainer = document.getElementById('preloadContainer');
+                if(preloadContainer)
+                    document.body.style.backgroundColor = window.getComputedStyle(preloadContainer).backgroundColor;
+            }
+
+            var settings = new TDV.PlayerSettings();
+            settings.set(TDV.PlayerSettings.CONTAINER, document.getElementById('viewer'));
+            settings.set(TDV.PlayerSettings.WEBVR_POLYFILL_URL, 'lib/WebVRPolyfill.js?v=1796517034136');
+            settings.set(TDV.PlayerSettings.HLS_URL, 'lib/Hls.js?v=1796517034136');
+            settings.set(TDV.PlayerSettings.QUERY_STRING_PARAMETERS, 'v=1796517034136');
+
+            tour = new TDV.Tour(settings, devicesUrl);
+            tour.bind(TDV.Tour.EVENT_TOUR_INITIALIZED, onVirtualTourInit);
+            tour.bind(TDV.Tour.EVENT_TOUR_LOADED, onVirtualTourLoaded);
+            tour.bind(TDV.Tour.EVENT_TOUR_ENDED, onVirtualTourEnded);
+            tour.load();
+        }
+
+        function pauseTour()
+        {
+            if(!tour)
+                return;
+
+            tour.pause();
+        }
+
+        function resumeTour()
+        {
+            if(!tour)
+                return;
+
+            tour.resume();
+        }
+
+        function onVirtualTourInit()
+        {
+            var updateTexts = function() {
+                // AERON: preserva o título definido no <title> da skin (lição 42).
+                if (!document.title) document.title = this.trans("tour.name")
+            };
+
+            tour.locManager.bind(TDV.Tour.LocaleManager.EVENT_LOCALE_CHANGED, updateTexts.bind(tour.locManager));
+            
+            if (tour.player.cookiesEnabled)
+                enableCookies();
+            else
+                tour.player.bind('enableCookies', enableCookies);
+        }
+
+        function onVirtualTourLoaded()
+        {
+            disposePreloader();
+            // AERON: avisa a skin de que o player e a playlist estão prontos.
+            window.msTourLoaded = true;
+            document.dispatchEvent(new Event("aeron:tourloaded"));
+        }
+
+        function onVirtualTourEnded()
+        {
+
+        }
+
+        function enableCookies()
+        {
+            
+        }
+
+        function setMediaByIndex(index) {
+            if(!tour)
+                return;
+
+            tour.setMediaByIndex(index);
+        }
+
+        function setMediaByName(name)
+        {
+            if(!tour)
+                return;
+
+            tour.setMediaByName(name);
+        }
+
+        function showPreloader()
+        {
+            var preloadContainer = document.getElementById('preloadContainer');
+            if(preloadContainer != undefined)
+                preloadContainer.style.opacity = 1;
+        }
+
+        function disposePreloader()
+        {
+            var preloadContainer = document.getElementById('preloadContainer');
+            if(preloadContainer == undefined)
+                return;
+
+            var transitionEndName = transitionEndEventName();
+            if(transitionEndName)
+            {
+                preloadContainer.addEventListener(transitionEndName, hide, false);
+                preloadContainer.style.opacity = 0;
+                setTimeout(hide, 500); //Force hide. Some cases the transitionend event isn't dispatched with an iFrame.
+            }
+            else
+            {
+                hide();
+            }
+
+            function hide()
+            {
+                
+                document.body.style.backgroundColor = window.getComputedStyle(preloadContainer).backgroundColor;
+                preloadContainer.style.visibility = 'hidden';
+                preloadContainer.style.display = 'none';
+                var videoList = preloadContainer.getElementsByTagName("video");
+                for(var i=0; i<videoList.length; ++i)
+                {
+                    var video = videoList[i];
+                    video.pause();
+                    while (video.children.length)
+                        video.removeChild(video.children[0]);
+                }
+            }
+
+            function transitionEndEventName () {
+                var el = document.createElement('div');
+                var transitions = {
+                        'transition':'transitionend',
+                        'OTransition':'otransitionend',
+                        'MozTransition':'transitionend',
+                        'WebkitTransition':'webkitTransitionEnd'
+                    };
+
+                var t;
+                for (t in transitions) {
+                    if (el.style[t] !== undefined) {
+                        return transitions[t];
+                    }
+                }
+
+                return undefined;
+            }
+        }
+
+        function onBodyClick(){
+            document.body.removeEventListener("click", onBodyClick);
+            document.body.removeEventListener("touchend", onBodyClick);
+            
+        }
+
+        function onLoad() {
+            if (/AppleWebKit/.test(navigator.userAgent) && /Mobile\/\w+/.test(navigator.userAgent))
+            {
+                var onOrientationChange = function()
+                {
+                    document.documentElement.style.height = 'initial';
+                    Array.from(document.querySelectorAll('.fill-viewport')).forEach(function(element)
+                    {
+                        element.classList.toggle('landscape-right', window.orientation == -90);
+                        element.classList.toggle('landscape-left', window.orientation == 90);
+                    });
+                    setTimeout(function()
+                    {
+                        document.documentElement.style.height = '100%';
+                    }, 500);
+                };
+                window.addEventListener('orientationchange', onOrientationChange);
+                onOrientationChange();
+            }
+
+            // AERON: o player só é criado pelo gesto em "Explorar o imóvel" (ms-skin.js, lição 39).
+            if (isOVRWeb()){
+                showPreloader();
+                loadTour();
+            }
+        }
+
+        function playVideo(video) {
+            function isSafariDesktopV11orGreater() {
+                return /^((?!chrome|android|crios|ipad|iphone).)*safari/i.test(navigator.userAgent) && parseFloat(/Version\/([0-9]+\.[0-9]+)/i.exec(navigator.userAgent)[1]) >= 11;
+            }
+
+            function hasAudio (video) {
+                return video.mozHasAudio ||
+                       Boolean(video.webkitAudioDecodedByteCount) ||
+                       Boolean(video.audioTracks && video.audioTracks.length);
+            }
+
+            function detectUserAction() {
+                var onVideoClick = function(e) {
+                    if(video.paused) {
+                        video.play();
+                    }
+                    video.muted = false;
+                    if(hasAudio(video))
+                    {
+                        e.stopPropagation();
+                        e.stopImmediatePropagation();
+                        e.preventDefault();
+                    }
+
+                    video.removeEventListener('click', onVideoClick);
+                    video.removeEventListener('touchend', onVideoClick);
+                };
+                video.addEventListener("click", onVideoClick);
+                video.addEventListener("touchend", onVideoClick);
+            }
+
+            if (isSafariDesktopV11orGreater()) {
+                video.muted = true;
+                video.play();
+            } else {
+                var canPlay = true;
+                var promise = video.play();
+                if (promise) {
+                    promise.catch(function() {
+                        video.muted = true;
+                        video.play();
+                        detectUserAction();
+                    });
+                } else {
+                    canPlay = false;
+                }
+
+                if (!canPlay || video.muted) {
+                    detectUserAction();
+                }
+            }
+        }
+
+        function isOVRWeb(){
+            return window.location.hash.substring(1).split('&').indexOf('ovrweb') > -1;
+        }
+
+        function getParams(params) {
+            var queryDict = {}; params.split("&").forEach(function(item) {var k = item.split("=")[0], v = decodeURIComponent(item.split("=")[1]);queryDict[k.toLowerCase()] = v});
+            return queryDict;
+        }
+
+        document.addEventListener('DOMContentLoaded', onLoad);
+    </script>
+    <style type="text/css">
+        html, body { height:100%; width:100%; height:100vh; width:100vw; margin:0; padding:0; overflow:hidden; }
+        .fill-viewport { position:fixed; top:0; left:0; right:0; bottom:0; padding:0; margin:0; overflow: hidden; }
+        .fill-viewport.landscape-left { left: env(safe-area-inset-left); }
+		.fill-viewport.landscape-right { right: env(safe-area-inset-right); }
+        #viewer { z-index:1; }
+        #preloadContainer { z-index:2; opacity:0; background-color:#ffffff; transition: opacity 0.5s; -webkit-transition: opacity 0.5s; -moz-transition: opacity 0.5s; -o-transition: opacity 0.5s;}
+    </style>
+
+    <!-- AERON SKIN · Marciano Schuster Imobiliária -->
+    <style>body{background:#ffffff}#ms-skin:not(.ms-ready){visibility:hidden}</style>
+    <link rel="icon" type="image/png" sizes="32x32" href="aeron/assets/favicon-32.png?v=20261210-1">
+    <link rel="apple-touch-icon" href="aeron/assets/favicon-180.png?v=20261210-1">
+    <link rel="preload" href="https://infinityview360.com.br/imovel142/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="https://infinityview360.com.br/imovel142/ms-skin.css">
+    
+</head>
+<body>
+    <div id="preloadContainer" class="fill-viewport"><div class="ms-preload"><img src="aeron/assets/logo-marciano-schuster.svg?v=20261210-1" alt="" width="320" height="137"><span>Carregando o tour 360°…</span></div></div>
+    <div id="viewer" class="fill-viewport"></div>
+    <div id="ms-skin" class="ms-skin">
+      <section id="ms-welcome" class="ms-welcome" aria-labelledby="ms-welcome-title">
+        <picture class="ms-welcome-photo">
+          <source media="(max-width:700px) and (orientation:portrait)" srcset="aeron/assets/abertura-mobile.jpg?v=20261210-1">
+          <img src="aeron/assets/abertura-desktop.jpg?v=20261210-1" alt="Vista aérea da piscina e do jardim com palmeiras" fetchpriority="high">
+        </picture>
+        <div class="ms-intro">
+          <img class="ms-logo" src="aeron/assets/logo-marciano-schuster.svg?v=20261210-1" alt="Marciano Schuster Imobiliária" width="320" height="137">
+          <svg class="ms-swoosh" viewBox="0 0 320 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 11C70 3 170 1 318 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <h1 id="ms-welcome-title">Conheça a casa por dentro e por fora.</h1>
+          <p class="ms-lead">Tour virtual em 360° com piscina, quiosque, área gourmet e imagens feitas com drone.</p>
+          <ul class="ms-summary">
+            <li><strong>35</strong> ambientes em 360°</li>
+            <li><strong>4</strong> setores: chegada, térreo, segundo andar e lazer</li>
+            <li><strong>13</strong> fotos e vídeos aéreos</li>
+          </ul>
+          <div class="ms-intro-actions">
+            <button type="button" id="ms-enter" class="ms-primary ms-enter"><span id="ms-enter-label">Explorar o imóvel</span></button>
+            <button type="button" id="ms-intro-gallery" class="ms-textlink">Ver fotos e vídeos de drone</button>
+          </div>
+          <div class="ms-intro-foot">
+            <span>CRECI 23.735J</span>
+            <a href="https://infinityview360.com.br" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px">Desenvolvido por: <img src="https://infinityview360.com.br/logo-horizontal.png" alt="Infinity 360" width="517" height="97" style="height:24px;width:auto;display:block;background:#012040;padding:5px;border-radius:6px"></a>
+          </div>
+        </div>
+      </section>
+
+      <main id="ms-ui" class="ms-ui" hidden>
+        <button type="button" id="ms-home" class="ms-brand ms-control" aria-label="Voltar à apresentação do imóvel">
+          <img src="aeron/assets/logo-marciano-schuster.svg?v=20261210-1" alt="" width="320" height="137">
+        </button>
+
+        <div class="ms-actions">
+          <a id="ms-contact" class="ms-primary ms-contact ms-control" target="_blank" rel="noopener" aria-label="Falar com a imobiliária pelo WhatsApp">Falar com a imobiliária</a>
+          <div class="ms-utilities">
+            <button type="button" id="ms-music" class="ms-utility ms-control" aria-label="Desativar música" aria-pressed="false" title="Desativar música">
+              <svg class="ms-icon-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+              <svg class="ms-icon-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg>
+            </button>
+            <button type="button" id="ms-hide" class="ms-utility" aria-label="Ocultar menus" aria-pressed="false" title="Ocultar menus">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+            <button type="button" id="ms-fullscreen" class="ms-utility ms-control" aria-label="Tela cheia" aria-pressed="false" title="Tela cheia">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
+            </button>
+            <button type="button" id="ms-share" class="ms-utility ms-control" aria-label="Compartilhar tour" title="Compartilhar tour">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="ms-scene ms-control" aria-live="polite">
+          <button type="button" id="ms-prev" class="ms-step" aria-label="Ambiente anterior">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>
+          </button>
+          <div class="ms-scene-text">
+            <span id="ms-scene-group" class="ms-scene-group">Tour 360°</span>
+            <strong id="ms-scene-name" class="ms-scene-name">Carregando…</strong>
+          </div>
+          <button type="button" id="ms-next" class="ms-step" aria-label="Próximo ambiente">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>
+          </button>
+        </div>
+
+        <nav class="ms-menu ms-control" aria-label="Menu do imóvel">
+          <button type="button" data-panel="scenes" aria-expanded="false">Ambientes</button>
+          <button type="button" data-panel="gallery" aria-expanded="false">Galeria</button>
+          <button type="button" data-panel="info" aria-expanded="false">O imóvel</button>
+          <button type="button" data-panel="help" aria-expanded="false">Ajuda</button>
+        </nav>
+      </main>
+
+      <dialog id="ms-panel" class="ms-panel" aria-labelledby="ms-panel-title">
+        <div class="ms-panel-head">
+          <h2 id="ms-panel-title">Ambientes</h2>
+          <button type="button" id="ms-close" class="ms-close" aria-label="Fechar painel">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <div id="ms-panel-content" class="ms-panel-content"></div>
+      </dialog>
+
+      <div id="ms-viewer" class="ms-viewer" role="dialog" aria-modal="true" aria-label="Galeria de imagens aéreas" hidden>
+        <button type="button" id="ms-viewer-close" class="ms-viewer-x" aria-label="Fechar galeria"><span>Fechar</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+        <div class="ms-viewer-stage" id="ms-viewer-stage"></div>
+        <div class="ms-viewer-bar">
+          <span id="ms-viewer-caption" class="ms-viewer-caption"></span>
+          <div class="ms-viewer-nav">
+            <button type="button" id="ms-viewer-prev" class="ms-utility" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
+            <button type="button" id="ms-viewer-next" class="ms-utility" aria-label="Próxima"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div id="ms-toast" class="ms-toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <script src="aeron/aeron-3dvista-api.js?v=0.1.0"></script>
+    <script src="aeron/ms-imovel.js?v=20261210-1"></script>
+    <script src="https://infinityview360.com.br/imovel142/ms-skin.js?v=20261210-1"></script>
+    <script>window.addEventListener("contextmenu", function (e) { e.preventDefault(); e.stopImmediatePropagation(); }, true);</script>
+
+</body>
+</html>
