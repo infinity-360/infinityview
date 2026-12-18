@@ -33,7 +33,8 @@ body{background:var(--cream);color:var(--ink)}
 .item{display:flex;flex-direction:column;background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid #ebe5d4;transition:transform .2s,box-shadow .2s}
 .item:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(20,18,16,.08)}
 .item .ph{position:relative;aspect-ratio:4/3;background:#efe9da}
-.item .ph img{width:100%;height:100%;object-fit:cover}
+.item .ph{overflow:hidden}
+.item .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .item .tag{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:5px 10px;border-radius:999px}
 .item .body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
 .item h3{font-size:1.55rem}
