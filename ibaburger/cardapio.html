@@ -82,6 +82,10 @@ body.has-cart .fab-wa{bottom:92px}
 .note{font-size:.8rem;color:#6b6457;margin-bottom:12px}
 .sheet footer .btn{width:100%}
 .err{color:var(--red);font-size:.85rem;font-weight:600;min-height:1.2em;margin-bottom:6px}
+.fb{margin-top:12px;font-size:.85rem;color:#5c564c}
+.fb div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.fb .btn{padding:11px 10px;font-size:.85rem}
+.fb .btn-ghost{color:var(--ink);border-color:#cfc6af}
 .empty{text-align:center;color:#6b6457;padding:40px 0}
 </style>
 </head>
@@ -148,7 +152,11 @@ body.has-cart .fab-wa{bottom:92px}
       <div class="tot"><span>Subtotal</span><span id="dtotal"></span></div>
       <p class="note">A taxa de entrega é confirmada pelo WhatsApp.</p>
       <p class="err" id="err" role="alert"></p>
-      <button class="btn btn-wa" id="send">Enviar pedido pelo WhatsApp</button>
+      <a class="btn btn-wa" id="send" href="https://api.whatsapp.com/send?phone=5544991170432" rel="noopener">Enviar pedido pelo WhatsApp</a>
+      <div class="fb" id="fallback" hidden>
+        <p>O WhatsApp não abriu? Toque em “Abrir WhatsApp” ou copie o pedido e envie para (44) 99117-0432.</p>
+        <div><a class="btn btn-wa" id="fbopen" href="https://api.whatsapp.com/send?phone=5544991170432" target="_blank" rel="noopener">Abrir WhatsApp</a><button class="btn btn-ghost" id="copy" type="button">Copiar pedido</button></div>
+      </div>
     </footer>
   </aside>
 </div>
@@ -233,19 +241,26 @@ function mensagem(d) {
     `*Pagamento:* ${d.pagamento}${d.pagamento === 'Dinheiro' && d.troco ? ` (troco para ${d.troco})` : ''}`,
     d.obs ? `*Obs.:* ${d.obs}` : null].filter(l => l !== null).join('\n');
 }
-$('#send').onclick = () => {
-  const d = Object.fromEntries(new FormData(f)); Object.keys(d).forEach(k => d[k] = d[k].trim());
+const dados = () => { const d = Object.fromEntries(new FormData(f)); Object.keys(d).forEach(k => d[k] = d[k].trim()); return d; };
+// O botão é um link <a> de verdade: navegadores de apps (Instagram, WhatsApp) e o Safari bloqueiam abrir por script, mas não um toque em link.
+$('#send').onclick = e => {
+  const d = dados();
   let err = '';
   if (!d.nome) err = 'Informe seu nome.';
   else if (d.tipo === 'Entrega' && !d.endereco) err = 'Informe o endereço de entrega.';
   else if (d.tipo === 'Entrega' && total() < PEDIDO_MINIMO) err = `Pedido mínimo para entrega: ${brl(PEDIDO_MINIMO)}.`;
   $('#err').textContent = err;
-  if (err) return;
-  const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensagem(d))}`;
-  // celular: abre o app do WhatsApp na mesma página (Safari do iPhone bloqueia nova aba)
-  if (matchMedia('(pointer: coarse)').matches) { location.href = url; return; }
-  const w = window.open(url, '_blank');
-  if (w) w.opener = null; else location.href = url;
+  if (err) { e.preventDefault(); return; }
+  const url = `https://api.whatsapp.com/send?phone=${WHATSAPP}&text=${encodeURIComponent(mensagem(d))}`;
+  e.currentTarget.href = $('#fbopen').href = url; // o toque segue o link já atualizado
+  e.currentTarget.target = matchMedia('(pointer: coarse)').matches ? '_self' : '_blank';
+  setTimeout(() => $('#fallback').hidden = false, 1500);
+};
+$('#copy').onclick = async () => {
+  const txt = mensagem(dados());
+  try { await navigator.clipboard.writeText(txt); }
+  catch { const t = document.createElement('textarea'); t.value = txt; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
+  $('#copy').textContent = '✓ Copiado! Cole na conversa';
 };
 render();
 
