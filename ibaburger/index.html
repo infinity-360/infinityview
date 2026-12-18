@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iba Burger | Hamburgueria Artesanal em Maringá</title>
+<meta name="description" content="Iba Burger – hamburgueria artesanal em Maringá. Burgers de 150g selados na manteiga, combos e porções. Peça pelo WhatsApp ou iFood. Av. Curitiba, 53 – Zona 4.">
+<meta property="og:title" content="Iba Burger | Hamburgueria Artesanal em Maringá">
+<meta property="og:description" content="Veja o cardápio e peça pelo WhatsApp ou iFood.">
+<meta property="og:image" content="img/logo.png">
+<meta name="theme-color" content="#141210">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.hero{position:relative;overflow:hidden;padding:70px 0 90px;background:radial-gradient(1000px 500px at 80% 30%,rgba(179,32,42,.28),transparent 60%),var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(3.4rem,8.5vw,7.2rem);margin:14px 0 18px}
+.hero h1 em{font-style:normal;color:var(--red2)}
+.hero p.lead{font-size:1.12rem;color:#cfc8b8;max-width:520px;margin-bottom:30px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.badge-mff{display:inline-flex;align-items:center;gap:8px;background:rgba(244,240,228,.07);border:1px solid rgba(244,240,228,.14);padding:7px 14px;border-radius:999px;font-size:.82rem;font-weight:600}
+.hero-img{position:relative}
+.hero-img img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:28px;box-shadow:0 40px 80px rgba(0,0,0,.55)}
+.hero-img .tag{position:absolute;left:-18px;bottom:28px;background:var(--cream);color:var(--ink);padding:14px 18px;border-radius:14px;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.hero-img .tag b{font-family:var(--display);font-size:1.6rem;font-weight:400;display:block;line-height:1}
+.hero-img .tag small{font-size:.8rem;color:#5c564c}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero-img{max-width:460px}.hero-img .tag{left:12px}}
+
+.strip{background:var(--red);color:#fff;padding:16px 0;overflow:hidden}
+.strip .wrap{display:flex;justify-content:space-around;flex-wrap:wrap;gap:10px 30px;font-family:var(--display);font-size:1.45rem;letter-spacing:.05em}
+
+section.block{padding:90px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:36px;flex-wrap:wrap}
+.head h2{font-size:clamp(2.6rem,5vw,4rem);margin-top:8px}
+.light{background:var(--cream);color:var(--ink)}
+.light .btn-ghost{color:var(--ink);border-color:rgba(20,18,16,.3)}
+
+.favs{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.fav{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 2px 0 rgba(0,0,0,.04);transition:transform .2s}
+.fav:hover{transform:translateY(-4px)}
+.fav img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.fav div{padding:16px 18px 20px}
+.fav h3{font-size:1.65rem}
+.fav p{font-size:.86rem;color:#6b6457;margin:6px 0 12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fav strong{color:var(--red);font-size:1.05rem}
+@media(max-width:900px){.favs{grid-template-columns:repeat(2,1fr)}}
+
+.order{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.order a{display:block;padding:30px;border-radius:var(--r);background:var(--ink2);border:1px solid rgba(244,240,228,.08);transition:transform .2s,border-color .2s}
+.order a:hover{transform:translateY(-4px);border-color:rgba(244,240,228,.3)}
+.order .ic{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;margin-bottom:18px;font-weight:800;font-size:1rem}
+.order .ic svg{width:28px;height:28px}
+.order h3{font-size:2rem}
+.order p{color:#b5ad9d;font-size:.93rem;margin-top:6px}
+@media(max-width:800px){.order{grid-template-columns:1fr}}
+
+.gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.gallery a{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:3/4}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.gallery a:hover img{transform:scale(1.06)}
+@media(max-width:800px){.gallery{grid-template-columns:repeat(3,1fr)}}
+
+.info{display:grid;grid-template-columns:1fr 1.2fr;gap:30px}
+.card{background:var(--ink2);border:1px solid rgba(244,240,228,.08);border-radius:var(--r);padding:30px}
+.card h3{font-size:1.9rem;margin-bottom:14px}
+.hours li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed rgba(244,240,228,.14);list-style:none;font-size:.95rem}
+.hours li span:last-child{font-weight:700}
+.addr{margin-top:22px;font-size:.95rem;color:#cfc8b8}
+.addr b{color:var(--cream);display:block;font-size:1.05rem}
+.map{border-radius:var(--r);overflow:hidden;min-height:340px;border:1px solid rgba(244,240,228,.08)}
+.map iframe{width:100%;height:100%;min-height:340px;border:0;filter:grayscale(.3) contrast(1.05)}
+@media(max-width:800px){.info{grid-template-columns:1fr}}
+
+.review{text-align:center;padding:80px 0;background:radial-gradient(600px 300px at 50% 0,rgba(179,32,42,.3),transparent),var(--ink)}
+.review h2{font-size:clamp(2.4rem,5vw,3.6rem);margin:10px 0 14px}
+.review p{color:#b5ad9d;margin-bottom:26px}
+.stars{color:#f5b301;font-size:1.6rem;letter-spacing:4px}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/logo.png" alt="Logo Iba Burger" width="44" height="44"><span>IBA <b>BURGER</b></span></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="cardapio.html">Cardápio</a><a href="#pedir">Como pedir</a><a href="#insta">Instagram</a><a href="#visite">Horários</a>
+    </nav>
+    <a class="btn btn-red" href="cardapio.html">Fazer pedido</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="badge-mff">🥈 2º lugar – Categoria Profissional MFF 2025</span>
+      <h1>Hambúrguer artesanal <em>de verdade.</em></h1>
+      <p class="lead">Blend de 150g suculento, pães selados na manteiga e o nosso molho especial Iba. Feito na hora, aqui na Zona 4 de Maringá.</p>
+      <div class="ctas">
+        <a class="btn btn-red" href="cardapio.html">Ver cardápio completo →</a>
+        <a class="btn btn-wa" href="https://wa.me/5544991170432?text=Ol%C3%A1%2C%20Iba%20Burger!%20Quero%20fazer%20um%20pedido." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.9 17.9L.2 24l6.3-1.6A11.8 11.8 0 0 0 23.8 12c0-3.2-1.2-6.1-3.4-8.4z"/></svg>Pedir no WhatsApp</a>
+        <a class="btn btn-ifood" data-ifood href="#" target="_blank" rel="noopener">Pedir no iFood</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="https://files.menudino.com/merchants/8f876a3e-5a21-4a53-afed-191bc13219ac/items/images/large/1ec9f356-cc77-4422-a115-3b49b14f6093_20250805185536.webp" alt="Burger Inconfundível da Iba Burger" width="600" height="600">
+      <div class="tag"><b>Inconfundível</b><small>O mais pedido da casa</small></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip"><div class="wrap"><span>Blend 150g</span><span>★</span><span>Pão selado na manteiga</span><span>★</span><span>Molho especial Iba</span><span>★</span><span>Opções zero lactose</span></div></div>
+
+<section class="block light">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow">Os queridinhos</span><h2>Burgers da casa</h2></div>
+      <a class="btn btn-ghost" href="cardapio.html#burgers">Ver todos os burgers</a>
+    </div>
+    <div class="favs" id="favs"></div>
+  </div>
+</section>
+
+<section class="block" id="pedir">
+  <div class="wrap">
+    <div class="head"><div><span class="eyebrow">Peça do seu jeito</span><h2>Como fazer seu pedido</h2></div></div>
+    <div class="order">
+      <a href="cardapio.html">
+        <div class="ic" style="background:var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+        <h3>Cardápio online</h3><p>Monte seu pedido no site, por categoria, e envie pronto pelo WhatsApp.</p>
+      </a>
+      <a href="https://wa.me/5544991170432?text=Ol%C3%A1%2C%20Iba%20Burger!%20Quero%20fazer%20um%20pedido." target="_blank" rel="noopener">
+        <div class="ic" style="background:var(--wa)"><svg viewBox="0 0 24 24" fill="#08311a"><path d="M12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.9 17.9L.2 24l6.3-1.6A11.8 11.8 0 0 0 23.8 12c0-3.2-1.2-6.1-3.4-8.4z"/></svg></div>
+        <h3>WhatsApp</h3><p>(44) 99117-0432 – fale direto com a gente, tire dúvidas e peça.</p>
+      </a>
+      <a data-ifood href="#" target="_blank" rel="noopener">
+        <div class="ic" style="background:var(--ifood);color:#fff">iFood</div>
+        <h3>iFood</h3><p>Prefere o app? Encontre a Iba Burger no iFood e peça por lá.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="block light" id="insta">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow">@iba_burger</span><h2>Direto do Instagram</h2></div>
+      <a class="btn btn-ghost" href="https://www.instagram.com/iba_burger" target="_blank" rel="noopener">Seguir no Instagram</a>
+    </div>
+    <div class="gallery">
+      <a href="https://www.instagram.com/iba_burger" target="_blank" rel="noopener"><img src="img/ig1.jpg" alt="Post da Iba Burger no Instagram" loading="lazy"></a>
+      <a href="https://www.instagram.com/iba_burger" target="_blank" rel="noopener"><img src="img/ig5.jpg" alt="Post da Iba Burger no Instagram" loading="lazy"></a>
+      <a href="https://www.instagram.com/iba_burger" target="_blank" rel="noopener"><img src="img/ig3.jpg" alt="Post da Iba Burger no Instagram" loading="lazy"></a>
+      <a href="https://www.instagram.com/iba_burger" target="_blank" rel="noopener"><img src="img/ig6.jpg" alt="Post da Iba Burger no Instagram" loading="lazy"></a>
+      <a href="https://www.instagram.com/iba_burger" target="_blank" rel="noopener"><img src="img/ig4.jpg" alt="Post da Iba Burger no Instagram" loading="lazy"></a>
+      <a href="https://www.instagram.com/iba_burger" target="_blank" rel="noopener"><img src="img/ig2.jpg" alt="Combos da Iba Burger" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="visite">
+  <div class="wrap">
+    <div class="head"><div><span class="eyebrow">Venha nos visitar</span><h2>Horários e endereço</h2></div></div>
+    <div class="info">
+      <div class="card">
+        <h3>Funcionamento</h3>
+        <ul class="hours">
+          <li><span>Almoço · Seg a Sex</span><span>11h às 14h</span></li>
+          <li><span>Jantar · Ter a Dom</span><span>18h30 às 23h</span></li>
+          <li><span>Pedido mínimo (delivery)</span><span>R$ 35,00</span></li>
+        </ul>
+        <p class="addr"><b>Av. Curitiba, 53 – Zona 4</b>Maringá – PR</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Iba+Burger+Av+Curitiba+53+Maring%C3%A1" target="_blank" rel="noopener">Como chegar</a>
+          <a class="btn btn-ghost" href="tel:+5544991170432">Ligar</a>
+        </div>
+      </div>
+      <div class="map"><iframe title="Mapa – Iba Burger, Av. Curitiba 53, Maringá" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Av.+Curitiba,+53+-+Zona+4,+Maring%C3%A1+-+PR&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<section class="review">
+  <div class="wrap">
+    <div class="stars" aria-hidden="true">★★★★★</div>
+    <h2>Curtiu o seu Iba?</h2>
+    <p>Sua avaliação ajuda muito a nossa hamburgueria a crescer.</p>
+    <a class="btn btn-red" href="https://g.page/r/CbYheKY7oWKxEAE/review" target="_blank" rel="noopener">Avaliar no Google</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong style="color:var(--cream)">Iba Burger</strong> · Hamburgueria Artesanal · Maringá – PR</div>
+    <div class="links">
+      <a href="cardapio.html">Cardápio</a>
+      <a href="https://www.instagram.com/iba_burger" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://wa.me/5544991170432" target="_blank" rel="noopener">WhatsApp</a>
+      <a data-ifood href="#" target="_blank" rel="noopener">iFood</a>
+    </div>
+    <a class="dev-by" href="https://infinityview360.com.br" target="_blank" rel="noopener">
+      Desenvolvido por: <img src="https://infinityview360.com.br/logo-horizontal.png" alt="Infinity 360" width="517" height="97" style="height:22px;width:auto">
+    </a>
+  </div>
+</footer>
+
+<a class="fab-wa" href="https://wa.me/5544991170432?text=Ol%C3%A1%2C%20Iba%20Burger!" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.9 17.9L.2 24l6.3-1.6A11.8 11.8 0 0 0 23.8 12c0-3.2-1.2-6.1-3.4-8.4z"/></svg></a>
+
+<script src="menu.js"></script>
+<script>
+document.querySelectorAll('[data-ifood]').forEach(a=>a.href=IFOOD_URL);
+const pick=['BURGER INCONFUNDÍVEL','BURGER BRAVO','BURGER BARBARO','BURGER IMPROVÁVEL'];
+const all=MENU.flatMap(c=>c.items);
+document.getElementById('favs').innerHTML=pick.map(n=>all.find(i=>i.n===n)).map(i=>`
+  <a class="fav" href="cardapio.html#burgers"><img src="${i.img}" alt="${i.n}" loading="lazy"><div><h3>${i.n.replace('BURGER ','')}</h3><p>${i.d}</p><strong>${brl(i.p)}</strong></div></a>`).join('');
+</script>
+</body>
+</html>

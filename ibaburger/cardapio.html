@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cardápio | Iba Burger – Maringá</title>
+<meta name="description" content="Cardápio completo da Iba Burger: burgers artesanais, combos, acompanhamentos, bebidas e sobremesas. Monte seu pedido e envie pelo WhatsApp ou peça no iFood.">
+<meta name="theme-color" content="#141210">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+body{background:var(--cream);color:var(--ink)}
+.intro{background:var(--ink);color:var(--cream);padding:46px 0 34px}
+.intro h1{font-size:clamp(3rem,7vw,5rem);margin:6px 0 10px}
+.intro p{color:#b5ad9d;max-width:620px}
+.intro .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.intro .ctas .btn{padding:12px 20px;font-size:.9rem}
+
+.tabs{position:sticky;top:68px;z-index:30;background:var(--cream);border-bottom:1px solid var(--cream2)}
+.tabs .wrap{display:flex;gap:8px;overflow-x:auto;padding:14px 0;scrollbar-width:none}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tab{flex:none;display:flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;border:1.5px solid #d6ceb9;background:#fff;color:var(--ink);font:600 .92rem var(--body);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.tab:hover{border-color:var(--ink)}
+.tab[aria-selected=true]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.tab .count{font-size:.75rem;opacity:.6}
+
+.panel{padding:40px 0 140px}
+.panel h2{font-size:clamp(2.4rem,5vw,3.4rem)}
+.panel .sub{color:#6b6457;margin:4px 0 26px;font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.item{display:flex;flex-direction:column;background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid #ebe5d4;transition:transform .2s,box-shadow .2s}
+.item:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(20,18,16,.08)}
+.item .ph{position:relative;aspect-ratio:4/3;background:#efe9da}
+.item .ph img{width:100%;height:100%;object-fit:cover}
+.item .tag{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:5px 10px;border-radius:999px}
+.item .body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.item h3{font-size:1.55rem}
+.item p{font-size:.87rem;color:#6b6457;margin-top:6px}
+.item .foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:16px}
+.price{font-weight:800;font-size:1.12rem;color:var(--red)}
+.price s{color:#a39b8b;font-weight:500;font-size:.85rem;margin-right:6px}
+.add{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--cream);border:0;border-radius:999px;padding:10px 16px;font:700 .85rem var(--body);cursor:pointer;transition:background .15s}
+.add:hover{background:var(--red)}
+.add.done{background:var(--wa);color:#08311a}
+.aviso{display:inline-block;background:#fff3cd;color:#6b5100;border-radius:10px;padding:8px 12px;font-size:.85rem;margin-bottom:20px}
+
+/* barra do carrinho */
+.cartbar{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:45;width:min(560px,100% - 28px);display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:var(--cream);padding:12px 12px 12px 20px;border-radius:999px;box-shadow:0 18px 40px rgba(0,0,0,.35);transition:transform .3s}
+.cartbar.show{transform:translate(-50%,0)}
+.cartbar b{font-family:var(--display);font-size:1.5rem;font-weight:400}
+.cartbar .btn{padding:11px 20px}
+body.has-cart .fab-wa{bottom:92px}
+
+/* gaveta */
+.drawer{position:fixed;inset:0;z-index:60;display:none}
+.drawer.open{display:block}
+.drawer .bg{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.drawer .sheet{position:absolute;right:0;top:0;bottom:0;width:min(460px,100%);background:var(--cream);display:flex;flex-direction:column;animation:in .25s ease}
+@keyframes in{from{transform:translateX(100%)}}
+.sheet header{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--cream2)}
+.sheet header h2{font-size:2.2rem}
+.x{background:none;border:0;font-size:1.8rem;cursor:pointer;line-height:1;color:var(--ink);padding:4px 8px}
+.sheet .scroll{flex:1;overflow:auto;padding:18px 22px}
+.line{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 0;border-bottom:1px dashed #d6ceb9}
+.line .nm{font-weight:600;font-size:.92rem}
+.line .sub{font-size:.85rem;color:#6b6457}
+.qty{display:flex;align-items:center;gap:8px;grid-row:span 2;align-self:center}
+.qty button{width:30px;height:30px;border-radius:50%;border:1.5px solid #cfc6af;background:#fff;font-size:1rem;font-weight:700;cursor:pointer}
+.form{display:grid;gap:12px;margin-top:20px}
+.form label{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#5c564c;display:grid;gap:6px}
+.form input,.form select,.form textarea{font:500 .95rem var(--body);padding:12px 14px;border-radius:12px;border:1.5px solid #d6ceb9;background:#fff;color:var(--ink);text-transform:none;letter-spacing:0}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--ink)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border:1.5px solid #d6ceb9;border-radius:12px;background:#fff;cursor:pointer;text-transform:none;letter-spacing:0;font-size:.92rem;color:var(--ink)}
+.seg input{accent-color:var(--red)}
+.seg label:has(input:checked){border-color:var(--ink);background:var(--ink);color:var(--cream)}
+.sheet footer{padding:16px 22px 22px;border-top:1px solid var(--cream2);background:#fff}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:1.15rem;margin-bottom:6px}
+.note{font-size:.8rem;color:#6b6457;margin-bottom:12px}
+.sheet footer .btn{width:100%}
+.err{color:var(--red);font-size:.85rem;font-weight:600;min-height:1.2em;margin-bottom:6px}
+.empty{text-align:center;color:#6b6457;padding:40px 0}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="img/logo.png" alt="Logo Iba Burger" width="44" height="44"><span>IBA <b>BURGER</b></span></a>
+    <nav class="nav" aria-label="Principal"><a href="index.html">Início</a><a href="index.html#visite">Horários</a><a href="https://www.instagram.com/iba_burger" target="_blank" rel="noopener">Instagram</a></nav>
+    <a class="btn btn-ifood" data-ifood href="#" target="_blank" rel="noopener">iFood</a>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="wrap">
+    <span class="eyebrow">Cardápio</span>
+    <h1>Escolha, monte e peça.</h1>
+    <p>Adicione os itens ao pedido e envie tudo pronto pelo WhatsApp. Se preferir, peça pelo iFood. Pedido mínimo para delivery: R$ 35,00.</p>
+    <div class="ctas">
+      <a class="btn btn-wa" href="https://wa.me/5544991170432" target="_blank" rel="noopener">Falar no WhatsApp</a>
+      <a class="btn btn-ifood" data-ifood href="#" target="_blank" rel="noopener">Pedir no iFood</a>
+    </div>
+  </div>
+</section>
+
+<nav class="tabs" aria-label="Categorias do cardápio"><div class="wrap" role="tablist" id="tabs"></div></nav>
+<main class="wrap"><section class="panel" id="panel" role="tabpanel" tabindex="-1"></section></main>
+
+<footer>
+  <div class="wrap">
+    <div><strong style="color:var(--cream)">Iba Burger</strong> · Av. Curitiba, 53 – Zona 4 · Maringá – PR</div>
+    <a class="dev-by" href="https://infinityview360.com.br" target="_blank" rel="noopener">
+      Desenvolvido por: <img src="https://infinityview360.com.br/logo-horizontal.png" alt="Infinity 360" width="517" height="97" style="height:22px;width:auto">
+    </a>
+  </div>
+</footer>
+
+<div class="cartbar" id="cartbar">
+  <div><small id="cartcount"></small><br><b id="carttotal"></b></div>
+  <button class="btn btn-red" id="opencart">Ver pedido →</button>
+</div>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="bg" data-close></div>
+  <aside class="sheet" role="dialog" aria-modal="true" aria-labelledby="dtitle">
+    <header><h2 id="dtitle">Seu pedido</h2><button class="x" data-close aria-label="Fechar">×</button></header>
+    <div class="scroll">
+      <div id="lines"></div>
+      <form class="form" id="form" novalidate>
+        <label>Seu nome<input name="nome" autocomplete="name" required></label>
+        <div class="seg" role="radiogroup" aria-label="Tipo de pedido">
+          <label><input type="radio" name="tipo" value="Entrega" checked> Entrega</label>
+          <label><input type="radio" name="tipo" value="Retirada"> Retirar no local</label>
+        </div>
+        <label id="endbox">Endereço de entrega<input name="endereco" autocomplete="street-address" placeholder="Rua, número, bairro, complemento"></label>
+        <label>Forma de pagamento
+          <select name="pagamento"><option>Pix</option><option>Cartão de crédito</option><option>Cartão de débito</option><option>Dinheiro</option></select>
+        </label>
+        <label id="trocobox" hidden>Troco para quanto?<input name="troco" inputmode="decimal" placeholder="Ex.: R$ 100"></label>
+        <label>Observações<textarea name="obs" rows="2" placeholder="Ex.: sem cebola, ponto da carne..."></textarea></label>
+      </form>
+    </div>
+    <footer>
+      <div class="tot"><span>Subtotal</span><span id="dtotal"></span></div>
+      <p class="note">A taxa de entrega é confirmada pelo WhatsApp.</p>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn btn-wa" id="send">Enviar pedido pelo WhatsApp</button>
+    </footer>
+  </aside>
+</div>
+
+<a class="fab-wa" href="https://wa.me/5544991170432" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.9 17.9L.2 24l6.3-1.6A11.8 11.8 0 0 0 23.8 12c0-3.2-1.2-6.1-3.4-8.4z"/></svg></a>
+
+<script src="menu.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.querySelectorAll('[data-ifood]').forEach(a => a.href = IFOOD_URL);
+
+const cart = {}; // nome -> {p, q}
+const total = () => Object.values(cart).reduce((s, i) => s + i.p * i.q, 0);
+const qtd = () => Object.values(cart).reduce((s, i) => s + i.q, 0);
+
+// abas
+$('#tabs').innerHTML = MENU.map(c => `<button class="tab" role="tab" id="t-${c.id}" aria-controls="panel" data-id="${c.id}"><span aria-hidden="true">${c.icone}</span>${c.nome} <span class="count">${c.items.length}</span></button>`).join('');
+function show(id, focus) {
+  const c = MENU.find(c => c.id === id) || MENU[0];
+  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.id === c.id));
+  const tab = $('#t-' + c.id); tab.scrollIntoView({inline: 'center', block: 'nearest'});
+  $('#panel').setAttribute('aria-labelledby', 't-' + c.id);
+  $('#panel').innerHTML = `<h2>${c.nome}</h2><p class="sub">${c.items.length} ${c.items.length > 1 ? 'opções' : 'opção'}</p>${c.aviso ? `<p class="aviso">🔞 ${c.aviso}</p>` : ''}
+    <div class="grid">${c.items.map((i, k) => `
+      <article class="item">
+        <div class="ph"><img src="${i.img}" alt="${esc(i.n)}" loading="lazy">${i.tag ? `<span class="tag">${i.tag}</span>` : i.de ? '<span class="tag">Promoção</span>' : ''}</div>
+        <div class="body"><h3>${esc(i.n)}</h3>${i.d ? `<p>${esc(i.d)}</p>` : ''}
+          <div class="foot"><span class="price">${i.de ? `<s>${brl(i.de)}</s>` : ''}${brl(i.p)}</span><button class="add" data-k="${k}">+ Adicionar</button></div>
+        </div>
+      </article>`).join('')}</div>`;
+  $('#panel').querySelectorAll('.add').forEach(b => b.onclick = () => {
+    const i = c.items[b.dataset.k];
+    (cart[i.n] ||= {p: i.p, q: 0}).q++;
+    b.textContent = '✓ Adicionado'; b.classList.add('done');
+    setTimeout(() => { b.textContent = '+ Adicionar'; b.classList.remove('done'); }, 1100);
+    render();
+  });
+  if (location.hash !== '#' + c.id) history.replaceState(null, '', '#' + c.id);
+  if (focus) window.scrollTo({top: $('.tabs').offsetTop - 68, behavior: 'smooth'});
+}
+$('#tabs').onclick = e => { const t = e.target.closest('.tab'); if (t) show(t.dataset.id, true); };
+$('#tabs').onkeydown = e => { // setas navegam entre abas
+  const tabs = [...document.querySelectorAll('.tab')], i = tabs.indexOf(document.activeElement);
+  if (i < 0 || !['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
+  const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); show(n.dataset.id);
+};
+window.onhashchange = () => show(location.hash.slice(1));
+show(location.hash.slice(1));
+
+// carrinho
+function render() {
+  const n = qtd();
+  $('#cartbar').classList.toggle('show', n > 0); document.body.classList.toggle('has-cart', n > 0);
+  $('#cartcount').textContent = `${n} ${n > 1 ? 'itens' : 'item'} no pedido`;
+  $('#carttotal').textContent = $('#dtotal').textContent = brl(total());
+  $('#lines').innerHTML = n ? Object.entries(cart).map(([nm, i]) => `
+    <div class="line"><span class="nm">${esc(nm)}</span>
+      <div class="qty"><button data-m="${esc(nm)}" aria-label="Remover um">−</button><span>${i.q}</span><button data-p="${esc(nm)}" aria-label="Adicionar um">+</button></div>
+      <span class="sub">${i.q} × ${brl(i.p)} = ${brl(i.p * i.q)}</span></div>`).join('') : '<p class="empty">Seu pedido está vazio.</p>';
+}
+$('#lines').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.p) cart[b.dataset.p].q++;
+  if (b.dataset.m && --cart[b.dataset.m].q <= 0) delete cart[b.dataset.m];
+  render(); if (!qtd()) close();
+};
+const drawer = $('#drawer');
+function open() { drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; $('.x').focus(); }
+function close() { drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
+$('#opencart').onclick = open;
+drawer.querySelectorAll('[data-close]').forEach(el => el.onclick = close);
+document.addEventListener('keydown', e => e.key === 'Escape' && close());
+
+const f = $('#form');
+f.onchange = () => { $('#endbox').hidden = f.tipo.value === 'Retirada'; $('#trocobox').hidden = f.pagamento.value !== 'Dinheiro'; };
+
+function mensagem(d) {
+  const linhas = Object.entries(cart).map(([nm, i]) => `• ${i.q}x ${nm} – ${brl(i.p * i.q)}`);
+  return ['*Novo pedido – Iba Burger* 🍔', '', ...linhas, '', `*Subtotal:* ${brl(total())}`, '',
+    `*Nome:* ${d.nome}`, `*Tipo:* ${d.tipo}`, d.tipo === 'Entrega' ? `*Endereço:* ${d.endereco}` : null,
+    `*Pagamento:* ${d.pagamento}${d.pagamento === 'Dinheiro' && d.troco ? ` (troco para ${d.troco})` : ''}`,
+    d.obs ? `*Obs.:* ${d.obs}` : null].filter(l => l !== null).join('\n');
+}
+$('#send').onclick = () => {
+  const d = Object.fromEntries(new FormData(f)); Object.keys(d).forEach(k => d[k] = d[k].trim());
+  let err = '';
+  if (!d.nome) err = 'Informe seu nome.';
+  else if (d.tipo === 'Entrega' && !d.endereco) err = 'Informe o endereço de entrega.';
+  else if (d.tipo === 'Entrega' && total() < PEDIDO_MINIMO) err = `Pedido mínimo para entrega: ${brl(PEDIDO_MINIMO)}.`;
+  $('#err').textContent = err;
+  if (err) return;
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensagem(d))}`, '_blank', 'noopener');
+};
+render();
+
+// autoteste rápido da mensagem
+cart['TESTE'] = {p: 10, q: 2};
+console.assert(mensagem({nome: 'A', tipo: 'Retirada', pagamento: 'Pix'}).includes('2x TESTE') && !mensagem({nome: 'A', tipo: 'Retirada', pagamento: 'Pix'}).includes('Endereço'), 'mensagem do pedido');
+delete cart['TESTE'];
+</script>
+</body>
+</html>
