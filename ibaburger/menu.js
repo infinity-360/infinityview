@@ -1,7 +1,6 @@
 // Cardápio Iba Burger — edite aqui preços, itens e links. Fonte: ibaburger.com.br (bebidas/sobremesa: instadelivery.com.br/ibaburger)
 const WHATSAPP = '5544991170432';
-// shortcut: link de busca do iFood, troque pelo link direto da loja (ifood.com.br/delivery/maringa-pr/...) quando tiver
-const IFOOD_URL = 'https://www.ifood.com.br/busca?q=iba%20burger%20maring%C3%A1';
+const IFOOD_URL = 'https://www.ifood.com.br/delivery/maringa-pr/hamburgueria-iba-burger-hamburguer-artesanal-zona-04/abd0e029-7198-4767-8c26-5b42c70ba49c';
 const PEDIDO_MINIMO = 35;
 
 const IMG = f => `https://files.menudino.com/merchants/8f876a3e-5a21-4a53-afed-191bc13219ac/items/images/large/${f}.webp`;
