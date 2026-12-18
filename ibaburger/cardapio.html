@@ -241,7 +241,11 @@ $('#send').onclick = () => {
   else if (d.tipo === 'Entrega' && total() < PEDIDO_MINIMO) err = `Pedido mínimo para entrega: ${brl(PEDIDO_MINIMO)}.`;
   $('#err').textContent = err;
   if (err) return;
-  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensagem(d))}`, '_blank', 'noopener');
+  const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensagem(d))}`;
+  // celular: abre o app do WhatsApp na mesma página (Safari do iPhone bloqueia nova aba)
+  if (matchMedia('(pointer: coarse)').matches) { location.href = url; return; }
+  const w = window.open(url, '_blank');
+  if (w) w.opener = null; else location.href = url;
 };
 render();
 
