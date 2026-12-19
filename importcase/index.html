@@ -40,10 +40,29 @@ nav a:hover{color:var(--amarelo)}
 .bt.am:hover{background:#fff}
 header .bt{padding:9px 18px}
 
-.topo{background:var(--amarelo)}
-.topo .w{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center;padding-block:56px}
-.topo p{font-size:1.3rem;max-width:30em;margin:24px 0 32px}
-.topo img{border-radius:20px;max-height:640px;object-fit:cover;object-position:top}
+.topo{position:relative;height:calc(100svh - 108px);min-height:600px;background:var(--preto);overflow:hidden}
+.topo.sem360{background:var(--preto) url(img/fachada.webp) center 20%/cover}
+.topo canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.topo canvas:active{cursor:grabbing}
+.topo canvas:focus-visible{outline-offset:-6px;outline-color:var(--amarelo)}
+.chamada{position:absolute;left:max(20px,50% - 590px);bottom:32px;width:min(500px,100% - 40px);background:var(--amarelo);border-radius:20px;padding:28px 30px 24px}
+.chamada h1{font-size:clamp(2.1rem,3.6vw,3.1rem)}
+.chamada p{margin:14px 0 20px}
+.giro{position:absolute;right:max(20px,50% - 590px);top:20px;font:500 1rem Jost,sans-serif;color:#fff;background:var(--preto);border:0;border-radius:12px;padding:12px 18px;cursor:pointer}
+.giro:hover{background:#383838}
+.sem360 .giro,.sem360 canvas{display:none}
+/* Abertura: a logo se desenha e depois revela a rua */
+.abre{position:absolute;z-index:1;inset:0;display:grid;place-items:center;background:var(--preto);color:#fff;pointer-events:none;animation:some .7s 2.7s ease-in forwards}
+.abre svg{width:min(560px,78vw);height:auto;animation:chega .7s 2.7s ease-in forwards}
+.abre .traco{stroke-dasharray:1;stroke-dashoffset:1;animation:desenha .9s .15s ease-out forwards}
+.abre .orbita{animation-duration:.8s;animation-delay:.75s}
+.abre .mapa{opacity:0;animation:surge .5s .8s forwards}
+.abre .nome{opacity:0;transform:translateX(-60px);animation:entra .7s 1.25s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes desenha{to{stroke-dashoffset:0}}
+@keyframes surge{to{opacity:1}}
+@keyframes entra{to{opacity:1;transform:none}}
+@keyframes chega{to{transform:scale(1.35)}}
+@keyframes some{to{opacity:0;visibility:hidden}}
 .acoes{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
 .acoes a:not(.bt){font-weight:500;padding:10px 0}
 .parede{display:block;width:100%;height:236px;background:var(--preto)}
@@ -78,8 +97,9 @@ footer .w{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-c
 @media(max-width:800px){
   nav{display:none}
   section{padding-block:60px}
-  .topo .w,.onde .w,.preco,.dupla{grid-template-columns:1fr;gap:32px}
-  .topo .w{padding-block:40px}
+  .onde .w,.preco,.dupla{grid-template-columns:1fr;gap:32px}
+  .chamada{bottom:20px;padding:20px 22px 16px}
+  .chamada p{margin:10px 0 14px;font-size:1.05rem}
   .preco{gap:20px;margin-bottom:52px}
   .grade{grid-template-columns:1fr;gap:36px}
   .grade figure:nth-child(n){grid-column:auto}
@@ -87,7 +107,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-c
   iframe{height:340px}
   .parede{height:180px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.abre{display:none}}
 </style>
 </head>
 <body>
@@ -112,17 +132,20 @@ footer .w{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-c
 </div></header>
 
 <main id="topo">
-<div class="topo"><div class="w">
-  <div>
-    <h1>Sua próxima capinha está nesta parede.</h1>
-    <p>Capas, películas, fones e acessórios para celular, no centro de Maringá. Venha ver de perto e escolher a sua.</p>
-    <div class="acoes">
-      <a class="bt" href="https://www.google.com/maps/dir/?api=1&destination=Avenida+Brasil+3315+Maring%C3%A1+PR" target="_blank" rel="noopener">Traçar rota até a loja</a>
-      <a href="https://www.instagram.com/import_casemga/" target="_blank" rel="noopener">Ver novidades no Instagram</a>
-    </div>
+<div class="topo escuro">
+  <canvas tabindex="0" role="img" aria-label="Foto em 360 graus da Avenida Brasil, em frente à Import Case. Arraste ou use as setas do teclado para olhar em volta."></canvas>
+  <div class="abre" aria-hidden="true"><svg viewBox="50 100 1420 520">
+    <g fill="none" stroke="currentColor"><rect class="traco" pathLength="1" x="248" y="118" width="240" height="488" rx="26" stroke-width="18"/><path class="traco orbita" pathLength="1" stroke-width="12" d="M512 233C590 222 645 232 640 258C636 284 600 322 552 352"/><path class="traco orbita" pathLength="1" stroke-width="12" d="M226 322C130 366 66 416 72 448C84 494 290 478 478 384"/></g>
+    <g class="mapa" fill="currentColor"><path d="M312 120H428C420 144 408 152 392 152H348C332 152 320 144 312 120Z"/><path d="M276 212L296 190L312 212L346 226L338 246L318 258L312 276L326 288L352 306L354 326L338 344L330 368L318 350L314 312L298 284L280 258Z"/><path d="M392 238L412 220L448 216L470 236V268L456 282L450 304L440 324L436 354L422 358L414 330L416 306L390 296L386 274L404 258Z"/></g>
+    <g class="nome" fill="currentColor"><text x="505" y="524" font-family="'PT Sans',sans-serif" font-size="232" textLength="950" lengthAdjust="spacingAndGlyphs">import<tspan font-weight="700">case</tspan></text></g>
+  </svg></div>
+  <button class="giro" type="button">Pausar giro</button>
+  <div class="chamada">
+    <h1>Sua próxima capinha está aqui dentro.</h1>
+    <p>Capas, películas, fones e acessórios para celular, na Avenida Brasil, 3315. Arraste a foto para olhar em volta.</p>
+    <div class="acoes"><a class="bt" href="https://www.google.com/maps/dir/?api=1&destination=Avenida+Brasil+3315+Maring%C3%A1+PR" target="_blank" rel="noopener">Traçar rota até a loja</a></div>
   </div>
-  <img src="img/fachada.webp" width="1000" height="1213" alt="Fachada da Import Case: letreiro preto e amarelo com preço único de 15 reais e, dentro, paredes cobertas de capinhas">
-</div></div>
+</div>
 
 <svg class="parede" aria-hidden="true">
   <defs>
@@ -194,5 +217,83 @@ footer .w{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-c
   <svg class="logo" role="img" aria-label="Import Case"><use href="#logo"/></svg>
   <a class="dev-by" href="https://infinityview360.com.br" target="_blank" rel="noopener">Desenvolvido por: <img src="https://infinityview360.com.br/logo-horizontal.png" alt="Infinity 360" width="517" height="97"></a>
 </div></footer>
+<script>
+// Visualizador 360: desenha a foto equiretangular direto na placa de vídeo, sem biblioteca
+(() => {
+  const topo = document.querySelector('.topo'), cv = topo.querySelector('canvas'), bt = topo.querySelector('.giro');
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const gl = cv.getContext('webgl');
+  const falhou = () => topo.classList.add('sem360');
+  if (!gl) return falhou();
+  const sh = (t, c) => { const s = gl.createShader(t); gl.shaderSource(s, c); gl.compileShader(s); gl.attachShader(pg, s); };
+  const pg = gl.createProgram();
+  sh(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}');
+  sh(gl.FRAGMENT_SHADER, `precision highp float;varying vec2 v;uniform sampler2D t;uniform vec2 f,r;
+    void main(){vec3 d=normalize(vec3(1.,v*f));float c=cos(r.y),s=sin(r.y);
+    d=vec3(c*d.x-s*d.z,d.y,s*d.x+c*d.z);
+    gl_FragColor=texture2D(t,vec2(fract((atan(d.y,d.x)+r.x)/6.2831853+.5),.5-asin(clamp(d.z,-1.,1.))/3.14159265));}`);
+  gl.linkProgram(pg);
+  if (!gl.getProgramParameter(pg, gl.LINK_STATUS)) return falhou();
+  gl.useProgram(pg);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.bindAttribLocation(pg, 0, 'p');
+  gl.vertexAttribPointer(gl.getAttribLocation(pg, 'p'), 2, gl.FLOAT, false, 0, 0);
+  const uF = gl.getUniformLocation(pg, 'f'), uR = gl.getUniformLocation(pg, 'r');
+
+  const largo = cv.clientWidth > cv.clientHeight;
+  const LOJA = largo ? .6 : .8; // direção da fachada, em radianos; na tela larga ela fica à direita do painel
+  let yaw = calmo ? LOJA : LOJA - 1.5, pitch = largo ? .1 : -.12, girando = !calmo, chegando = !calmo, visivel = true, pronto = false, antes = 0, inicio = 0, pega = null;
+  const rotulo = () => bt.textContent = girando ? 'Pausar giro' : 'Girar a foto';
+  const parar = () => { girando = chegando = false; rotulo(); };
+  rotulo();
+
+  function quadro(agora) {
+    const dt = Math.min(agora - antes, 50) / 1000; antes = agora;
+    if (pronto && visivel) {
+      if (chegando) { // gira até a loja enquanto a logo sai da tela
+        inicio ||= agora;
+        const k = Math.min(Math.max((agora - inicio - 2300) / 2600, 0), 1);
+        yaw = LOJA - 1.5 * (1 - k) ** 3;
+        if (agora - inicio > 8000) chegando = false;
+      } else if (girando && !pega) yaw += dt * .05;
+      const d = Math.min(devicePixelRatio, 2), w = cv.clientWidth * d | 0, h = cv.clientHeight * d | 0;
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
+      const a = w / h, fy = a > 1 ? 1.5 / a : 1.05;
+      gl.uniform2f(uF, fy * a, fy); gl.uniform2f(uR, yaw, pitch);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    requestAnimationFrame(quadro);
+  }
+  const foto = new Image();
+  foto.onerror = falhou;
+  foto.onload = () => {
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, foto);
+    for (const [k, x] of [['WRAP_S', 'CLAMP_TO_EDGE'], ['WRAP_T', 'CLAMP_TO_EDGE'], ['MIN_FILTER', 'LINEAR'], ['MAG_FILTER', 'LINEAR']]) gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + k], gl[x]);
+    pronto = true;
+  };
+  foto.src = 'img/rua-360.webp';
+  requestAnimationFrame(quadro);
+
+  const limite = p => Math.max(-1.2, Math.min(1.2, p));
+  bt.onclick = () => { if (girando) parar(); else { girando = true; rotulo(); } };
+  cv.onpointerdown = e => { pega = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); };
+  cv.onpointermove = e => {
+    if (!pega) return;
+    chegando = false;
+    yaw -= (e.clientX - pega[0]) * .0035; pitch = limite(pitch + (e.clientY - pega[1]) * .0035);
+    pega = [e.clientX, e.clientY];
+  };
+  cv.onpointerup = cv.onpointercancel = () => pega = null;
+  cv.onkeydown = e => {
+    const m = { ArrowLeft: [-.12, 0], ArrowRight: [.12, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1] }[e.key];
+    if (!m) return;
+    e.preventDefault(); parar(); yaw += m[0]; pitch = limite(pitch + m[1]);
+  };
+  cv.addEventListener('webglcontextlost', falhou);
+  new IntersectionObserver(([e]) => visivel = e.isIntersecting).observe(topo);
+})();
+</script>
 </body>
 </html>
