@@ -29,7 +29,8 @@ const abrir = (el, vertical) => { palco.replaceChildren(el); modal.classList.tog
 modal.addEventListener("close", () => palco.replaceChildren());
 $(".fecha", modal).onclick = () => modal.close();
 modal.onclick = e => e.target === modal && modal.close();
-$("#abreTour").onclick = () => abrir(criar("iframe", { src: TOUR, title: "Tour 360° da Hudson Barbearia", allow: "fullscreen; gyroscope; accelerometer; xr-spatial-tracking" }), false);
+const botaoTour = $("#abreTour");
+botaoTour.onclick = () => abrir(criar("iframe", { src: botaoTour.dataset.tour || TOUR, title: botaoTour.dataset.titulo || "Tour 360° da Hudson Barbearia", allow: "fullscreen; gyroscope; accelerometer; xr-spatial-tracking" }), false);
 
 $$(".filme").forEach(b => {
   let previa;
