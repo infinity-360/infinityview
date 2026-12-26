@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Carta de Vinhos · La Vinicola — Maringá</title>
+<meta name="description" content="Carta de vinhos da La Vinicola Wine Bar, no Mercadão Fratello em Maringá: espumantes, brancos, rosés e tintos, servidos em taça ou garrafa." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --ink:#120e10;--ink-2:#171113;--bordo:#5b141d;--wine:#7a1f2a;
+    --gold:#c6a15b;--gold-2:#e0c48a;--cream:#f2e8d7;
+    --cream-dim:rgba(242,232,215,.60);--cream-faint:rgba(242,232,215,.30);
+    --line:rgba(242,232,215,.13);--maxw:980px;
+    --serif:"Fraunces",Georgia,serif;--sans:"Inter",system-ui,sans-serif;
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  ::selection{background:var(--wine);color:var(--cream)}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.04;letter-spacing:-.01em}
+  body::after{content:"";position:fixed;inset:0;z-index:999;pointer-events:none;opacity:.045;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+
+  /* NAV */
+  header{position:sticky;top:0;z-index:50;background:rgba(18,14,16,.82);backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;flex-direction:column;line-height:1;gap:4px}
+  .brand .lock{font-family:var(--serif);font-size:20px}
+  .brand .lock b{font-weight:600}
+  .brand .sub{font-size:9px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold)}
+  .back{font-size:12.5px;letter-spacing:.06em;color:var(--cream-dim);display:inline-flex;align-items:center;gap:8px;transition:color .3s}
+  .back:hover{color:var(--gold)}
+
+  /* HERO */
+  .vhero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+  .vhero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;filter:brightness(.4) saturate(1.05)}
+  .vhero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,14,16,.4),rgba(18,14,16,.55) 60%,var(--ink))}
+  .vhero .inner{position:relative;z-index:2;padding:clamp(70px,13vh,130px) 0 clamp(44px,7vh,80px)}
+  .eyebrow{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font-weight:500}
+  .vhero h1{font-size:clamp(46px,9vw,96px);margin-top:16px}
+  .vhero h1 em{font-style:italic;color:var(--gold-2)}
+  .vhero p{max-width:44ch;color:var(--cream-dim);margin-top:18px;font-size:16px}
+
+  /* WINE TUBES */
+  .tubes{margin:clamp(44px,7vh,76px) 0;border:1px solid var(--gold);background:linear-gradient(180deg,rgba(123,31,42,.14),transparent);padding:clamp(28px,4vw,46px)}
+  .tubes .k{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+  .tubes h2{font-size:clamp(28px,4.4vw,46px);margin-top:12px}
+  .tubes h2 em{font-style:italic;color:var(--gold-2)}
+  .tubes .lead{color:var(--cream-dim);margin-top:14px;max-width:52ch}
+  .tubes .price{font-family:var(--serif);font-style:italic;color:var(--gold-2);font-size:24px;margin-top:18px}
+  .tubes .price small{font-family:var(--sans);font-style:normal;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--cream-faint);display:block;margin-top:4px}
+  .tubes ul{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
+  .tubes li{display:flex;gap:12px;align-items:baseline;border-top:1px solid var(--line);padding-top:12px;font-size:14px}
+  .tubes li b{font-family:var(--serif);font-weight:500;font-size:15.5px}
+  .tubes li span{color:var(--cream-dim);font-size:12.5px}
+
+  /* CATEGORIES */
+  section{padding:clamp(36px,6vh,64px) 0}
+  .cat-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-bottom:1px solid var(--gold);padding-bottom:14px;margin-bottom:8px}
+  .cat-head h2{font-size:clamp(26px,4vw,40px)}
+  .cat-head .cols{display:flex;gap:28px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+  .cat-head .cols span{min-width:54px;text-align:right}
+  .wine{display:grid;grid-template-columns:1fr 54px 54px;gap:2px 28px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line)}
+  .wine:first-of-type{border-top:0}
+  .wine .wname{font-family:var(--serif);font-size:19px;transition:color .3s}
+  .wine:hover .wname{color:var(--gold-2)}
+  .wine .p{font-family:var(--serif);font-style:italic;font-size:16px;text-align:right;white-space:nowrap}
+  .wine .p.taca{color:var(--cream-dim)}
+  .wine .p.gf{color:var(--gold)}
+  .wine .p.none{color:var(--cream-faint)}
+  .wine .meta{grid-column:1/-1;color:var(--cream-dim);font-size:12.5px;margin-top:3px;letter-spacing:.01em}
+  .wine .meta .alc{color:var(--cream-faint)}
+
+  .note{color:var(--cream-faint);font-size:12.5px;margin-top:40px;letter-spacing:.03em}
+  .cta{text-align:center;padding:clamp(50px,8vh,90px) 0}
+  .cta h2{font-size:clamp(28px,4.4vw,48px)}
+  .cta h2 em{font-style:italic;color:var(--gold-2)}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;padding:13px 24px;border:1px solid var(--gold);color:var(--gold);border-radius:999px;transition:background .35s var(--ease),color .35s;margin-top:26px}
+  .btn:hover{background:var(--gold);color:var(--ink)}
+
+  footer{background:var(--ink-2);border-top:1px solid var(--line);padding:46px 0}
+  .foot{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .foot small{color:var(--cream-faint);font-size:12px}
+  .dev-by{display:inline-flex;align-items:center;gap:10px;font-size:12px;color:var(--cream-dim);background:#0c0809;padding:9px 16px;border-radius:999px;border:1px solid var(--line);transition:border-color .3s}
+  .dev-by:hover{border-color:var(--gold)}
+  .dev-by img{height:20px;width:auto}
+
+  @media(max-width:620px){
+    .wrap{padding:0 20px}
+    .tubes ul{grid-template-columns:1fr}
+    .wine{grid-template-columns:1fr auto auto;gap:2px 16px}
+    .wine .p{font-size:15px}
+    .cat-head .cols{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="../" class="brand" aria-label="La Vinicola, página inicial">
+      <span class="lock">La <b>Vinicola</b></span>
+      <span class="sub">Wine Bar · Maringá</span>
+    </a>
+    <a href="../" class="back">← Voltar ao site</a>
+  </div>
+</header>
+
+<section class="vhero">
+  <img src="../img/hero-risoto.jpg" alt="Taça de vinho tinto à luz de vela na La Vinicola" />
+  <div class="wrap inner">
+    <span class="eyebrow">La Vinicola · Maringá</span>
+    <h1>Carta de <em>vinhos</em></h1>
+    <p>Rótulos de Portugal, Itália, Chile e Argentina para garimpar — servidos em taça ou garrafa. Peça ajuda para harmonizar com a cozinha.</p>
+  </div>
+</section>
+
+<div class="wrap">
+
+  <!-- WINE TUBES -->
+  <div class="tubes">
+    <span class="k">Degustação temática · Wine Tubes</span>
+    <h2>A viagem <em>dos sentidos</em></h2>
+    <p class="lead">Seis tubos de 75 ml para você provar lado a lado, descobrir seu favorito e depois pedir em taça ou garrafa. Um passeio do leve ao encorpado.</p>
+    <div class="price">R$ 596 <small>6 tubos de 75 ml · 450 ml no total</small></div>
+    <ul>
+      <li><div><b>Vinho Verde Casal Barcelos</b><br><span>Fresco, leve, cítrico e mineral</span></div></li>
+      <li><div><b>City Noble Rosé</b><br><span>Frutas vermelhas e elegância</span></div></li>
+      <li><div><b>Torre Românica Rosso</b><br><span>Suavidade e equilíbrio</span></div></li>
+      <li><div><b>Carménère Baron Philippe</b><br><span>Notas especiadas e estrutura</span></div></li>
+      <li><div><b>Malbec Crotta</b><br><span>Frutas maduras e personalidade</span></div></li>
+      <li><div><b>Cartuxa EA Tinto</b><br><span>Complexidade e tradição</span></div></li>
+    </ul>
+  </div>
+
+  <!-- ESPUMANTES -->
+  <section id="espumantes">
+    <div class="cat-head"><h2>Espumantes</h2><div class="cols"><span>Taça</span><span>Garrafa</span></div></div>
+    <div class="wine"><span class="wname">Dolce Vita Moscatel Rosé</span><span class="p taca">R$19</span><span class="p gf">R$79</span><span class="meta">Moscato <span class="alc">· 7,5%</span></span></div>
+    <div class="wine"><span class="wname">Santa Vita Cuvée Elit Brut</span><span class="p none">—</span><span class="p gf">R$89</span><span class="meta">Pinot Noir, Chardonnay e Riesling <span class="alc">· 12,5%</span></span></div>
+  </section>
+
+  <!-- BRANCOS -->
+  <section id="brancos">
+    <div class="cat-head"><h2>Brancos</h2><div class="cols"><span>Taça</span><span>Garrafa</span></div></div>
+    <div class="wine"><span class="wname">Sauvignon Blanc City Noble</span><span class="p taca">R$19</span><span class="p gf">R$79</span><span class="meta">Sauvignon Blanc <span class="alc">· 12,5%</span></span></div>
+    <div class="wine"><span class="wname">Vinho Verde Casal Barcelos</span><span class="p taca">R$21</span><span class="p gf">R$89</span><span class="meta">Loureiro, Trajadura e Arinto <span class="alc">· 9,5%</span></span></div>
+    <div class="wine"><span class="wname">Cartuxa EA Branco</span><span class="p taca">R$33</span><span class="p gf">R$139</span><span class="meta">Antão Vaz, Arinto e Roupeiro <span class="alc">· 12,5%</span></span></div>
+    <div class="wine"><span class="wname">Chardonnay Casas del Toqui</span><span class="p none">—</span><span class="p gf">R$89</span><span class="meta">Chardonnay <span class="alc">· 13,5%</span></span></div>
+  </section>
+
+  <!-- ROSÉS -->
+  <section id="roses">
+    <div class="cat-head"><h2>Rosés</h2><div class="cols"><span>Taça</span><span>Garrafa</span></div></div>
+    <div class="wine"><span class="wname">Carménère Santa Vita Rosé</span><span class="p taca">R$16</span><span class="p gf">R$69</span><span class="meta">Carménère <span class="alc">· 12,5%</span></span></div>
+    <div class="wine"><span class="wname">City Noble Rosé</span><span class="p taca">R$19</span><span class="p gf">R$79</span><span class="meta">Syrah <span class="alc">· 12,5%</span></span></div>
+    <div class="wine"><span class="wname">Vinho Verde Rosé Casal Barcelos</span><span class="p taca">R$21</span><span class="p gf">R$89</span><span class="meta">Vinhão, Amaral e Borraçal <span class="alc">· 10%</span></span></div>
+    <div class="wine"><span class="wname">Cartuxa EA Rosé</span><span class="p none">—</span><span class="p gf">R$139</span><span class="meta">Alfrocheiro, Aragonez, Syrah e Touriga Nacional <span class="alc">· 13,5%</span></span></div>
+  </section>
+
+  <!-- TINTOS -->
+  <section id="tintos">
+    <div class="cat-head"><h2>Tintos</h2><div class="cols"><span>Taça</span><span>Garrafa</span></div></div>
+    <div class="wine"><span class="wname">Sweet Cabernet Santa Vita</span><span class="p taca">R$16</span><span class="p gf">R$69</span><span class="meta">Cabernet <span class="alc">· 13%</span></span></div>
+    <div class="wine"><span class="wname">Carménère City Noble</span><span class="p none">—</span><span class="p gf">R$79</span><span class="meta">Carménère <span class="alc">· 12,5%</span></span></div>
+    <div class="wine"><span class="wname">Merlot Casas del Toqui</span><span class="p none">—</span><span class="p gf">R$79</span><span class="meta">Merlot <span class="alc">· 13,5%</span></span></div>
+    <div class="wine"><span class="wname">Malbec Crotta</span><span class="p taca">R$21</span><span class="p gf">R$89</span><span class="meta">Malbec <span class="alc">· 13,3%</span></span></div>
+    <div class="wine"><span class="wname">Torre Romanica Rosso</span><span class="p taca">R$19</span><span class="p gf">R$79</span><span class="meta">Montepulciano <span class="alc">· 12%</span></span></div>
+    <div class="wine"><span class="wname">Alfacinha</span><span class="p taca">R$21</span><span class="p gf">R$89</span><span class="meta">Touriga Nacional, Tinta Roriz e Castelão <span class="alc">· 12,5%</span></span></div>
+    <div class="wine"><span class="wname">Syrah &amp; Garnacha Esteban Martin</span><span class="p taca">R$21</span><span class="p gf">R$89</span><span class="meta">Syrah, Garnacha e Tempranillo <span class="alc">· 13,5%</span></span></div>
+    <div class="wine"><span class="wname">Julia Florista Tinto</span><span class="p none">—</span><span class="p gf">R$89</span><span class="meta">Tinta Roriz, Castelão e Trincadeira <span class="alc">· 13%</span></span></div>
+    <div class="wine"><span class="wname">Carménère Baron Philippe</span><span class="p taca">R$23</span><span class="p gf">R$99</span><span class="meta">Carménère <span class="alc">· 13,5%</span></span></div>
+    <div class="wine"><span class="wname">Nero d’Avola Tria</span><span class="p none">—</span><span class="p gf">R$129</span><span class="meta">Nero d’Avola <span class="alc">· 12,5%</span></span></div>
+    <div class="wine"><span class="wname">Pinot Noir Mrs Rabbit</span><span class="p none">—</span><span class="p gf">R$129</span><span class="meta">Pinot Noir <span class="alc">· 13%</span></span></div>
+    <div class="wine"><span class="wname">Pinot Noir Reserva Casas del Toqui</span><span class="p none">—</span><span class="p gf">R$129</span><span class="meta">Pinot Noir <span class="alc">· 13,5%</span></span></div>
+    <div class="wine"><span class="wname">Primitivo Lianto</span><span class="p none">—</span><span class="p gf">R$129</span><span class="meta">Primitivo <span class="alc">· 13%</span></span></div>
+    <div class="wine"><span class="wname">Cartuxa EA Tinto</span><span class="p taca">R$33</span><span class="p gf">R$139</span><span class="meta">Aragonez, Syrah e Trincadeira <span class="alc">· 14%</span></span></div>
+    <div class="wine"><span class="wname">Malbec Las Perdices Reserva</span><span class="p none">—</span><span class="p gf">R$149</span><span class="meta">Malbec <span class="alc">· 14%</span></span></div>
+    <div class="wine"><span class="wname">Clos de los Siete</span><span class="p none">—</span><span class="p gf">R$199</span><span class="meta">Malbec, Merlot, Syrah, Cab. Franc, Cab. Sauvignon e Petit Verdot <span class="alc">· 14,5%</span></span></div>
+    <div class="wine"><span class="wname">Primitivo Critera IGT</span><span class="p none">—</span><span class="p gf">R$179</span><span class="meta">Primitivo <span class="alc">· 13,5%</span></span></div>
+    <div class="wine"><span class="wname">Cartuxa Évora Colheita</span><span class="p none">—</span><span class="p gf">R$299</span><span class="meta">Castelão, Trincadeira e Aragonez <span class="alc">· 14,3%</span></span></div>
+  </section>
+
+  <p class="note">Carta sujeita a alteração de rótulos e safras. Teor alcoólico aproximado. Consulte a disponibilidade com nossa equipe.</p>
+</div>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="wrap">
+    <span class="eyebrow">Reservas</span>
+    <h2>Guarde a sua <em>mesa.</em></h2>
+    <a class="btn" href="https://wa.me/5544991668683?text=Ol%C3%A1%21%20Quero%20reservar%20uma%20mesa." target="_blank" rel="noopener">Reservar pelo WhatsApp</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <small>© <span id="year"></span> La Vinicola Wine Bar · Maringá/PR</small>
+    <a class="dev-by" href="https://infinityview360.com.br" target="_blank" rel="noopener">
+      Desenvolvido por: <img src="https://infinityview360.com.br/logo-horizontal.png" alt="Infinity 360" width="517" height="97" style="height:22px;width:auto" />
+    </a>
+  </div>
+</footer>
+
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
