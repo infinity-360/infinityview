@@ -39,41 +39,123 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const c=document.doc
     <use id="i-tintas" href="#p-tintas" fill="#fff" opacity="0"/>
   </svg></div>
   <canvas aria-hidden="true"></canvas>
+  <i style="background:#d9202e"></i><i style="background:#f47b20"></i><i style="background:#f5ae0a"></i>
   <button id="pular" type="button">Pular</button>
 </div>
 
 <header>
   <a class="marca" href="#inicio"><svg class="logo" viewBox="0 0 1016 340" role="img" aria-label="Casa das Cores Tintas"><use href="#logo"/></svg></a>
-  <nav aria-label="Seções"><a href="#linhas">Produtos</a><a href="#cores">Cores</a><a href="#marcas">Marcas</a><a href="#lojas">Lojas</a></nav>
+  <nav aria-label="Seções"><a href="#catalogo">Catálogo</a><a href="#cores">Cores</a><a href="#marcas">Marcas</a><a href="#lojas">Lojas</a></nav>
   <a class="btn" href="https://wa.me/5544998523553?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Casa%20das%20Cores%20e%20gostaria%20de%20um%20atendimento." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#zap-i"/></svg>WhatsApp</a>
 </header>
 
 <main>
-<section class="hero" id="inicio">
-  <canvas id="tinta" aria-hidden="true"></canvas>
-  <div>
-    <h1>Qualidade que transforma, cores que realizam!</h1>
-    <p>Tintas residenciais, automotivas e industriais em Sarandi, com atendimento especializado e entrega rápida.</p>
-    <div class="acoes"><a class="btn sol" href="https://wa.me/5544998523553?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Casa%20das%20Cores%20e%20gostaria%20de%20um%20atendimento." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#zap-i"/></svg>Chamar no WhatsApp</a><a class="btn vazado" href="#lojas">Como chegar</a></div>
-  </div>
-  <span class="dica">Toque na tinta para pingar uma cor</span>
+<section class="banner" id="inicio" aria-label="Destaques">
+    <article class="slide ativo" style="--f:#f5ae0a;--b:#f47b20">
+      <div><h1>Qualidade que transforma, cores que realizam!</h1><p>Tintas residenciais, automotivas e industriais em Sarandi, com atendimento especializado e entrega rápida.</p><div class="acoes"><a class="btn" href="https://wa.me/5544998523553?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Casa%20das%20Cores%20e%20gostaria%20de%20um%20atendimento." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#zap-i"/></svg>Chamar no WhatsApp</a><a class="btn vazado" href="#catalogo">Ver catálogo</a></div></div>
+      <div class="lata"><img src="produtos/sublime.webp" alt=""></div>
+    </article>
+    <article class="slide" style="--f:#a9d6f5;--b:#1a55c4" inert>
+      <div><h2>Pinte a casa toda gastando menos</h2><p>Performance Ciacollor: baixo odor, pouco respingo e no mínimo 22 m² acabados por galão de 3,6 L.</p><div class="acoes"><a class="btn" href="https://wa.me/5544998523553?text=Ol%C3%A1%21%20Vi%20no%20site%20a%20tinta%20Performance%20Ciacollor%20e%20gostaria%20de%20saber%20o%20pre%C3%A7o." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#zap-i"/></svg>Pedir a Performance</a><a class="btn vazado" href="#catalogo">Ver catálogo</a></div></div>
+      <div class="lata"><img src="produtos/performance.webp" alt="" loading="lazy"></div>
+    </article>
+    <article class="slide" style="--f:#eed9cf;--b:#8a3357" inert>
+      <div><h2>Parede com cara de pedra de verdade</h2><p>Efeito Pedras Naturais Ciacollor, para fachadas e ambientes internos.</p><div class="acoes"><a class="btn" href="https://wa.me/5544998523553?text=Ol%C3%A1%21%20Vi%20no%20site%20o%20efeito%20Pedras%20Naturais%20e%20gostaria%20de%20saber%20mais." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#zap-i"/></svg>Pedir Pedras Naturais</a><a class="btn vazado" href="#catalogo">Ver catálogo</a></div></div>
+      <div class="lata"><img src="produtos/pedras.webp" alt="" loading="lazy"></div>
+    </article>
+    <article class="slide" style="--f:#d6c8f5;--b:#6a35a8" inert>
+      <div><h2>Microfissura na parede? Sela e impermeabiliza</h2><p>Ciaflex Reparos é elástico, antimofo e protege contra a batida de chuva.</p><div class="acoes"><a class="btn" href="https://wa.me/5544998523553?text=Ol%C3%A1%21%20Vi%20no%20site%20o%20Ciaflex%20Reparos%20e%20gostaria%20de%20saber%20o%20pre%C3%A7o." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#zap-i"/></svg>Pedir o Ciaflex</a><a class="btn vazado" href="#catalogo">Ver catálogo</a></div></div>
+      <div class="lata"><img src="produtos/reparos.webp" alt="" loading="lazy"></div>
+    </article>
+  <div class="controle"><button type="button" id="pausa" aria-label="Pausar destaques"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><button type="button" aria-label="Destaque 1" aria-current=true></button><button type="button" aria-label="Destaque 2"></button><button type="button" aria-label="Destaque 3"></button><button type="button" aria-label="Destaque 4"></button></div>
 </section>
 
-<section id="linhas">
-  <div class="topo"><h2>Tinta para casa, carro e indústria</h2><p>Escolha a linha e fale direto com a loja.</p></div>
-  <div class="faixas">
-    <a class="claro" style="--c:var(--amarelo)" href="https://wa.me/5544998523553?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20residenciais." target="_blank" rel="noopener"><span><h3>Residenciais</h3><p>Paredes, tetos e fachadas, com acabamento para cada ambiente.</p><b>Pedir preço</b></span><svg viewBox="0 0 200 110" preserveAspectRatio="none" aria-hidden="true"></svg></a>
-    <a style="--c:var(--vermelho)" href="https://wa.me/5544998523553?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20automotivas." target="_blank" rel="noopener"><span><h3>Automotivas</h3><p>Repintura e retoque, com a linha Lazzuril.</p><b>Pedir preço</b></span><svg viewBox="0 0 200 110" preserveAspectRatio="none" aria-hidden="true"></svg></a>
-    <a style="--c:var(--azul)" href="https://wa.me/5544998523553?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20industriais." target="_blank" rel="noopener"><span><h3>Industriais</h3><p>Proteção para máquinas, pisos e estruturas metálicas.</p><b>Pedir preço</b></span><svg viewBox="0 0 200 110" preserveAspectRatio="none" aria-hidden="true"></svg></a>
-    <a style="--c:var(--petroleo)" href="https://wa.me/5544998523553?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20impermeabilizantes." target="_blank" rel="noopener"><span><h3>Impermeabilizantes</h3><p>Para lajes, paredes e áreas que pegam chuva.</p><b>Pedir preço</b></span><svg viewBox="0 0 200 110" preserveAspectRatio="none" aria-hidden="true"></svg></a>
-    <a class="claro" style="--c:var(--laranja)" href="https://wa.me/5544998523553?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20texturas." target="_blank" rel="noopener"><span><h3>Texturas</h3><p>Relevos e efeitos para dentro e fora de casa.</p><b>Pedir preço</b></span><svg viewBox="0 0 200 110" preserveAspectRatio="none" aria-hidden="true"></svg></a>
-    <a style="--c:var(--navy2)" href="https://wa.me/5544998523553?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20ferramentas." target="_blank" rel="noopener"><span><h3>Ferramentas</h3><p>Rolos, pincéis, lixas e os acessórios da pintura.</p><b>Pedir preço</b></span><svg viewBox="0 0 200 110" preserveAspectRatio="none" aria-hidden="true"></svg></a>
-  </div>
+<ul class="vantagens">
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v16H4zM11 9l5-5 4 4-9 9M11 20h9v-6h-3"/></svg><div><strong>Cor feita na hora</strong>Mais de 3.000 cores no Ciasystem</div></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v11H2zM14 10h4l4 4v3h-8zM6 17a2 2 0 1 0 4 0M16 17a2 2 0 1 0 4 0"/></svg><div><strong>Entrega rápida</strong>Peça sem sair de casa</div></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3-6 8-6s8 2 8 6"/></svg><div><strong>Equipe técnica</strong>Indica a tinta e a quantidade</div></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg><div><strong>Duas lojas em Sarandi</strong>Borsari Neto e Montreal</div></li>
+</ul>
+
+<section id="catalogo">
+  <h2>Catálogo</h2>
+  <p>Escolha o produto e peça o preço direto no WhatsApp.</p>
+  <div class="filtros" role="group" aria-label="Filtrar por categoria"><button type="button" aria-pressed="true" data-f="">Todos</button><button type="button" aria-pressed="false" data-f="0">Tintas</button><button type="button" aria-pressed="false" data-f="1">Impermeabilizantes</button><button type="button" aria-pressed="false" data-f="2">Efeitos</button><button type="button" aria-pressed="false" data-f="3">Preparação</button><button type="button" aria-pressed="false" data-f="4">Ferramentas</button><button type="button" aria-pressed="false" data-f="5">Automotiva</button></div>
+  <ul class="grade">
+    <li class="produto" data-c="0"><div class="foto" style="--c:#f3c9bf"><img src="produtos/sublime.webp" alt="Sublime Premium Ciacollor" width="332" height="520" loading="lazy"></div>
+      <span class="tipo">Tintas</span><h3>Sublime Premium</h3><p class="marca-p">Ciacollor</p>
+      <ul><li>Acrílica premium, 18 L</li><li>Interior e exterior</li><li>Cobre mais e respinga menos</li></ul>
+      <a class="btn" href="https://wa.me/5544998523553?text=Ol%C3%A1%21%20Vi%20no%20site%20o%20produto%20Sublime%20Premium%20Ciacollor%20e%20gostaria%20de%20saber%20pre%C3%A7o%20e%20disponibilidade." target="_blank" rel="noopener" aria-label="Pedir preço no WhatsApp: Sublime Premium Ciacollor"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#zap-i"/></svg>Pedir preço</a></li>
+    <li class="produto" data-c="0"><div class="foto" style="--c:#bcdcf3"><img src="produtos/performance.webp" alt="Performance Ciacollor" width="307" height="394" loading="lazy"></div>
+      <span class="tipo">Tintas</span><h3>Performance</h3><p class="marca-p">Ciacollor</p>
+      <ul><li>Acrílica standard, 3,6 L</li><li>Fosco ou semibrilho</li><li>Rende no mínimo 22 m² acabados</li></ul>
+      <a class="btn" href="https://wa.me/5544998523553?text=Ol%C3%A1%21%20Vi%20no%20site%20o%20produto%20Performance%20Ciacollor%20e%20gostaria%20de%20saber%20pre%C3%A7o%20e%20disponibilidade." target="_blank" rel="noopener" aria-label="Pedir preço no WhatsApp: Performance Ciacollor"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#zap-i"/></svg>Pedir preço</a></li>
+    <li class="produto" data-c="0"><div class="foto" style="--c:#fbd3b4"><img src="produtos/ciaturbo.webp" alt="Ciaturbo Ciacollor" width="332" height="520" loading="lazy"></div>
+      <span class="tipo">Tintas</span><h3>Ciaturbo</h3><p class="marca-p">Ciacollor</p>
+      <ul><li>Acrílica standard fosca, 18 L</li><li>Dilui até 80%</li><li>Rende no mínimo 170 m² acabados</li></ul>
+      <a class="btn" href="https://wa.me/5544998523553?text=Ol%C3%A1%21%20Vi%20no%20site%20o%20produto%20Ciaturbo%20Ciacollor%20e%20gostaria%20de%20saber%20pre%C3%A7o%20e%20disponibilidade." target="_blank" rel="noopener" aria-label="Pedir preço no WhatsApp: Ciaturbo Ciacollor"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#zap-i"/></svg>Pedir preço</a></li>
+    <li class="produto" data-c="0"><div class="foto" style="--c:#fde2a6"><img src="produtos/glasu.webp" alt="Glasu! Pintura Essencial Suvinil" width="287" height="431" loading="lazy"></div>
+      <span class="tipo">Tintas</span><h3>Glasu! Pintura Essencial</h3><p class="marca-p">Suvinil</p>
+      <ul><li>Acrílica econômica fosca, 18 L</li><li>Interior</li><li>Baixo odor</li></ul>
+      <a class="btn" href="https://wa.me/5544998523553?text=Ol%C3%A1%21%20Vi%20no%20site%20o%20produto%20Glasu%21%20Pintura%20Essencial%20Suvinil%20e%20gostaria%20de%20saber%20pre%C3%A7o%20e%20disponibilidade." target="_blank" rel="noopener" aria-label="Pedir preço no WhatsApp: Glasu! Pintura Essencial Suvinil"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#zap-i"/></svg>Pedir preço</a></li>
+    <li class="produto" data-c="0"><div class="foto" style="--c:#dbe4ee"><svg viewBox="0 0 200 220" role="img" aria-label="Lata ilustrativa de Ciapiso Premium"><path d="M20 30v164c0 24 160 24 160 0V30z" fill="#d5dbe5"/><path d="M20 62v112c0 24 160 24 160 0V62c0 24-160 24-160 0z" fill="#5fa9b8"/><path d="M146 80v110c20-3 34-8 34-16V62c0 8-14 14-34 18z" fill="#0002"/><ellipse cx="100" cy="30" rx="80" ry="18" fill="#eef1f6"/><ellipse cx="100" cy="30" rx="66" ry="13" fill="#b9c1ce"/><text x="100" y="128" text-anchor="middle" font-family="Rokkitt,serif" font-weight="800" font-size="25" fill="#fff">Ciacollor</text><text x="100" y="150" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="600" font-size="13" fill="#fff">Ciapiso Premium</text></svg></div>
+      <span class="tipo">Tintas</span><h3>Ciapiso Premium</h3><p class="marca-p">Ciacollor</p>
+      <ul><li>Tinta para piso</li><li>Interior e exterior</li></ul>
+      <a class="btn" href="https://wa.me/5544998523553?text=Ol%C3%A1%21%20Vi%20no%20site%20o%20produto%20Ciapiso%20Premium%20Ciacollor%20e%20gostaria%20de%20saber%20pre%C3%A7o%20e%20disponibilidade." target="_blank" rel="noopener" aria-label="Pedir preço no WhatsApp: Ciapiso Premium Ciacollor"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#zap-i"/></svg>Pedir preço</a></li>
+    <li class="produto" data-c="0"><div class="foto" style="--c:#fbe7a0"><img src="produtos/termo.webp" alt="Termo Vinil Cetoc" width="336" height="495" loading="lazy"></div>
+      <span class="tipo">Tintas</span><h3>Termo Vinil</h3><p class="marca-p">Cetoc</p>
+      <ul><li>Balde de 18 L</li><li>Consulte cores e aplicação</li></ul>
+      <a class="btn" href="https://wa.me/5544998523553?text=Ol%C3%A1%21%20Vi%20no%20site%20o%20produto%20Termo%20Vinil%20Cetoc%20e%20gostaria%20de%20saber%20pre%C3%A7o%20e%20disponibilidade." target="_blank" rel="noopener" aria-label="Pedir preço no WhatsApp: Termo Vinil Cetoc"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#zap-i"/></svg>Pedir preço</a></li>
+    <li class="produto" data-c="1"><div class="foto" style="--c:#d9cdf2"><img src="produtos/reparos.webp" alt="Ciaflex Reparos Ciacollor" width="513" height="520" loading="lazy"></div>
+      <span class="tipo">Impermeabilizantes</span><h3>Ciaflex Reparos</h3><p class="marca-p">Ciacollor</p>
+      <ul><li>Impermeabilizante incolor, 900 g</li><li>Sela microfissuras</li><li>Elástico e antimofo</li></ul>
+      <a class="btn" href="https://wa.me/5544998523553?text=Ol%C3%A1%21%20Vi%20no%20site%20o%20produto%20Ciaflex%20Reparos%20Ciacollor%20e%20gostaria%20de%20saber%20pre%C3%A7o%20e%20disponibilidade." target="_blank" rel="noopener" aria-label="Pedir preço no WhatsApp: Ciaflex Reparos Ciacollor"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#zap-i"/></svg>Pedir preço</a></li>
+    <li class="produto" data-c="1"><div class="foto" style="--c:#fbe08a"><img src="produtos/fundo.webp" alt="Ciaflex Fundo & Acabamento Ciacollor" width="515" height="383" loading="lazy"></div>
+      <span class="tipo">Impermeabilizantes</span><h3>Ciaflex Fundo & Acabamento</h3><p class="marca-p">Ciacollor</p>
+      <ul><li>18 kg ou 3,6 kg</li><li>Fundo e acabamento em um só</li><li>Paredes e telhados</li></ul>
+      <a class="btn" href="https://wa.me/5544998523553?text=Ol%C3%A1%21%20Vi%20no%20site%20o%20produto%20Ciaflex%20Fundo%20%26%20Acabamento%20Ciacollor%20e%20gostaria%20de%20saber%20pre%C3%A7o%20e%20disponibilidade." target="_blank" rel="noopener" aria-label="Pedir preço no WhatsApp: Ciaflex Fundo & Acabamento Ciacollor"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#zap-i"/></svg>Pedir preço</a></li>
+    <li class="produto" data-c="2"><div class="foto" style="--c:#e3cfd9"><img src="produtos/pedras.webp" alt="Pedras Naturais Ciacollor" width="384" height="395" loading="lazy"></div>
+      <span class="tipo">Efeitos</span><h3>Pedras Naturais</h3><p class="marca-p">Ciacollor</p>
+      <ul><li>Efeito de pedra, balde de 20 kg</li><li>Interior e exterior</li><li>Aplicação com desempenadeira</li></ul>
+      <a class="btn" href="https://wa.me/5544998523553?text=Ol%C3%A1%21%20Vi%20no%20site%20o%20produto%20Pedras%20Naturais%20Ciacollor%20e%20gostaria%20de%20saber%20pre%C3%A7o%20e%20disponibilidade." target="_blank" rel="noopener" aria-label="Pedir preço no WhatsApp: Pedras Naturais Ciacollor"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#zap-i"/></svg>Pedir preço</a></li>
+    <li class="produto" data-c="3"><div class="foto" style="--c:#bfe6e3"><img src="produtos/massa.webp" alt="Massa PVA Art Plus" width="256" height="324" loading="lazy"></div>
+      <span class="tipo">Preparação</span><h3>Massa PVA</h3><p class="marca-p">Art Plus</p>
+      <ul><li>Massa corrida em galão</li><li>Nivela a parede antes da pintura</li></ul>
+      <a class="btn" href="https://wa.me/5544998523553?text=Ol%C3%A1%21%20Vi%20no%20site%20o%20produto%20Massa%20PVA%20Art%20Plus%20e%20gostaria%20de%20saber%20pre%C3%A7o%20e%20disponibilidade." target="_blank" rel="noopener" aria-label="Pedir preço no WhatsApp: Massa PVA Art Plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#zap-i"/></svg>Pedir preço</a></li>
+    <li class="produto" data-c="3"><div class="foto" style="--c:#fde2a6"><img src="produtos/thinner.webp" alt="Thinner 5000 Farben" width="148" height="300" loading="lazy"></div>
+      <span class="tipo">Preparação</span><h3>Thinner 5000</h3><p class="marca-p">Farben</p>
+      <ul><li>Lata de 900 ml</li><li>Diluição e limpeza</li></ul>
+      <a class="btn" href="https://wa.me/5544998523553?text=Ol%C3%A1%21%20Vi%20no%20site%20o%20produto%20Thinner%205000%20Farben%20e%20gostaria%20de%20saber%20pre%C3%A7o%20e%20disponibilidade." target="_blank" rel="noopener" aria-label="Pedir preço no WhatsApp: Thinner 5000 Farben"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#zap-i"/></svg>Pedir preço</a></li>
+    <li class="produto" data-c="3"><div class="foto" style="--c:#f3c9bf"><img src="produtos/lixa.webp" alt="Lixa d'água 180 3M" width="272" height="162" loading="lazy"></div>
+      <span class="tipo">Preparação</span><h3>Lixa d'água 180</h3><p class="marca-p">3M</p>
+      <ul><li>Grão 180</li><li>Para lixar entre as demãos</li></ul>
+      <a class="btn" href="https://wa.me/5544998523553?text=Ol%C3%A1%21%20Vi%20no%20site%20o%20produto%20Lixa%20d%27%C3%A1gua%20180%203M%20e%20gostaria%20de%20saber%20pre%C3%A7o%20e%20disponibilidade." target="_blank" rel="noopener" aria-label="Pedir preço no WhatsApp: Lixa d'água 180 3M"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#zap-i"/></svg>Pedir preço</a></li>
+    <li class="produto" data-c="4"><div class="foto" style="--c:#c4e8c8"><img src="produtos/kit.webp" alt="Kit de pintura 3 peças Atlas" width="345" height="301" loading="lazy"></div>
+      <span class="tipo">Ferramentas</span><h3>Kit de pintura 3 peças</h3><p class="marca-p">Atlas</p>
+      <ul><li>Bandeja, rolo e suporte</li><li>Pronto para usar</li></ul>
+      <a class="btn" href="https://wa.me/5544998523553?text=Ol%C3%A1%21%20Vi%20no%20site%20o%20produto%20Kit%20de%20pintura%203%20pe%C3%A7as%20Atlas%20e%20gostaria%20de%20saber%20pre%C3%A7o%20e%20disponibilidade." target="_blank" rel="noopener" aria-label="Pedir preço no WhatsApp: Kit de pintura 3 peças Atlas"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#zap-i"/></svg>Pedir preço</a></li>
+    <li class="produto" data-c="4"><div class="foto" style="--c:#f6b98d"><img src="produtos/espatula.webp" alt="Espátula de celuloide Atlas" width="295" height="246" loading="lazy"></div>
+      <span class="tipo">Ferramentas</span><h3>Espátula de celuloide</h3><p class="marca-p">Atlas</p>
+      <ul><li>Para massa e acabamento</li></ul>
+      <a class="btn" href="https://wa.me/5544998523553?text=Ol%C3%A1%21%20Vi%20no%20site%20o%20produto%20Esp%C3%A1tula%20de%20celuloide%20Atlas%20e%20gostaria%20de%20saber%20pre%C3%A7o%20e%20disponibilidade." target="_blank" rel="noopener" aria-label="Pedir preço no WhatsApp: Espátula de celuloide Atlas"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#zap-i"/></svg>Pedir preço</a></li>
+    <li class="produto" data-c="4"><div class="foto" style="--c:#bcdcf3"><img src="produtos/fita.webp" alt="Fita crepe 48 x 50" width="133" height="114" loading="lazy"></div>
+      <span class="tipo">Ferramentas</span><h3>Fita crepe 48 x 50</h3>
+      <ul><li>48 mm por 50 m</li><li>Protege rodapés e batentes</li></ul>
+      <a class="btn" href="https://wa.me/5544998523553?text=Ol%C3%A1%21%20Vi%20no%20site%20o%20produto%20Fita%20crepe%2048%20x%2050%20e%20gostaria%20de%20saber%20pre%C3%A7o%20e%20disponibilidade." target="_blank" rel="noopener" aria-label="Pedir preço no WhatsApp: Fita crepe 48 x 50"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#zap-i"/></svg>Pedir preço</a></li>
+    <li class="produto" data-c="4"><div class="foto" style="--c:#e2e5ea"><img src="produtos/lona.webp" alt="Lona preta" width="276" height="156" loading="lazy"></div>
+      <span class="tipo">Ferramentas</span><h3>Lona preta</h3>
+      <ul><li>Protege piso e móveis</li><li>Vendida em metros</li></ul>
+      <a class="btn" href="https://wa.me/5544998523553?text=Ol%C3%A1%21%20Vi%20no%20site%20o%20produto%20Lona%20preta%20e%20gostaria%20de%20saber%20pre%C3%A7o%20e%20disponibilidade." target="_blank" rel="noopener" aria-label="Pedir preço no WhatsApp: Lona preta"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#zap-i"/></svg>Pedir preço</a></li>
+    <li class="produto" data-c="5"><div class="foto" style="--c:#dbe4ee"><svg viewBox="0 0 200 220" role="img" aria-label="Lata ilustrativa de Tintas automotivas"><path d="M20 30v164c0 24 160 24 160 0V30z" fill="#d5dbe5"/><path d="M20 62v112c0 24 160 24 160 0V62c0 24-160 24-160 0z" fill="#1a55c4"/><path d="M146 80v110c20-3 34-8 34-16V62c0 8-14 14-34 18z" fill="#0002"/><ellipse cx="100" cy="30" rx="80" ry="18" fill="#eef1f6"/><ellipse cx="100" cy="30" rx="66" ry="13" fill="#b9c1ce"/><text x="100" y="128" text-anchor="middle" font-family="Rokkitt,serif" font-weight="800" font-size="25" fill="#fff">Lazzuril</text><text x="100" y="150" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="600" font-size="13" fill="#fff">Tintas automotivas</text></svg></div>
+      <span class="tipo">Automotiva</span><h3>Tintas automotivas</h3><p class="marca-p">Lazzuril</p>
+      <ul><li>Repintura e retoque</li><li>Consulte a cor do seu carro</li></ul>
+      <a class="btn" href="https://wa.me/5544998523553?text=Ol%C3%A1%21%20Vi%20no%20site%20o%20produto%20Tintas%20automotivas%20Lazzuril%20e%20gostaria%20de%20saber%20pre%C3%A7o%20e%20disponibilidade." target="_blank" rel="noopener" aria-label="Pedir preço no WhatsApp: Tintas automotivas Lazzuril"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#zap-i"/></svg>Pedir preço</a></li>
+  </ul>
+  <div class="falta"><h3>Não achou o que procura?</h3><p>A loja tem mais marcas, cores e tamanhos do que aparece aqui.</p><a class="btn" href="https://wa.me/5544998523553?text=Ol%C3%A1%21%20Procuro%20um%20produto%20que%20n%C3%A3o%20encontrei%20no%20cat%C3%A1logo%20do%20site." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#zap-i"/></svg>Perguntar à loja</a></div>
 </section>
 
 <section id="cores">
-  <div id="parede" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <svg id="rolo" viewBox="0 0 160 210" aria-hidden="true"><path d="M150 34h6v52H80v34" fill="none" stroke="#8b95a5" stroke-width="7" stroke-linejoin="round"/><rect x="69" y="116" width="22" height="90" rx="9" fill="#f5ae0a"/><rect x="69" y="116" width="8" height="90" rx="4" fill="#ffd05a"/><rect x="4" y="8" width="146" height="52" rx="10" fill="currentColor"/><rect x="4" y="8" width="146" height="52" rx="10" fill="#0002"/><rect x="10" y="14" width="134" height="10" rx="5" fill="#fff5"/></svg>
+  <div id="parede" aria-hidden="true"></div>
   <svg id="sala" viewBox="0 0 1440 400" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
     <rect y="318" width="1440" height="82" fill="#b98453"/><path d="M0 345H1440M0 374H1440M180 318v27M520 318v27M900 318v27M1240 318v27M340 345v29M720 345v29M1090 345v29M90 374v26M610 374v26M960 374v26M1330 374v26" stroke="#94633a" stroke-width="2.500"/>
     <rect y="296" width="1440" height="24" fill="#fff"/><rect y="314" width="1440" height="6" fill="#d5dbe5"/>
@@ -125,15 +207,15 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const c=document.doc
       </div>
     </article>
   </div>
-  <div class="maringa"><h3>Também em Maringá</h3><span>Av. Brasil, 4977</span><a href="tel:+554430261010">(44) 3026-1010</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Casa%20das%20Cores%2C%20Av.%20Brasil%2C%204977%2C%20Maring%C3%A1%20-%20PR&amp;destination_place_id=ChIJxyYJBifX7JQRclzqrQQy9L4" target="_blank" rel="noopener">Como chegar</a></div>
+  <div class="maringa"><h3>Também em Maringá</h3><span>Av. Brasil, 4977</span><a href="tel:+554430261010">(44) 3026-1010</a><a href="https://wa.me/5544998523536?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Casa%20das%20Cores%20e%20gostaria%20de%20um%20atendimento." target="_blank" rel="noopener">WhatsApp (44) 99852-3536</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Casa%20das%20Cores%2C%20Av.%20Brasil%2C%204977%2C%20Maring%C3%A1%20-%20PR&amp;destination_place_id=ChIJxyYJBifX7JQRclzqrQQy9L4" target="_blank" rel="noopener">Como chegar</a></div>
 </section>
 </main>
 
 <footer>
-  <svg id="pingos" viewBox="0 0 1440 110" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+  <div class="fitas" aria-hidden="true"></div>
   <div class="rodape">
     <svg class="logo" viewBox="0 0 1016 340" role="img" aria-label="Casa das Cores Tintas"><use href="#logo"/></svg>
-    <div><h3>Navegue</h3><ul><li><a href="#linhas">Produtos</a></li><li><a href="#cores">Simulador de cores</a></li><li><a href="#marcas">Marcas</a></li><li><a href="#lojas">Lojas e mapas</a></li></ul></div>
+    <div><h3>Navegue</h3><ul><li><a href="#catalogo">Catálogo</a></li><li><a href="#cores">Simulador de cores</a></li><li><a href="#marcas">Marcas</a></li><li><a href="#lojas">Lojas e mapas</a></li></ul></div>
     <div><h3>Siga a loja</h3><ul><li><a href="https://www.instagram.com/casadascoressarandi/" target="_blank" rel="noopener">Instagram @casadascoressarandi</a></li></ul></div>
   </div>
   <div class="fim"><span>© 2026 Casa das Cores Tintas</span>
