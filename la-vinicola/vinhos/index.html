@@ -44,7 +44,17 @@
   .intro p{max-width:46ch;margin:18px auto 0;color:var(--cream-dim);font-size:16px}
 
   .reader{max-width:720px;margin:0 auto;padding:0 16px clamp(40px,7vh,80px)}
-  .page{width:100%;height:auto;margin:0 auto 20px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.55);border-radius:2px}
+  .hint{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--cream-faint);font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin:0 0 clamp(22px,4vh,36px)}
+  .hint svg{width:15px;height:15px;stroke:var(--gold);fill:none;stroke-width:1.6}
+  .page-wrap{position:relative;margin:0 0 20px;cursor:zoom-in}
+  .page{width:100%;height:auto;display:block;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.55);border-radius:2px}
+  .loupe{position:absolute;pointer-events:none;width:clamp(190px,26vw,300px);aspect-ratio:1;border-radius:50%;border:2px solid var(--gold);box-shadow:0 14px 44px rgba(0,0,0,.65),inset 0 0 0 4px rgba(18,14,16,.35);background-repeat:no-repeat;opacity:0;transition:opacity .15s var(--ease);z-index:30}
+  @media (hover:none){.loupe{display:none}.page-wrap{cursor:pointer}}
+  #lb{position:fixed;inset:0;z-index:200;background:rgba(9,6,7,.96);display:none;overflow:auto;padding:24px 14px;cursor:zoom-out;-webkit-overflow-scrolling:touch}
+  #lb.open{display:block}
+  #lb img{display:block;margin:0 auto;width:min(1000px,172vw);max-width:none;height:auto;border-radius:2px;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+  #lb .x{position:fixed;top:14px;right:18px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(18,14,16,.6);color:var(--cream);font-size:22px;line-height:1;cursor:pointer;z-index:210;transition:border-color .3s}
+  #lb .x:hover{border-color:var(--gold);color:var(--gold)}
 
   .cta{text-align:center;padding:clamp(44px,7vh,80px) 0;border-top:1px solid var(--line)}
   .cta .eyebrow{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
@@ -83,17 +93,26 @@
 </div>
 
 <main class="reader">
-  <img class="page" src="pages/pag-01.jpg" width="1228" height="2291" alt="Carta de vinhos La Vinicola — capa" fetchpriority="high" />
-  <img class="page" src="pages/pag-02.jpg" width="1228" height="2291" alt="Carta de vinhos — página 2" loading="lazy" />
-  <img class="page" src="pages/pag-03.jpg" width="1228" height="2291" alt="Espumantes e brancos" loading="lazy" />
-  <img class="page" src="pages/pag-04.jpg" width="1228" height="2291" alt="Rosés e tintos" loading="lazy" />
-  <img class="page" src="pages/pag-05.jpg" width="1228" height="2291" alt="Tintos" loading="lazy" />
-  <img class="page" src="pages/pag-06.jpg" width="1228" height="2291" alt="Tintos" loading="lazy" />
-  <img class="page" src="pages/pag-07.jpg" width="1228" height="2291" alt="Tintos premium" loading="lazy" />
-  <img class="page" src="pages/pag-08.jpg" width="1228" height="2291" alt="Wine Tubes — degustação temática" loading="lazy" />
-  <img class="page" src="pages/pag-09.jpg" width="1228" height="2291" alt="Carta de vinhos — página 9" loading="lazy" />
-  <img class="page" src="pages/pag-10.jpg" width="1228" height="2291" alt="Carta de vinhos — contracapa" loading="lazy" />
+  <p class="hint">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16" y1="16" x2="21" y2="21"/></svg>
+    Passe o mouse para ampliar · clique para abrir a página
+  </p>
+  <figure class="page-wrap"><img class="page" src="pages/pag-01.jpg" width="1276" height="2552" alt="Carta de vinhos La Vinicola — capa" fetchpriority="high" /></figure>
+  <figure class="page-wrap"><img class="page" src="pages/pag-02.jpg" width="1276" height="2552" alt="Carta de vinhos — página 2" loading="lazy" /></figure>
+  <figure class="page-wrap"><img class="page" src="pages/pag-03.jpg" width="1276" height="2552" alt="Espumantes e brancos" loading="lazy" /></figure>
+  <figure class="page-wrap"><img class="page" src="pages/pag-04.jpg" width="1276" height="2552" alt="Rosés e tintos" loading="lazy" /></figure>
+  <figure class="page-wrap"><img class="page" src="pages/pag-05.jpg" width="1276" height="2552" alt="Tintos" loading="lazy" /></figure>
+  <figure class="page-wrap"><img class="page" src="pages/pag-06.jpg" width="1276" height="2552" alt="Tintos" loading="lazy" /></figure>
+  <figure class="page-wrap"><img class="page" src="pages/pag-07.jpg" width="1276" height="2552" alt="Tintos premium" loading="lazy" /></figure>
+  <figure class="page-wrap"><img class="page" src="pages/pag-08.jpg" width="1276" height="2552" alt="Wine Tubes — degustação temática" loading="lazy" /></figure>
+  <figure class="page-wrap"><img class="page" src="pages/pag-09.jpg" width="1276" height="2552" alt="Carta de vinhos — página 9" loading="lazy" /></figure>
+  <figure class="page-wrap"><img class="page" src="pages/pag-10.jpg" width="1276" height="2552" alt="Carta de vinhos — contracapa" loading="lazy" /></figure>
 </main>
+
+<div id="lb" aria-hidden="true" role="dialog" aria-label="Página ampliada">
+  <button class="x" type="button" aria-label="Fechar">&times;</button>
+  <img src="" alt="" />
+</div>
 
 <section class="cta">
   <div class="wrap">
@@ -112,6 +131,42 @@
   </div>
 </footer>
 
-<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+
+// Lupa (ampliar ao passar o mouse) + abrir página ampliada ao clicar
+(function(){
+  var ZOOM=2.4;
+  var canHover=window.matchMedia('(hover:hover)').matches;
+  var lb=document.getElementById('lb'), lbImg=lb.querySelector('img');
+
+  function openLB(src,alt){lbImg.src=src;lbImg.alt=alt||'';lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';lb.scrollTop=0;}
+  function closeLB(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');document.body.style.overflow='';lbImg.src='';}
+  lb.addEventListener('click',closeLB);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLB();});
+
+  document.querySelectorAll('.page-wrap').forEach(function(wrap){
+    var img=wrap.querySelector('.page');
+    img.addEventListener('click',function(){openLB(img.src,img.alt);});
+    if(!canHover) return;
+    var lens=document.createElement('div');
+    lens.className='loupe';
+    wrap.appendChild(lens);
+    wrap.addEventListener('mousemove',function(e){
+      var r=img.getBoundingClientRect();
+      var x=e.clientX-r.left, y=e.clientY-r.top;
+      if(x<0||y<0||x>r.width||y>r.height){lens.style.opacity=0;return;}
+      lens.style.opacity=1;
+      lens.style.backgroundImage='url('+img.src+')';
+      lens.style.backgroundSize=(r.width*ZOOM)+'px '+(r.height*ZOOM)+'px';
+      var lw=lens.offsetWidth, lh=lens.offsetHeight;
+      lens.style.left=(x-lw/2)+'px';
+      lens.style.top=(y-lh/2)+'px';
+      lens.style.backgroundPosition=(lw/2-x*ZOOM)+'px '+(lh/2-y*ZOOM)+'px';
+    });
+    wrap.addEventListener('mouseleave',function(){lens.style.opacity=0;});
+  });
+})();
+</script>
 </body>
 </html>
