@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Cardápio e pedidos · Boca Doce Sorvetes</title>
+  <meta name="description" content="Monte seu pedido na Boca Doce Sorvetes: copos, barcas e marmitas de açaí, potes de sorvete, milk shake e picolés. Entrega em Sarandi e Maringá ou retirada na loja." />
+  <meta name="theme-color" content="#640360" />
+  <link rel="icon" href="./favicon.svg" />
+  <script type="module" crossorigin src="./assets/cardapio-CTZCzGn6.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/config-Bjo1t5wT.js">
+  <link rel="stylesheet" crossorigin href="./assets/config-DK2lrDuJ.css">
+  <link rel="stylesheet" crossorigin href="./assets/cardapio-ypPgyRS4.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="topo__logo" href="./" aria-label="Voltar para o início"><img src="./img/logo.webp" alt="Boca Doce Sorvetes" width="1700" height="716" /></a>
+    <label class="busca"><span class="so-leitor">Buscar no cardápio</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
+      <input type="search" placeholder="Buscar sabor ou produto" autocomplete="off" />
+    </label>
+    <button class="topo__sacola" type="button" data-abre-sacola><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Zm4 0V7a3 3 0 0 1 6 0v1" /></svg><span>Sacola</span><b data-contagem hidden></b></button>
+  </header>
+
+  <section class="chamada">
+    <h1>O que vai ser hoje?</h1>
+    <ul class="chamada__infos" data-infos></ul>
+  </section>
+
+  <nav class="cats" aria-label="Categorias"><div class="cats__fila" data-cats></div></nav>
+  <main data-cardapio></main>
+  <p class="vazio" data-vazio role="status" hidden></p>
+
+  <footer class="pe">
+    <p><strong>Boca Doce Sorvetes</strong><br /><span data-endereco></span></p>
+    <p><a href="./">Voltar ao site</a> · <a data-whats target="_blank" rel="noopener">Falar no WhatsApp</a></p>
+    <a class="pe__dev" href="https://infinityview360.com.br" target="_blank" rel="noopener">Desenvolvido por: <img src="https://infinityview360.com.br/logo-horizontal.png" alt="Infinity 360" width="517" height="97" loading="lazy" /></a>
+  </footer>
+
+  <button class="barra-sacola" type="button" data-abre-sacola hidden><b data-contagem></b><span>Ver sacola</span><strong data-subtotal></strong></button>
+  <p class="so-leitor" role="status" data-aviso></p>
+
+  <dialog class="produto" aria-labelledby="produto-nome"><form method="dialog" novalidate></form></dialog>
+
+  <dialog class="sacola" aria-labelledby="sacola-titulo">
+    <header class="sacola__topo">
+      <button class="redondo" type="button" data-volta aria-label="Voltar para a sacola" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7" /></svg></button>
+      <h2 id="sacola-titulo" tabindex="-1">Sua sacola</h2>
+      <button class="redondo" type="button" data-fecha aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+    </header>
+
+    <div class="passo" data-passo="itens">
+      <div class="rola" data-itens></div>
+      <footer class="fecho" data-fecho-itens>
+        <p class="linha linha--total"><span>Subtotal</span><strong data-subtotal></strong></p>
+        <p class="minimo" data-minimo></p>
+        <button class="btn" type="button" data-continua>Continuar</button>
+      </footer>
+    </div>
+
+    <form class="passo" data-passo="dados" hidden>
+      <div class="rola">
+        <fieldset><legend>Seus dados</legend>
+          <label class="campo">Nome completo<input name="nome" required maxlength="80" autocomplete="name" /></label>
+          <label class="campo">WhatsApp<input name="whatsapp" type="tel" required maxlength="20" autocomplete="tel-national" placeholder="(44) 90000-0000" /></label>
+        </fieldset>
+        <fieldset><legend>Entrega</legend><div class="pilulas" data-entregas></div></fieldset>
+        <fieldset data-endereco-campos class="grade2"><legend class="so-leitor">Endereço de entrega</legend>
+          <label class="campo">CEP <small>preenche a rua sozinho</small><input name="cep" inputmode="numeric" maxlength="9" autocomplete="postal-code" /></label>
+          <label class="campo">Número<input name="numero" required maxlength="12" placeholder="ou s/n" /></label>
+          <label class="campo campo--todo">Rua<input name="rua" required maxlength="100" autocomplete="address-line1" /></label>
+          <label class="campo campo--todo">Bairro<input name="bairro" required maxlength="60" /></label>
+          <label class="campo">Complemento<input name="complemento" maxlength="60" /></label>
+          <label class="campo">Ponto de referência<input name="referencia" maxlength="80" /></label>
+          <p class="nota campo--todo" data-cep-aviso role="status"></p>
+        </fieldset>
+        <fieldset><legend>Pagamento</legend>
+          <div class="pilulas" data-pagamentos></div>
+          <label class="campo" data-troco>Troco para quanto?<input name="troco" inputmode="decimal" maxlength="10" placeholder="Deixe em branco se não precisar" /></label>
+          <label class="campo" data-bandeira>Bandeira do cartão<select name="bandeira" required></select></label>
+        </fieldset>
+        <fieldset><legend>Cupom</legend>
+          <label class="campo">Código do cupom<input name="cupom" maxlength="20" autocomplete="off" autocapitalize="characters" /></label>
+          <p class="nota">O desconto é conferido pela loja no WhatsApp.</p>
+        </fieldset>
+      </div>
+      <footer class="fecho">
+        <p class="linha"><span>Subtotal</span><span data-subtotal></span></p>
+        <p class="linha"><span>Entrega</span><span data-taxa></span></p>
+        <p class="linha linha--total"><span>Total</span><strong data-total></strong></p>
+        <p class="nota" data-fechada></p>
+        <button class="btn btn--whats" type="submit">Enviar pedido no WhatsApp</button>
+      </footer>
+    </form>
+
+    <div class="passo passo--fim" data-passo="fim" hidden>
+      <img src="./img/tampa-acai.webp" alt="" width="180" height="180" />
+      <h3>Falta só um toque!</h3>
+      <p>Abrimos o WhatsApp com o seu pedido escrito. Toque em <strong>enviar</strong> na conversa para a loja receber.</p>
+      <a class="btn btn--whats" data-reabre target="_blank" rel="noopener">Abrir o WhatsApp de novo</a>
+      <button class="btn btn--linha" type="button" data-enviado>Já enviei, esvaziar a sacola</button>
+    </div>
+  </dialog>
+
+</body>
+</html>
