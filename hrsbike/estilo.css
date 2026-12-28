@@ -82,6 +82,10 @@ table { width: 100%; border-collapse: collapse; }
 .oficina ul { columns: 2; max-width: 33rem; margin: 0 0 2rem; list-style: none; font-weight: 600; }
 .oficina li { padding: .3rem 0; break-inside: avoid; }
 
+/* tour 360 */
+.tour { background: var(--piso); }
+.tour iframe { width: 100%; height: min(38rem, 75vh); background: var(--chapa); }
+
 /* lojas e mapas */
 .loja { display: grid; grid-template-columns: 1fr 1.6fr; gap: 0 2.5rem; padding-top: 2rem; border-top: 6px solid #000; }
 .loja + .loja { margin-top: 4rem; }
