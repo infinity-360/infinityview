@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rob Pel & Presentes | Utilidades, presentes e papelaria em Sarandi-PR</title>
+<meta name="description" content="Loja de utilidades para casa, presentes, perfumaria, brinquedos e papelaria na Av. Maringá, 2549, em Sarandi-PR. Veja a vitrine e consulte pelo WhatsApp.">
+<meta name="theme-color" content="#2f3237">
+<link rel="canonical" href="https://infinityview360.com.br/robpel/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Rob Pel & Presentes, em Sarandi-PR">
+<meta property="og:description" content="Utilidades para casa, presentes e papelaria. Veja a vitrine e consulte pelo WhatsApp.">
+<meta property="og:url" content="https://infinityview360.com.br/robpel/">
+<meta property="og:image" content="https://infinityview360.com.br/robpel/img/compartilhar.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="lib/rubik.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="lib/pannellum.css">
+<link rel="stylesheet" href="estilo.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Store",
+  "name": "Rob Pel & Presentes",
+  "url": "https://infinityview360.com.br/robpel/",
+  "image": "https://infinityview360.com.br/robpel/img/compartilhar.jpg",
+  "telephone": "+55 44 99765-3727",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Av. Maringá, 2549",
+    "addressLocality": "Sarandi",
+    "addressRegion": "PR",
+    "postalCode": "87111-001",
+    "addressCountry": "BR"
+  },
+  "openingHours": "Mo-Sa 08:00-18:30",
+  "sameAs": ["https://www.instagram.com/robpelpresentes/"]
+}
+</script>
+</head>
+<body>
+<a class="pular" href="#vitrine">Ir para a vitrine</a>
+
+<header class="fachada">
+  <div class="placa">
+    <nav class="largura" aria-label="Principal">
+      <a href="#vitrine">Vitrine</a>
+      <a href="#tour">Tour 360°</a>
+      <a href="#loja">Como chegar</a>
+      <a class="insta" href="https://www.instagram.com/robpelpresentes/" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+    <div class="largura">
+      <img class="letreiro" src="img/letreiro.svg" alt="Rob Pel & Presentes" width="806" height="130">
+    </div>
+  </div>
+  <div class="parede">
+    <div class="largura">
+      <div class="convite">
+        <h1>Utilidades para casa, presentes e papelaria em Sarandi</h1>
+        <p>Olhe a vitrine, escolha e consulte pelo WhatsApp. Ou venha ver de perto na Av. Maringá, 2549.</p>
+        <div class="acoes">
+          <a class="botao claro" href="#vitrine">Ver a vitrine</a>
+          <a class="botao zap" data-zap="Olá! Vim pelo site da Rob Pel.">Chamar no WhatsApp</a>
+        </div>
+      </div>
+      <ul class="janelas">
+        <li><a href="#vitrine" data-cat="casa"><img src="img/coposlavanda.webp" alt=""><span>Casa e cozinha</span></a></li>
+        <li><a href="#vitrine" data-cat="perfumaria"><img src="img/yara.webp" alt=""><span>Perfumaria</span></a></li>
+        <li><a href="#vitrine" data-cat="flores"><img src="img/rosas.webp" alt=""><span>Flores</span></a></li>
+        <li><a href="#vitrine" data-cat="bolsas"><img src="img/malasg.webp" alt=""><span>Bolsas e malas</span></a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="vitrine" class="largura">
+    <h2>Vitrine</h2>
+    <p class="apoio">Toque no produto para consultar preço e disponibilidade pelo WhatsApp.</p>
+    <div class="controles">
+      <div id="filtros" role="group" aria-label="Filtrar por categoria"></div>
+      <label class="busca">
+        <span class="oculto">Buscar produto</span>
+        <input id="busca" type="search" placeholder="Buscar produto" autocomplete="off">
+      </label>
+    </div>
+    <p id="contagem" class="oculto" role="status"></p>
+    <ul id="prateleira"></ul>
+    <p id="vazio" hidden>Não está na vitrine do site, mas pode ter na loja. <a target="_blank" rel="noopener">Perguntar no WhatsApp</a></p>
+    <template id="modelo-produto">
+      <li><a target="_blank" rel="noopener">
+        <img width="640" height="640" loading="lazy">
+        <span class="trilho"><span class="etiqueta"><strong></strong><small></small><em>Consultar no WhatsApp</em></span></span>
+      </a></li>
+    </template>
+  </section>
+
+  <section class="setores">
+    <div class="largura">
+      <h2>Também tem na loja</h2>
+      <p class="apoio">Estes setores ainda não têm fotos aqui. Toque em um deles para perguntar.</p>
+      <ul>
+        <li><a data-zap="Olá! Quero consultar papelaria e material escolar.">Papelaria e material escolar</a></li>
+        <li><a data-zap="Olá! Quero consultar brinquedos.">Brinquedos</a></li>
+        <li><a data-zap="Olá! Quero consultar itens de escritório.">Escritório</a></li>
+        <li><a data-zap="Olá! Quero consultar eletrônicos.">Eletrônicos</a></li>
+        <li><a data-zap="Olá! Quero consultar cama, mesa e banho.">Cama, mesa e banho</a></li>
+        <li><a data-zap="Olá! Quero consultar itens de jardinagem.">Jardinagem</a></li>
+        <li><a data-zap="Olá! Quero consultar mesas e cadeiras.">Mesas e cadeiras</a></li>
+        <li><a data-zap="Olá! Quero consultar maquiagem.">Maquiagem</a></li>
+        <li><a data-zap="Olá! Quero consultar cestas de presente.">Cestas de presente</a></li>
+        <li><a data-zap="Olá! Quero consultar xerox e impressão.">Xerox e impressão</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="tour">
+    <div class="largura">
+      <h2>Tour virtual 360°</h2>
+      <p class="apoio">Arraste a imagem para olhar em volta. <span id="em-breve">Por enquanto você vê a fachada; o interior da loja chega em breve.</span></p>
+      <div id="cenas" role="group" aria-label="Ambientes do tour"></div>
+    </div>
+    <div id="tour360" role="region" aria-label="Foto 360 graus da fachada da Rob Pel na Avenida Maringá"></div>
+  </section>
+
+  <section id="loja" class="largura">
+    <div class="dados">
+      <h2>Venha até a loja</h2>
+      <address>Av. Maringá, 2549<br>Sarandi-PR, 87111-001</address>
+      <p>Segunda a sábado, das 8h às 18h30.</p>
+      <div class="acoes">
+        <a class="botao vermelho" href="https://www.google.com/maps/dir/?api=1&amp;destination=Av.%20Maring%C3%A1%2C%202549%2C%20Sarandi%20-%20PR%2C%2087111-001" target="_blank" rel="noopener">Traçar rota</a>
+        <a class="botao zap" data-zap="Olá! Vim pelo site da Rob Pel.">Chamar no WhatsApp</a>
+      </div>
+      <dl>
+        <div><dt>WhatsApp</dt><dd><a data-zap="Olá! Vim pelo site da Rob Pel.">(44) 99765-3727</a></dd></div>
+        <div><dt>Telefone</dt><dd><a href="tel:+554432740263">(44) 3274-0263</a></dd></div>
+        <div><dt>WhatsApp da loja de Jandaia</dt><dd><a href="https://wa.me/5543996478059" target="_blank" rel="noopener">(43) 99647-8059</a></dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/robpelpresentes/" target="_blank" rel="noopener">@robpelpresentes</a></dd></div>
+        <div><dt>Ofertas</dt><dd><a href="https://chat.whatsapp.com/FRQbBE9uBtM4jpljk5USvC" target="_blank" rel="noopener">Entrar no grupo do WhatsApp</a></dd></div>
+      </dl>
+    </div>
+    <iframe class="mapa" title="Mapa do Google com a localização da Rob Pel" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"
+      src="https://www.google.com/maps?q=Av.%20Maring%C3%A1%2C%202549%2C%20Sarandi%20-%20PR%2C%2087111-001&amp;z=17&amp;hl=pt-BR&amp;output=embed"></iframe>
+  </section>
+</main>
+
+<footer class="placa">
+  <div class="largura">
+    <img src="img/letreiro.svg" alt="Rob Pel & Presentes" width="806" height="130" loading="lazy">
+    <p>Av. Maringá, 2549, Sarandi-PR</p>
+    <a class="dev-by" href="https://infinityview360.com.br" target="_blank" rel="noopener">
+      Desenvolvido por: <img src="https://infinityview360.com.br/logo-horizontal.png" alt="Infinity 360" width="517" height="97">
+    </a>
+  </div>
+</footer>
+
+<a class="flutuante" data-zap="Olá! Vim pelo site da Rob Pel." aria-label="Chamar no WhatsApp">
+  <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-2.9-.4-4.200-1.200l-.3-.2-3 .8.8-3-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.100-1.500-.7-2.400-1.300-3.400-3-.3-.4.3-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.200s1 2.600 1.100 2.700c.1.200 1.900 2.900 4.600 4.100 1.700.7 2.400.8 3.200.7.5-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.2-.3-.2-.5-.300Z"/></svg>
+</a>
+
+<script src="lib/pannellum.js"></script>
+<script src="produtos.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

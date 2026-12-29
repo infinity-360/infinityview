@@ -1,0 +1,176 @@
+@font-face {
+  font-family: Rubik;
+  src: url(lib/rubik.woff2) format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+/* Cores tiradas da loja: chapa e parede da fachada, azul da logo, trilho das prateleiras */
+:root {
+  --chapa: #33363b;
+  --chapa-sombra: #25272b;
+  --parede: #c42b31;
+  --trilho: #d9363b;
+  --azul: #102f77;
+  --aluminio: #c8ced6;
+  --tinta: #1c2230;
+  --suave: #525b6e;
+  --zap: #0b7a43;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { font: 400 1.0625rem/1.55 Rubik, system-ui, sans-serif; color: var(--tinta); background: #fff; }
+img { display: block; max-width: 100%; height: auto; }
+ul { list-style: none; padding: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #ffc531; outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+.largura { width: min(1200px, 100% - 2.5rem); margin-inline: auto; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.pular { position: absolute; left: 1rem; top: -4rem; z-index: 20; background: #fff; padding: .6rem 1rem; }
+.pular:focus { top: 1rem; }
+
+h1, h2 { line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+h1 { font-size: clamp(1.9rem, 3.4vw, 2.75rem); font-weight: 700; }
+h2 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); font-weight: 700; color: var(--azul); }
+.apoio { margin-top: .6rem; max-width: 60ch; color: var(--suave); }
+
+.acoes { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.6rem; }
+.botao { padding: .85rem 1.3rem; border-radius: 6px; font-weight: 600; text-decoration: none; }
+.botao:hover { filter: brightness(1.1); }
+.claro { background: #fff; color: var(--parede); }
+.zap { background: var(--zap); color: #fff; }
+.vermelho { background: var(--parede); color: #fff; }
+
+/* Fachada */
+.placa {
+  color: #fff;
+  background: repeating-linear-gradient(#3b3f45 0 5px, var(--chapa) 5px 10px, var(--chapa-sombra) 10px 13px);
+}
+nav { display: flex; gap: 1.75rem; padding-block: 1.1rem; font-weight: 500; }
+nav a { text-decoration: none; padding-block: .3rem; }
+nav a:hover { text-decoration: underline; text-underline-offset: .35em; }
+.insta { margin-left: auto; }
+.letreiro {
+  box-sizing: content-box;
+  width: min(900px, 100%);
+  margin-inline: auto;
+  padding-block: clamp(1.5rem, 5vw, 3.5rem) clamp(2rem, 6vw, 4rem);
+  filter: drop-shadow(3px 5px 2px rgb(0 0 0 / .55));
+}
+.parede {
+  color: #fff;
+  /* sombra da chapa sobre a parede e luz das duas lâmpadas */
+  background:
+    linear-gradient(rgb(0 0 0 / .45), transparent 1.6rem),
+    radial-gradient(22rem 15rem at 24% 0, rgb(255 214 150 / .38), transparent),
+    radial-gradient(22rem 15rem at 74% 0, rgb(255 214 150 / .38), transparent),
+    var(--parede);
+  border-bottom: 1.4rem solid #8f9399;
+}
+.parede .largura { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: end; }
+.convite { padding-block: 3.5rem; align-self: center; }
+.convite p { margin-top: 1.1rem; max-width: 42ch; font-size: 1.125rem; }
+.janelas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  margin-top: 3rem;
+  padding: 7px 7px 0;
+  background: var(--aluminio);
+}
+.janelas a { position: relative; display: block; height: clamp(17rem, 30vw, 24rem); overflow: hidden; color: var(--tinta); }
+.janelas img { width: 100%; height: 100%; object-fit: cover; }
+.janelas a::after { /* reflexo do vidro */
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(115deg, transparent 32%, rgb(255 255 255 / .26) 32% 44%, transparent 44% 49%, rgb(255 255 255 / .16) 49% 53%, transparent 53%);
+  transition: translate .5s;
+}
+.janelas a:hover::after { translate: 35% 0; }
+.janelas span { position: absolute; inset: auto 0 0; z-index: 1; padding: .6rem; background: #fff; font-weight: 600; font-size: .95rem; line-height: 1.2; text-align: center; }
+
+/* Vitrine: cada fileira é uma prateleira, com o trilho vermelho e a etiqueta */
+#vitrine { padding-block: clamp(3.5rem, 8vw, 6rem); }
+.controles { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; margin-block: 1.75rem; }
+#filtros, #cenas { display: flex; flex-wrap: wrap; gap: .5rem; }
+#filtros button, #cenas button {
+  font: 500 1rem/1 Rubik, sans-serif; color: var(--azul); background: #fff;
+  border: 1.5px solid #b9c3da; border-radius: 6px; padding: .8rem 1rem; cursor: pointer;
+}
+#filtros button:hover { border-color: var(--azul); }
+#filtros [aria-pressed="true"], #cenas [aria-pressed="true"] { background: var(--azul); border-color: var(--azul); color: #fff; }
+.busca { flex: 0 1 17rem; }
+.busca input { width: 100%; font: 400 1rem Rubik, sans-serif; padding: .68rem .9rem; border: 1.5px solid #7e89a3; border-radius: 6px; color: inherit; }
+.busca input::placeholder { color: var(--suave); }
+
+#prateleira { display: grid; grid-template-columns: repeat(4, 1fr); row-gap: 2rem; }
+#prateleira a { display: flex; flex-direction: column; height: 100%; text-decoration: none; }
+#prateleira img { width: 100%; aspect-ratio: 1; object-fit: cover; padding-inline: 5px; }
+.trilho { flex: 1; display: flex; padding: 7px 12px; background: var(--trilho); box-shadow: inset 0 4px 0 rgb(255 255 255 / .22), 0 5px 7px -3px rgb(20 24 40 / .4); }
+.etiqueta { flex: 1; display: flex; flex-direction: column; padding: .65rem .8rem; background: #fff; border-radius: 2px; line-height: 1.3; }
+.etiqueta strong { font-weight: 600; }
+.etiqueta small { font-size: .9rem; color: var(--suave); margin-bottom: .5rem; }
+.etiqueta em { margin-top: auto; font-style: normal; font-weight: 600; font-size: .9rem; color: var(--zap); }
+#prateleira a:hover em { text-decoration: underline; text-underline-offset: .25em; }
+#vazio { padding: 2rem 0; font-size: 1.125rem; }
+#vazio a { color: var(--zap); font-weight: 600; }
+
+/* Setores sem foto */
+.setores { background: var(--azul); color: #fff; padding-block: clamp(3rem, 7vw, 5rem); }
+.setores h2 { color: #fff; }
+.setores .apoio { color: #d3dcf2; }
+.setores ul { margin-top: 2rem; columns: 2; column-gap: 3rem; }
+.setores li { break-inside: avoid; }
+.setores li a { display: block; padding: .55rem 0; font-size: clamp(1.2rem, 2.3vw, 1.65rem); font-weight: 500; line-height: 1.25; text-decoration: none; }
+.setores li a:hover { text-decoration: underline; text-decoration-color: #ee4b4b; text-underline-offset: .25em; }
+
+/* Tour */
+#tour { padding-top: clamp(3.5rem, 8vw, 6rem); }
+#cenas:not(:empty) { margin-top: 1.25rem; }
+#tour360 { margin-top: 1.75rem; height: min(78svh, 720px); background: var(--chapa); font-family: Rubik, sans-serif; }
+
+/* Loja */
+#loja { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 5vw, 4.5rem); padding-block: clamp(3.5rem, 8vw, 6rem); }
+address { margin-block: 1.1rem .6rem; font-style: normal; font-size: 1.35rem; font-weight: 500; line-height: 1.4; }
+dl { margin-top: 2rem; }
+dl div { padding-block: .5rem; }
+dt { font-size: .9rem; color: var(--suave); }
+dd { margin: 0; font-weight: 500; }
+.mapa { width: 100%; height: 100%; min-height: 26rem; border: 0; }
+
+footer .largura { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2.5rem; padding-block: 2.25rem; padding-right: 3.5rem; }
+footer .largura > img { width: 15rem; }
+.dev-by { display: flex; align-items: center; gap: .6rem; margin-left: auto; text-decoration: none; }
+.dev-by img { height: 22px; width: auto; }
+
+.flutuante {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 10; display: grid; place-items: center;
+  width: 3.6rem; height: 3.6rem; border-radius: 50%; background: var(--zap); color: #fff; box-shadow: 0 3px 12px rgb(0 0 0 / .35);
+}
+
+@media (max-width: 900px) {
+  .parede .largura, #loja { grid-template-columns: 1fr; }
+  .parede .largura { gap: 0; }
+  .convite { padding-block: 2.75rem 0; }
+  .janelas { margin-top: 2.25rem; }
+  #prateleira { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 620px) {
+  nav { gap: 1.1rem; font-size: .95rem; }
+  .janelas { grid-template-columns: repeat(2, 1fr); }
+  .janelas a { height: 11rem; }
+  #prateleira { grid-template-columns: repeat(2, 1fr); margin-inline: -.75rem; }
+  .trilho { padding: 6px; }
+  .etiqueta { padding: .55rem .6rem; }
+  .busca { flex-basis: 100%; }
+  .setores ul { columns: 1; }
+  #tour360 { height: 58svh; } /* sobra página acima e abaixo para rolar */
+  footer .largura { padding-bottom: 5.5rem; }
+  .dev-by { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .janelas a::after { transition: none; }
+}
