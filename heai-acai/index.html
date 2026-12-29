@@ -1,298 +1,211 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Heaí Açaí e Sorvetes | Açaí em Sarandi, PR</title>
-<meta name="description" content="Açaí montado do seu jeito e sorvetes no Jardim Ouro Verde III, em Sarandi. Peça pelo WhatsApp ou pelo iFood, de terça a domingo.">
-<meta name="theme-color" content="#2a0735">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Heaí Açaí e Sorvetes">
-<meta property="og:description" content="Monte seu açaí e peça pelo WhatsApp ou iFood. Sarandi, PR.">
-<meta property="og:image" content="https://infinityview360.com.br/heai-acai/img/og.jpg">
-<link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="preload" href="aleo.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Heaí Açaí e Sorvetes | Açaí em Sarandi, PR</title>
+  <meta name="description" content="Açaí montado do seu jeito e sorvetes no Jardim Ouro Verde III, em Sarandi. Peça pelo WhatsApp ou pelo iFood, de terça a domingo." />
+  <meta name="theme-color" content="#a9d13f" />
+  <link rel="canonical" href="https://infinityview360.com.br/heai-acai/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Heaí Açaí e Sorvetes" />
+  <meta property="og:description" content="Monte seu açaí e peça pelo WhatsApp ou iFood. Sarandi, PR." />
+  <meta property="og:image" content="https://infinityview360.com.br/heai-acai/img/og.jpg" />
+  <link rel="icon" href="./logo.svg" type="image/svg+xml" />
+  <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"IceCreamShop","name":"Heaí Açaí e Sorvetes","image":"https://infinityview360.com.br/heai-acai/img/og.jpg","address":{"@type":"PostalAddress","streetAddress":"Av. Riachuelo, 1464, Jardim Ouro Verde III","addressLocality":"Sarandi","addressRegion":"PR","addressCountry":"BR"},"sameAs":["https://www.instagram.com/heaiacai/"]}
-</script>
-<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('abrindo')</script>
-<style>
-@font-face{font-family:Aleo;src:url(aleo.woff2) format('woff2');font-weight:400 900;font-display:swap}
-@font-face{font-family:Figtree;src:url(figtree.woff2) format('woff2');font-weight:400 800;font-display:swap}
-:root{--acai:#2a0735;--uva:#4d1360;--ninho:#f4ecb0;--pistache:#bfdc7e;--laranja:#f58a2c;
---lado:clamp(20px,5vw,72px)}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:88px}
-body{font:500 1.0625rem/1.55 Figtree,system-ui,sans-serif;color:var(--acai);background:var(--acai);overflow-x:hidden}
-img,video,svg{display:block;max-width:100%}
-h1,h2,h3{font-family:Aleo,Georgia,serif;font-weight:900;line-height:1;letter-spacing:-.025em;text-wrap:balance}
-h2{font-size:clamp(2.3rem,5.4vw,4.4rem)}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--laranja);outline-offset:3px}
-.dentro{max-width:1240px;margin:auto;padding-inline:var(--lado)}
-.bt{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:54px;padding:.6em 1.35em;border:0;border-radius:16px;font:800 1.0625rem/1.1 Figtree,sans-serif;text-decoration:none;cursor:pointer;transition:transform .18s}
-.bt:hover{transform:translateY(-3px)}
-.bt:active{transform:none}
-.bt svg{width:1.35em;height:1.35em;flex:none}
-.zap{background:#25d366;color:#06260f}
-.ifood{background:#d3111f;color:#fff}
-
-/* abertura */
-#intro{display:none}
-.abrindo{overflow:hidden}
-.abrindo #intro{display:block;position:fixed;inset:0;z-index:50;background:var(--acai);transition:transform .9s cubic-bezier(.7,0,.2,1)}
-#intro video{width:100%;height:100%;object-fit:cover}
-#intro svg{position:absolute;top:calc(100% - 1px);width:100%;height:9vh;fill:var(--acai)}
-#intro button{position:absolute;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));min-height:44px;padding:0 20px;border:2px solid #fff;border-radius:14px;background:#2a0735cc;color:#fff;font:700 1rem Figtree,sans-serif;cursor:pointer}
-.abrindo #intro.sai{transform:translateY(-112%)}
-
-/* topo */
-header{position:sticky;top:0;z-index:10;height:0}
-header .dentro{display:flex;align-items:center;gap:28px;padding-top:14px}
-header img{width:76px;height:76px}
-nav{display:flex;gap:6px;margin-left:auto;padding:6px;border-radius:18px;background:var(--acai);color:#fff}
-nav a{padding:10px 16px;border-radius:12px;text-decoration:none;font-weight:700}
-nav a:hover{background:var(--uva)}
-
-.hero{position:relative;min-height:min(100svh,900px);display:grid;align-items:center;overflow:hidden;background:radial-gradient(circle at 70% 48%,#b488e4,#a077cb 45%,#8f67b8)}
-.hero video{position:absolute;right:max(3vw,calc(50% - 640px));top:0;height:100%;width:46%;object-fit:cover;mask:linear-gradient(90deg,#0000,#000 28%,#000 72%,#0000)}
-.hero .dentro{position:relative;width:100%;padding-block:130px 120px}
-.hero h1{font-size:clamp(3.1rem,7.6vw,7rem);line-height:.9;max-width:5.4em}
-.hero p{max-width:30em;margin:26px 0 30px;font-size:1.2rem;font-weight:600}
-.acoes{display:flex;flex-wrap:wrap;gap:12px}
-#pausa{position:absolute;right:20px;bottom:96px;width:44px;height:44px;border:0;border-radius:12px;background:var(--acai);color:#fff;font-size:1rem;cursor:pointer;z-index:2}
-
-.faixas{position:relative;height:clamp(120px,17vw,230px);margin-top:calc(-1*clamp(50px,6vw,90px));z-index:1}
-.faixas svg{width:100%;height:100%}
-
-/* monte */
-#monte{background:var(--ninho);padding-block:30px 110px;margin-top:-1px}
-.monte{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,90px);align-items:start}
-.copo{position:sticky;top:110px}
-.copo svg{width:min(100%,370px);margin:auto;overflow:visible}
-#corpo{transform-origin:150px 410px;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
-.camada{animation:sobe .5s cubic-bezier(.2,.9,.3,1.1)}
-@keyframes sobe{from{transform:translateY(-70px);opacity:0}}
-fieldset{border:0;padding:0;margin-top:34px;min-width:0}
-legend{padding:0;font:900 1.45rem Aleo,serif;margin-bottom:14px}
-legend small{font:600 1rem Figtree,sans-serif;margin-left:8px}
-.op{display:flex;flex-wrap:wrap;gap:9px}
-.op label{position:relative;cursor:pointer}
-.op input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
-.op span{display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 15px;border-radius:13px;background:#fffbe2;font-weight:600;transition:background .15s}
-.op i{width:16px;height:16px;border-radius:5px;background:var(--c);box-shadow:0 0 0 1px #2a073540}
-.op label:hover span{background:#fff}
-.op input:checked+span{background:var(--acai);color:#fff}
-.op input:disabled{cursor:not-allowed}
-.op input:disabled+span{opacity:.5}
-.op input:focus-visible+span{outline:3px solid var(--laranja);outline-offset:2px}
-.tam span{padding:14px 24px;font:900 1.35rem Aleo,serif}
-.pedido{margin-top:36px;padding:24px;border-radius:20px;background:var(--acai);color:#fff}
-.pedido output{display:block;font:700 1.25rem/1.4 Aleo,serif;margin-bottom:18px;user-select:all}
-.pedido p{margin-top:14px;font-size:1rem;color:#e6d3ee}
-
-/* vitrine */
-#vitrine{background:var(--uva);color:#fff;padding-block:110px 130px}
-.vit{display:grid;grid-template-columns:repeat(12,1fr);gap:22px;margin-top:54px;align-items:end}
-figure{grid-column:span 3}
-figure:nth-child(2){grid-column:span 5}
-figure:nth-child(3){grid-column:span 4}
-figure:nth-child(4){grid-column:2/span 4}
-figure:nth-child(5){grid-column:7/span 4}
-figure img{width:100%;border-radius:22px;aspect-ratio:var(--r);object-fit:cover}
-figcaption{padding-top:14px}
-figcaption b{display:block;font:900 1.4rem/1.15 Aleo,serif}
-figcaption{color:#eddcf4}figcaption b{color:#fff}
-
-/* onde */
-#onde{background:var(--pistache);padding-block:100px}
-.onde{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,80px);align-items:center}
-.onde address{font-style:normal;font-size:1.25rem;margin:24px 0}
-.onde address b{display:block;font-weight:800}
-.onde iframe{width:100%;height:430px;border:0;border-radius:22px;background:#a9c868}
-
-footer{background:#170320;color:#e6d3ee;padding-block:46px}
-footer .dentro{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between}
-footer img.selo{width:72px;height:72px}
-.dev-by{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
-.barra{display:none}
-
-@media(max-width:820px){
- nav a:not(:last-child){display:none}
- .hero{min-height:100svh;align-items:end}
- .hero video{right:0;width:100%;height:48%;mask:linear-gradient(#000 72%,#0000)}
- .hero .dentro{padding-block:46svh 90px}
- .hero h1{font-size:clamp(2.9rem,14.5vw,5rem)}
- .hero p{font-size:1.1rem;margin:18px 0 22px}
- .hero .acoes .bt{flex:1 1 150px}
- #pausa{top:96px;bottom:auto}
- .tam{flex-wrap:nowrap}.tam label{flex:1}.tam span{padding:12px 6px;justify-content:center;font-size:1.2rem}
- .monte,.onde{grid-template-columns:minmax(0,1fr)}
- .copo{position:static}.copo svg{width:220px}
- .pedido .bt{width:100%}
- .vit{grid-template-columns:1fr 1fr;gap:26px 14px;align-items:start}
- .vit figure{grid-column:span 1}
- .vit figure:nth-child(2){grid-column:1/-1;grid-row:1}
- .onde iframe{height:320px}
- .barra{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;inset:auto 0 0;z-index:9;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--acai);translate:0 110%;visibility:hidden;transition:.3s}
- .barra.on{translate:0;visibility:visible}
- .barra .bt{min-height:50px}
- footer{padding-bottom:110px}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style>
+  </script>
+  <style>html,body{background:#a9d13f;margin:0}.abertura{z-index:55;background:#a9d13f;width:100%;height:100%;position:fixed;inset:0}</style>
+  <script>
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('is-reduced');
+  </script>
+  <script type="module" crossorigin src="./assets/index-eMmpWe4b.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dg33pv7m.css">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
- <symbol id="z" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.200-1.400A10 10 0 1 0 12 2zm0 18.200c-1.500 0-2.900-.4-4.200-1.200l-.3-.2-3 .8.8-3-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.7-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.300 3 3 0 0 0-.9 2.200c0 1.300 1 2.600 1.100 2.700.1.200 1.900 2.900 4.600 4 1.700.7 2.400.8 3.200.7.500-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.5-.3z"/></symbol>
- <symbol id="s" viewBox="0 0 24 24"><path fill="currentColor" d="M7 8V7a5 5 0 0 1 10 0v1h3l-1 13H5L4 8zm2 0h6V7a3 3 0 0 0-6 0z"/></symbol>
-</svg>
+  <canvas class="abertura" aria-hidden="true"></canvas>
 
-<div id="intro">
- <video muted playsinline preload="auto" aria-label="Abertura com a logo da Heaí Açaí e Sorvetes"></video>
- <svg viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V40C1000 100 900 0 600 45S200 90 0 40Z"/></svg>
- <button type="button">Pular abertura</button>
+  <button class="lacre" type="button" aria-controls="menu" aria-expanded="false"><span class="lacre__picote" aria-hidden="true"></span><span class="lacre__txt">PUXE O LACRE</span></button>
+<div class="menu" id="menu" aria-label="Menu" hidden>
+  <nav class="menu__nav" aria-label="Menu principal">
+    <a href="#sabores"><span>Sabores</span></a>
+    <a href="#momentos"><span>Momentos</span></a>
+    <a href="#monte"><span>Monte o seu</span></a>
+    <a href="#pedir"><span>Bora pedir</span></a>
+  </nav>
+  <p class="menu__pe">Açaí e sorvetes · Sarandi, PR · terça a domingo</p>
 </div>
 
-<div id="pagina">
-<header><div class="dentro">
- <a href="#inicio"><img src="logo.svg" alt="Heaí Açaí e Sorvetes, início" width="76" height="76"></a>
- <nav aria-label="Principal"><a href="#vitrine">Vitrine</a><a href="#onde">Onde fica</a><a href="#monte">Montar meu açaí</a></nav>
-</div></header>
-
-<main>
-<section class="hero" id="inicio">
- <video id="frutas" src="frutas.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video>
- <div class="dentro">
-  <h1>Do copo à borda, do seu jeito</h1>
-  <p>Açaí e sorvetes no Jardim Ouro Verde III, em Sarandi. Escolha o tamanho, capriche nos adicionais e peça de terça a domingo.</p>
-  <div class="acoes">
-   <a class="bt zap" href="https://wa.me/message/CD3FU5CKB4WUH1" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#z"/></svg>Pedir no WhatsApp</a>
-   <a class="bt ifood" href="https://www.ifood.com.br/delivery/sarandi-pr/acai-e-sorvetes-heai-jardim-ouro-verde-iii/9cedf7a5-439c-4301-9555-ceb962b51767?utm_medium=share" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#s"/></svg>Pedir no iFood</a>
-  </div>
- </div>
- <button id="pausa" type="button" aria-label="Pausar vídeo de fundo">❚❚</button>
+  <main>
+    <section class="hero" data-cena>
+  <div class="hero__rosa" aria-hidden="true"></div>
+  <h1 class="hero__titulo">
+    <span class="hero__linha"><span>A</span><span class="hero__marca"><span class="so-leitor">Heaí</span></span><span>TÁ AQUI PRA</span></span>
+    <span class="hero__l" data-letras>ESFRIAR</span>
+    <span class="hero__l" data-letras>SARANDI</span>
+  </h1>
 </section>
 
-<div class="faixas" aria-hidden="true"><svg viewBox="0 0 1200 230" preserveAspectRatio="none">
- <path fill="#6b3f26" d="M0 40C200 0 380 80 600 42S1000 0 1200 44V230H0Z"/>
- <path fill="#d9a55a" d="M0 84C180 120 400 40 620 84S1010 116 1200 76V230H0Z"/>
- <path fill="#ec7f98" d="M0 118C220 80 420 156 640 118S1000 90 1200 126V230H0Z"/>
- <path fill="#bfdc7e" d="M0 158C200 190 380 122 600 156S1000 186 1200 152V230H0Z"/>
- <path fill="#f4ecb0" d="M0 196C220 164 400 226 620 194S1020 170 1200 200V230H0Z"/>
-</svg></div>
-
-<section id="monte"><div class="dentro monte">
- <div class="copo">
-  <svg viewBox="0 0 300 420" role="img" aria-label="Ilustração do copo com as camadas escolhidas">
-   <defs><clipPath id="c"><path d="M32 62H268L238 392Q236 408 220 408H80Q64 408 62 392Z"/></clipPath></defs>
-   <g id="corpo">
-    <g clip-path="url(#c)"><rect width="300" height="420" fill="#3d0f35"/><path fill="#5b1c49" d="M0 95Q80 70 150 98T300 90V120Q220 140 150 118T0 124ZM0 350Q80 330 150 352T300 345V366Q220 384 150 368T0 374Z"/><g id="camadas"></g><path fill="#ffffff30" d="M52 62H78L100 408H82Z"/></g>
-    <g id="topo"></g>
-    <rect x="22" y="52" width="256" height="15" rx="7.500" fill="#fff" stroke="#2a073522"/>
-    <image href="logo.svg" x="102" y="188" width="96" height="96"/>
-   </g>
-  </svg>
- </div>
- <form id="form">
-  <h2>Monte o seu açaí</h2>
-  <fieldset><legend>Tamanho</legend><div class="op tam" id="tam"></div></fieldset>
-  <fieldset><legend>Adicionais <small id="conta">escolha até 3</small></legend><div class="op" id="adic"></div></fieldset>
-  <div class="pedido">
-   <output id="texto"></output>
-   <a class="bt zap" id="enviar" href="https://wa.me/message/CD3FU5CKB4WUH1" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#z"/></svg>Copiar pedido e abrir WhatsApp</a>
-   <p id="aviso" role="status">O pedido vai copiado. É só colar na conversa. A loja confirma o valor e a entrega.</p>
+    <section class="mural" data-cena aria-labelledby="mural-titulo">
+  <figure class="obj obj--lista" data-v="-0.07">
+    <img src="./img/lista.webp" alt="Lista de compras: pão, leite, café, banana e sorvete riscado, trocado por 2 sorvetes" width="640" height="909" loading="lazy" />
+    <img class="ima ima--morango" src="./img/ima-2.webp" alt="" width="240" height="354" loading="lazy" />
+  </figure>
+  <figure class="obj obj--ingresso" data-v="0.05">
+    <img src="./img/ingresso.webp" alt="Ingresso de cinema" width="720" height="406" loading="lazy" />
+  </figure>
+  <div class="obj kraft" data-v="0.02">
+    <img class="kraft__papel" src="./img/kraft.webp" alt="" width="900" height="1209" loading="lazy" />
+    <img class="ima ima--casquinha" src="./img/ima-1.webp" alt="" width="240" height="398" loading="lazy" />
+    <img class="ima ima--sol" src="./img/ima-4.webp" alt="" width="240" height="245" loading="lazy" />
+    <h2 id="mural-titulo" class="kraft__texto">
+      <span class="l">FIM DE EXPEDIENTE,</span>
+      <span class="l">PROVA DE CÁLCULO,</span>
+      <span class="l">REUNIÃO QUE PODIA</span>
+      <span class="l">SER UM E-MAIL,</span>
+      <span class="l">CALOR DE RACHAR.</span>
+      <span class="l">A GENTE TÁ AQUI PRA</span>
+      <span class="l">ESFRIAR SARANDI.</span>
+    </h2>
   </div>
- </form>
-</div></section>
+  <figure class="obj obj--polaroide" data-v="-0.11">
+    <img src="./img/polaroide.webp" alt="Foto instantânea de duas amigas de pijama dividindo um pote de sorvete" width="640" height="954" loading="lazy" />
+    <img class="ima ima--botao" src="./img/ima-3.webp" alt="" width="240" height="260" loading="lazy" />
+  </figure>
+  <figure class="obj obj--convite" data-v="0.09">
+    <img src="./img/convite.webp" alt="Convite de aniversário de 8 anos: vem pra festa!" width="640" height="964" loading="lazy" />
+    <img class="ima ima--pistache" src="./img/ima-5.webp" alt="" width="223" height="321" loading="lazy" />
+  </figure>
+  <figure class="obj obj--desenho" data-v="-0.05">
+    <img src="./img/desenho.webp" alt="Desenho de criança: um pote de sorvete sorrindo e a família de colher na mão" width="720" height="1038" loading="lazy" />
+    <img class="ima ima--casquinha2" src="./img/ima-1.webp" alt="" width="240" height="398" loading="lazy" />
+  </figure>
+</section>
 
-<section id="vitrine"><div class="dentro">
- <h2>Saiu do nosso balcão</h2>
- <div class="vit">
-  <figure><img style="--r:360/470" src="img/copo.webp" width="360" height="470" loading="lazy" alt="Copo da Heaí com camadas de açaí e creme verde, coberto com farofa crocante"><figcaption><b>No copo</b>Camada de açaí, camada de creme, até a tampa.</figcaption></figure>
-  <figure><img style="--r:512/580" src="img/kiwi.webp" width="512" height="580" loading="lazy" alt="Pote de açaí coberto com morango, cremes e kiwi, com duas colheres"><figcaption><b>No pote</b>Fruta picada, creme em faixas e duas colheres.</figcaption></figure>
-  <figure><img style="--r:361/400" src="img/marmita.webp" width="361" height="400" loading="lazy" alt="Tigela redonda de açaí com cinco faixas de cremes e farofa"><figcaption><b>Na tigela</b>Um sabor ao lado do outro, para não ter que escolher.</figcaption></figure>
-  <figure><img style="--r:360/388" src="img/coracao.webp" width="360" height="388" loading="lazy" alt="Açaí em embalagem de coração com morango, cremes e leite condensado"><figcaption><b>No coração</b>Para dar de presente. Peça pelo WhatsApp.</figcaption></figure>
-  <figure><img style="--r:360/388" src="img/caixa.webp" width="360" height="480" loading="lazy" alt="Caixa da Heaí ilustrada com tucano e folhas, com alça verde"><figcaption><b>Na caixinha</b>Pronta para levar, com a mata inteira no papel.</figcaption></figure>
- </div>
-</div></section>
-
-<section id="onde"><div class="dentro onde">
- <div>
-  <h2>Passa aqui</h2>
-  <address><b>Av. Riachuelo, 1464</b>Jardim Ouro Verde III, Sarandi, PR<br>Aberto de terça a domingo</address>
-  <div class="acoes">
-   <a class="bt" style="background:var(--acai);color:#fff" href="https://www.google.com/maps/dir/?api=1&amp;destination=Av.%20Riachuelo%2C%201464%2C%20Sarandi%20-%20PR" target="_blank" rel="noopener">Traçar rota</a>
-   <a class="bt" style="background:#fff" href="https://www.instagram.com/heaiacai/" target="_blank" rel="noopener">Ver @heaiacai no Instagram</a>
+    <section class="sabores" id="sabores" data-cena aria-labelledby="sabores-titulo">
+  <div class="sabores__fundo" aria-hidden="true"></div>
+  <div class="sabores__curva" aria-hidden="true"></div>
+  <div class="sabores__palco">
+    <div class="sabores__tinta" aria-hidden="true"></div>
+    <h2 class="sabores__titulo" id="sabores-titulo" aria-live="polite">
+      <span class="sabores__o">O</span>
+      <span class="sabores__nome">AÇAÍ</span>
+    </h2>
+    <div class="sabores__fotos" aria-hidden="true">
+      <img class="adesivo adesivo--1" src="./img/foto-kiwi.webp" alt="" width="560" height="560" loading="lazy" />
+      <img class="adesivo adesivo--2" src="./img/foto-morango.webp" alt="" width="560" height="560" loading="lazy" />
+      <img class="adesivo adesivo--3" src="./img/foto-tigela.webp" alt="" width="560" height="560" loading="lazy" />
+      <img class="adesivo adesivo--4" src="./img/foto-crocante.webp" alt="" width="560" height="560" loading="lazy" />
+    </div>
+    <div class="sabores__info">
+      <p class="sabores__desc">O dono da casa. Vai puro, com banana ou do jeito que você montar.</p>
+      <a class="botao botao--escuro" href="#monte" data-pedir-esse>Pedir esse</a>
+    </div>
+    <a class="selo-pedir" href="#pedir" aria-label="Pedir agora">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <defs><path id="selo-volta" d="M100,100 m-70,0 a70,70 0 1,1 140,0 a70,70 0 1,1 -140,0" /></defs>
+        <circle cx="100" cy="100" r="96" class="selo-pedir__disco" />
+        <circle cx="100" cy="100" r="88" class="selo-pedir__picote" />
+        <text class="selo-pedir__volta"><textPath href="#selo-volta" textLength="436">PEDIR AGORA • PEDIR AGORA •</textPath></text>
+        <path class="selo-pedir__colher" d="M100 66c-10 0-17 8-17 18 0 8 5 14 12 17l-2 32c0 4 3 6 7 6s7-2 7-6l-2-32c7-3 12-9 12-17 0-10-7-18-17-18z" />
+      </svg>
+    </a>
+    <nav class="seletor" aria-label="Escolha o sabor">
+      <button class="seletor__pote is-ativo" type="button" data-sabor="0" aria-pressed="true"><img src="./img/pote-acai.webp" data-retrato="pote-acai" alt="" width="400" height="507" loading="lazy" /><span class="so-leitor">Açaí</span></button>
+      <button class="seletor__pote" type="button" data-sabor="1" aria-pressed="false"><img src="./img/pote-morango.webp" data-retrato="pote-morango" alt="" width="400" height="507" loading="lazy" /><span class="so-leitor">Morango</span></button>
+      <button class="seletor__pote" type="button" data-sabor="2" aria-pressed="false"><img src="./img/pote-kiwi.webp" data-retrato="pote-kiwi" alt="" width="400" height="507" loading="lazy" /><span class="so-leitor">Kiwi</span></button>
+      <button class="seletor__pote" type="button" data-sabor="3" aria-pressed="false"><img src="./img/pote-pistache.webp" data-retrato="pote-pistache" alt="" width="400" height="507" loading="lazy" /><span class="so-leitor">Pistache</span></button>
+      <button class="seletor__pote" type="button" data-sabor="4" aria-pressed="false"><img src="./img/pote-brigadeiro.webp" data-retrato="pote-brigadeiro" alt="" width="400" height="507" loading="lazy" /><span class="so-leitor">Brigadeiro</span></button>
+    </nav>
   </div>
- </div>
- <iframe title="Mapa: Av. Riachuelo, 1464, Sarandi" loading="lazy" src="https://maps.google.com/maps?q=Av.%20Riachuelo%2C%201464%2C%20Sarandi%20-%20PR&amp;z=16&amp;output=embed"></iframe>
-</div></section>
-</main>
+</section>
 
-<footer><div class="dentro">
- <img class="selo" src="logo.svg" alt="" width="72" height="72">
- <span>Heaí Açaí e Sorvetes, Sarandi, PR</span>
- <a class="dev-by" href="https://infinityview360.com.br" target="_blank" rel="noopener">Desenvolvido por: <img src="https://infinityview360.com.br/logo-horizontal.png" alt="Infinity 360" width="517" height="97" style="height:22px;width:auto"></a>
-</div></footer>
+    <section class="momentos" id="momentos" data-cena aria-labelledby="momentos-titulo">
+  <h2 class="momentos__titulo" id="momentos-titulo"><span class="l">PROS MOMENTOS</span> <span class="l">DE TODO DIA.</span></h2>
+  <div class="momentos__linhas">
+    <p class="linha" data-dir="-1">
+      <span class="linha__trilho">
+        <span class="linha__pra">PRA</span>
+        <img class="linha__foto" src="./img/foto-dividir.webp" alt="Pote de açaí com morango, cremes e kiwi, e duas colheres" width="760" height="760" loading="lazy" />
+        <span class="linha__verbo">DIVIDIR</span>
+      </span>
+    </p>
+    <p class="linha" data-dir="1">
+      <span class="linha__trilho">
+        <span class="linha__pra">PRA</span>
+        <img class="linha__foto" src="./img/foto-presentear.webp" alt="Açaí em embalagem de coração com morango e leite condensado" width="760" height="760" loading="lazy" />
+        <span class="linha__verbo">PRESENTEAR</span>
+      </span>
+    </p>
+    <p class="linha" data-dir="-1">
+      <span class="linha__trilho">
+        <span class="linha__pra">PRA</span>
+        <img class="linha__foto" src="./img/foto-levar.webp" alt="Caixinha da Heaí com alça verde e estampa de mata" width="760" height="760" loading="lazy" />
+        <span class="linha__verbo">LEVAR</span>
+      </span>
+    </p>
+  </div>
+  <img class="mo-adesivo mo-adesivo--1" data-v="0.22" src="./img/tampa-morango.webp" data-retrato="tampa-morango" alt="" width="420" height="420" loading="lazy" />
+  <img class="mo-adesivo mo-adesivo--2" data-v="-0.18" src="./img/pote-pistache.webp" data-retrato="pote-pistache" alt="" width="400" height="507" loading="lazy" />
+  <img class="mo-adesivo mo-adesivo--3" data-v="0.3" src="./img/pote-kiwi.webp" data-retrato="pote-kiwi" alt="" width="400" height="507" loading="lazy" />
+  <img class="mo-adesivo mo-adesivo--4" data-v="-0.25" src="./img/tampa-acai.webp" data-retrato="tampa-acai" alt="" width="420" height="420" loading="lazy" />
+  <img class="mo-adesivo mo-adesivo--5" data-v="0.16" src="./img/pote-brigadeiro.webp" data-retrato="pote-brigadeiro" alt="" width="400" height="507" loading="lazy" />
+</section>
 
-<div class="barra">
- <a class="bt zap" href="https://wa.me/message/CD3FU5CKB4WUH1" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#z"/></svg>WhatsApp</a>
- <a class="bt ifood" href="https://www.ifood.com.br/delivery/sarandi-pr/acai-e-sorvetes-heai-jardim-ouro-verde-iii/9cedf7a5-439c-4301-9555-ceb962b51767?utm_medium=share" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#s"/></svg>iFood</a>
-</div>
-</div>
+    <section class="monte" id="monte" data-fecho aria-labelledby="monte-titulo">
+  <form class="monte__papel">
+    <h2 class="monte__titulo" id="monte-titulo">MONTE O SEU</h2>
+    <fieldset><legend>Tamanho</legend><div class="monte__ops" data-ops="tamanho"></div></fieldset>
+    <fieldset><legend>Adicionais <small data-conta></small></legend><div class="monte__ops" data-ops="adicional"></div></fieldset>
+    <div class="monte__pedido">
+      <output class="monte__texto"></output>
+      <a class="botao botao--escuro" href="https://wa.me/message/CD3FU5CKB4WUH1" target="_blank" rel="noopener">Copiar e abrir WhatsApp</a>
+      <p class="monte__aviso" role="status">O pedido vai copiado: é só colar na conversa. A loja confirma o valor e a entrega.</p>
+    </div>
+  </form>
+</section>
 
-<script>
-const $=s=>document.querySelector(s), raiz=document.documentElement, pagina=$('#pagina'), frutas=$('#frutas'), pausa=$('#pausa')
-const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches
+    <section class="pedir" id="pedir" data-fecho aria-labelledby="pedir-titulo">
+  <div class="pedir__grade">
+    <figure class="pedir__foto">
+      <img src="./img/foto-copo.webp" alt="Copo da Heaí com camadas de açaí e creme de pistache, coberto com farofa crocante, na mesa da loja" width="900" height="1350" loading="lazy" />
+    </figure>
+    <div class="pedir__card">
+      <h2 class="pedir__titulo" id="pedir-titulo"><span class="l">BORA</span> <span class="l">PEDIR?</span></h2>
+      <p class="pedir__txt">Chama no WhatsApp, pede pelo iFood ou passa aqui: Av. Riachuelo, 1464, Jardim Ouro Verde III. De terça a domingo.</p>
+      <div class="pedir__botoes">
+        <a class="botao botao--creme" href="https://wa.me/message/CD3FU5CKB4WUH1" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        <a class="botao botao--creme" href="https://www.ifood.com.br/delivery/sarandi-pr/acai-e-sorvetes-heai-jardim-ouro-verde-iii/9cedf7a5-439c-4301-9555-ceb962b51767?utm_medium=share" target="_blank" rel="noopener">Pedir no iFood</a>
+        <a class="botao botao--linha" href="https://www.google.com/maps/dir/?api=1&amp;destination=Av.%20Riachuelo%2C%201464%2C%20Sarandi%20-%20PR" target="_blank" rel="noopener">Traçar rota</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-// fundo do topo
-const tocar=()=>{if(!calmo)frutas.play().catch(()=>{})}
-frutas.onplay=()=>{pausa.textContent='❚❚';pausa.ariaLabel='Pausar vídeo de fundo'}
-frutas.onpause=()=>{pausa.textContent='▶';pausa.ariaLabel='Tocar vídeo de fundo'}
-pausa.onclick=()=>frutas.paused?frutas.play():frutas.pause()
-if(calmo){frutas.currentTime=6.3;frutas.onpause()}
+  </main>
+  <footer class="rodape" id="rodape">
+  <div class="rodape__curva" aria-hidden="true"></div>
+  <nav class="rodape__nav" aria-label="Rodapé">
+    <a href="#sabores">Sabores</a>
+    <a href="#momentos">Momentos</a>
+    <a href="#monte">Monte o seu</a>
+    <a href="#pedir">Pedir</a>
+    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Av.%20Riachuelo%2C%201464%2C%20Sarandi%20-%20PR" target="_blank" rel="noopener">Como chegar</a>
+  </nav>
+  <div class="rodape__meio">
+    <div class="rodape__marca"><span class="so-leitor">Heaí Açaí e Sorvetes</span></div>
+    <p class="rodape__frase" aria-label="Esfriar Sarandi"><span>ESFRIAR</span><span>SARANDI</span></p>
+  </div>
+  <div class="rodape__base">
+    <span>Heaí Açaí e Sorvetes · Av. Riachuelo, 1464, Sarandi, PR · <span class="rodape__redes"><a href="https://www.instagram.com/heaiacai/" target="_blank" rel="noopener">Instagram</a></span></span>
+    <a class="dev-by" href="https://infinityview360.com.br" target="_blank" rel="noopener">Desenvolvido por: <img src="https://infinityview360.com.br/logo-horizontal.png" alt="Infinity 360" width="517" height="97" /></a>
+  </div>
+  <canvas class="rodape__fisica" aria-hidden="true"></canvas>
+</footer>
 
-// abertura
-if(raiz.classList.contains('abrindo')){
-  const intro=$('#intro'), v=intro.querySelector('video')
-  let saiu=false
-  const sair=()=>{ if(saiu)return; saiu=true; pagina.inert=false; intro.classList.add('sai'); tocar(); setTimeout(()=>{raiz.classList.remove('abrindo');intro.remove()},950) }
-  pagina.inert=true
-  v.src=innerWidth>innerHeight?'intro-land.mp4':'intro-port.mp4'
-  v.onended=v.onerror=intro.querySelector('button').onclick=sair
-  v.play().catch(sair)
-  setTimeout(sair,9000) // conexão lenta não prende o cliente na abertura
-}
-
-// monte o seu: [nome, cor, 1 = pedaços]
-const ADIC=[['Morango','#e2323f',1],['Kiwi','#8fbf3a',1],['Banana','#f3dc83',1],['Uva','#7a3f8f',1],['Granola','#b9782f',1],['Leite em pó','#fdf6df'],['Leite condensado','#f6e3ae'],['Doce de leite','#b86f2c'],['Beijinho','#fbf3e4'],['Brigadeiro','#4b2415'],['Creme de avelã','#6b3f26'],['Creme de ninho','#f4ecb0'],['Creme de amendoim','#cf9a52'],['Creme de morango','#ec7f98'],['Creme de pistache','#bfdc7e'],['Creme de Kinder Bueno','#dcb98a'],['Ovomaltine','#8a5328',1],['Paçoquita','#d9a55a',1],['Bis preto','#3a1c12',1],['Bis branco','#f7ecd2',1],['Ouro Branco','#f0dca0',1],['Sonho de Valsa','#d43f7c',1],['Mini Disqueti','#f58a2c',1],['Choco Power Ball','#5a3220',1]]
-const ESC={300:.76,500:.88,700:1}
-$('#tam').innerHTML=Object.keys(ESC).map(t=>`<label><input type="radio" name="tam" value="${t}" ${t=='500'?'checked':''}><span>${t} ml</span></label>`).join('')
-$('#adic').innerHTML=ADIC.map(([n,c],i)=>`<label><input type="checkbox" name="ad" value="${i}"><span><i style="--c:${c}"></i>${n}</span></label>`).join('')
-const form=$('#form'), lista=new Intl.ListFormat('pt-BR')
-let sel=[]
-function pedacos(c,y,n){let s='';for(let i=0;i<n;i++){const x=48+i*(204/(n-1)),dy=(i*37%17)-8;s+=`<rect x="${x-9}" y="${y+dy-9}" width="19" height="17" rx="6" fill="${c}" stroke="#2a073538" transform="rotate(${i*53%90} ${x} ${y+dy})"/>`}return s}
-function atualizar(e){
-  if(e?.target.name=='ad'){const i=+e.target.value; sel=e.target.checked?[...sel,i]:sel.filter(k=>k!=i)}
-  const tam=form.tam.value, itens=sel.map(i=>ADIC[i])
-  form.ad.forEach(x=>x.disabled=sel.length>=3&&!x.checked)
-  $('#conta').textContent=sel.length?`${sel.length} de 3`:'escolha até 3'
-  $('#corpo').style.transform=`scale(${ESC[tam]})`
-  $('#texto').textContent=`Olá, Heaí! Quero um açaí de ${tam} ml${itens.length?' com '+lista.format(itens.map(a=>a[0].toLowerCase().replace('kinder bueno','Kinder Bueno').replace('ouro branco','Ouro Branco').replace('sonho de valsa','Sonho de Valsa'))):', sem adicionais'}.`
-  if(!e||e.target.name=='ad'){
-    $('#camadas').innerHTML=itens.map(([,c,p],i)=>{const y=[312,142,232][i];return `<g class="${i==itens.length-1&&e?.target.checked?'camada':''}"><path fill="${c}" d="M0 ${y}Q75 ${y-24} 150 ${y}T300 ${y-4}V${y+42}Q225 ${y+62} 150 ${y+42}T0 ${y+46}Z"/>${p?pedacos(c,y+4,9)+pedacos(c,y+38,8):''}</g>`}).join('')
-    const u=itens.at(-1); $('#topo').innerHTML=u?(u[2]?pedacos(u[1],46,11)+pedacos(u[1],34,7):`<path fill="${u[1]}" d="M38 56Q40 30 74 38Q92 8 126 26Q152 -4 182 24Q214 10 228 38Q262 32 262 56Z"/>`):''
-  }
-}
-form.onchange=atualizar; form.onsubmit=e=>e.preventDefault(); form.reset(); atualizar()
-$('#enviar').onclick=()=>{ // o link curto do WhatsApp não aceita texto pronto, por isso o pedido vai copiado
-  // cópia síncrona: a API nova pode falhar quando a aba do WhatsApp rouba o foco
-  getSelection().selectAllChildren($('#texto'))
-  $('#aviso').textContent=document.execCommand('copy')?'Pedido copiado. Cole na conversa do WhatsApp e envie.':'Não deu para copiar automaticamente. Selecione o texto acima, copie e cole no WhatsApp.'
-}
-new IntersectionObserver(([x])=>$('.barra').classList.toggle('on',!x.isIntersecting)).observe($('.hero .acoes'))
-</script>
+  <canvas class="palco" aria-hidden="true"></canvas>
+  <div class="papel" aria-hidden="true"></div>
+
 </body>
 </html>
