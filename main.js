@@ -51,6 +51,9 @@ $$(".filme").forEach(b => {
 // card do drone roda sozinho em loop, sem som (não roda para quem pediu menos movimento)
 if (!calmo) $$("video.volta").forEach(v => { v.preload = "auto"; v.play().catch(() => {}); });
 
+// contatos no Google Analytics: só o nome do evento, sem os dados do visitante
+$$('a[href^="https://wa.me/"]').forEach(a => a.addEventListener("click", () => window.gtag?.("event", "whatsapp_clique")));
+
 // botão do plano já escolhe o serviço no formulário
 const form = $("#form");
 $$("[data-plano]").forEach(a => a.addEventListener("click", () => { form.elements.servico.value = a.dataset.plano; }));
@@ -65,6 +68,7 @@ console.assert($$("[data-plano]").every(a => [...form.elements.servico.options].
 form.onsubmit = e => {
   e.preventDefault();
   const url = `https://wa.me/${WHATS}?text=${encodeURIComponent(textoPedido(Object.fromEntries(new FormData(form))))}`;
+  window.gtag?.("event", "generate_lead");
   // sem "noopener" na chamada: com ele open() devolve null e não dá para saber se o navegador bloqueou
   const aba = open(url, "_blank");
   if (aba) aba.opener = null; else location.href = url;
