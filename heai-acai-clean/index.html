@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Heaí Açaí e Sorvetes | Monte seu açaí em Sarandi, PR</title>
+<meta name="description" content="Escolha o tamanho e até três adicionais e peça pelo WhatsApp ou pelo iFood. Heaí, no Jardim Ouro Verde III, em Sarandi.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="logo.svg">
+<link rel="preload" href="figtree.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Figtree;src:url(figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--acai:#35104a;--cinza:#6a5877;--nevoa:#f5f1f8;--traco:#d9cde2;--folha:#a9d13f}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 1.0625rem/1.5 Figtree,system-ui,sans-serif;color:var(--acai);background:#fff}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+:focus-visible,input:focus-visible+span{outline:3px solid var(--folha);outline-offset:3px}
+.caixa{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+h1,h2{font-weight:700;letter-spacing:-.035em;line-height:1;text-wrap:balance}
+h1{font-size:clamp(2.75rem,7vw,5rem)}
+h2{font-size:clamp(2rem,4.5vw,3rem)}
+.leve{color:var(--cinza);max-width:34ch}
+
+.topo{display:flex;align-items:center;gap:1.5rem;padding-block:1.25rem}
+.topo img{width:56px}
+.topo nav{margin-left:auto;display:flex;gap:1.5rem;font-weight:600}
+.topo nav a{text-decoration:none;padding-block:.65rem}
+.topo nav a:hover{text-decoration:underline;text-underline-offset:.3em}
+
+.botao{display:flex;align-items:center;justify-content:center;min-height:56px;padding:.75rem 1.75rem;border-radius:99px;background:var(--acai);color:#fff;font-weight:600;text-align:center;text-decoration:none;transition:background .2s}
+.botao:hover{background:#52206f}
+.botao--claro{background:var(--nevoa);color:var(--acai)}
+.botao--claro:hover{background:#e9e0ef}
+
+.monte{display:grid;grid-template-columns:5fr 6fr;gap:clamp(2rem,7vw,6rem);padding-block:clamp(1.5rem,4vw,3.5rem) 6rem}
+.copo{position:sticky;top:2rem;align-self:start}
+.copo>img{display:block;width:100%;height:min(48vh,440px);object-fit:contain;transform-origin:50% 100%;transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
+.copo small{display:block;margin-top:.75rem;text-align:center;font-size:.875rem;color:var(--cinza)}
+.pedido{margin-top:1.75rem}
+.pedido output{display:block;font-size:1.25rem;font-weight:600;line-height:1.35;min-height:4.05em;text-wrap:pretty}
+.pedido p{margin-top:.75rem;font-size:.9375rem;color:var(--cinza)}
+.intro .leve{margin-top:1rem;font-size:1.1875rem}
+fieldset{border:0;padding:0;min-width:0;margin-top:2.5rem}
+legend{padding:0;margin-bottom:.9rem;font-size:1.25rem;font-weight:700;letter-spacing:-.01em}
+.grupo{margin-top:1.4rem}
+.grupo h3{font-size:.9375rem;font-weight:500;color:var(--cinza);margin-bottom:.6rem}
+.conta{font-size:1rem;color:var(--cinza)}
+.ops{display:flex;flex-wrap:wrap;gap:.5rem}
+.ops label{position:relative;cursor:pointer}
+.ops input{position:absolute;inset:0;opacity:0;cursor:inherit}
+.ops span{display:flex;align-items:center;min-height:44px;padding:.4rem 1.05rem;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--traco);font-weight:500;transition:background .15s,box-shadow .15s}
+.ops label:hover span{box-shadow:inset 0 0 0 1.5px var(--acai)}
+.ops input:checked+span{background:var(--folha);box-shadow:none;font-weight:600}
+.ops label:has(:disabled){cursor:not-allowed}
+.ops input:disabled+span{color:#80708b;background:var(--nevoa);box-shadow:none}
+.tamanhos{display:grid;grid-template-columns:repeat(3,1fr)}
+.tamanhos span{justify-content:center;min-height:64px;border-radius:18px;font-size:1.1875rem}
+
+.fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.25rem}
+.fotos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px}
+.fotos figcaption{margin-top:.9rem;color:var(--cinza)}
+.fotos b{display:block;color:var(--acai);font-size:1.1875rem}
+
+.loja{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,7vw,6rem);align-items:center;padding-block:7rem}
+.loja>img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 65%;border-radius:18px}
+.loja address{font-style:normal;font-size:1.3125rem;line-height:1.45;margin:1.5rem 0 2rem}
+.mapa,.tour{display:block;width:100%;border:0;border-radius:18px;background:var(--nevoa)}
+.mapa{height:min(60vh,440px);margin-top:1.75rem}
+.tour{position:relative;overflow:hidden;aspect-ratio:16/9;margin-top:1.75rem}
+.tour>*{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.tour button{display:grid;place-items:center;background:rgb(53 16 74/.45);cursor:pointer;font:inherit}
+.chegar,.passeio{padding-bottom:7rem}
+.exemplo{margin-top:1rem;color:var(--cinza)}
+.acoes{display:flex;flex-wrap:wrap;gap:.75rem}
+
+.rodape{background:var(--acai);color:#fff;font-size:.9375rem}
+.rodape .caixa{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem;padding-block:1.75rem}
+.rodape a{display:inline-flex;align-items:center;gap:.6rem;min-height:44px}
+.dev-by{text-decoration:none}
+
+@media (max-width:800px){
+  .topo img{width:48px}
+  .topo nav{gap:1.1rem;font-size:1rem}
+  .monte{display:flex;flex-direction:column;gap:0;padding-block:.75rem 4rem}
+  .copo{display:contents}
+  .copo>img{order:1;height:270px;margin-top:1.5rem}
+  .copo small{order:1;margin-top:.5rem}
+  .opcoes{display:contents}
+  .intro{order:0}
+  .opcoes fieldset{order:2}
+  .opcoes fieldset:first-of-type{margin-top:1.5rem}
+  /* o pedido acompanha a rolagem no pé da tela enquanto a pessoa escolhe */
+  .pedido{order:3;position:sticky;bottom:0;z-index:2;margin:2rem -1.25rem 0;padding:.75rem 1.25rem calc(.75rem + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 var(--traco)}
+  .pedido output{font-size:1rem;min-height:2.7em;margin-bottom:.6rem}
+  .pedido p{margin-top:.5rem;font-size:.875rem}
+  .fotos{grid-template-columns:1fr;gap:2rem}
+  .loja{grid-template-columns:1fr;padding-block:5rem}
+  .chegar,.passeio{padding-bottom:5rem}
+  .tour{aspect-ratio:4/5}
+  .loja .botao{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="topo caixa">
+  <a href="#monte" aria-label="Heaí, início"><img src="logo.svg" alt="Heaí Açaí e Sorvetes" width="56" height="56"></a>
+  <nav aria-label="Principal"><a href="#loja">A loja</a><a data-ifood target="_blank" rel="noopener">Pedir no iFood</a></nav>
+</header>
+
+<main>
+<form class="monte caixa" id="monte">
+  <div class="copo">
+    <img id="copo" src="img/copo-inicio.webp" width="819" height="1000" fetchpriority="high" alt="Copo de açaí coberto com morango, kiwi, banana e outras frutas">
+    <small>Foto ilustrativa</small>
+    <div class="pedido">
+      <output id="texto"></output>
+      <a class="botao" id="pedir" data-whats target="_blank" rel="noopener">Copiar pedido e abrir o WhatsApp</a>
+      <p id="aviso" role="status">Cole na conversa. A loja confirma valor e entrega.</p>
+    </div>
+  </div>
+  <div class="opcoes">
+    <div class="intro">
+      <h1>Monte seu açaí</h1>
+      <p class="leve">Escolha o tamanho e até três adicionais. O pedido sai escrito para o WhatsApp.</p>
+    </div>
+    <fieldset><legend>Tamanho</legend><div class="ops tamanhos" id="tamanhos"></div></fieldset>
+    <fieldset><legend>Adicionais</legend><p class="conta" id="conta" role="status"></p><div id="adicionais"></div></fieldset>
+  </div>
+</form>
+
+<section class="caixa" aria-labelledby="t-fotos">
+  <h2 id="t-fotos">Direto do balcão</h2>
+  <div class="fotos">
+    <figure><img src="img/foto-dividir.webp" width="760" height="760" loading="lazy" alt="Pote de açaí com fileiras de morango, creme de ninho e kiwi, e duas colheres"><figcaption><b>Para dividir</b>O pote cheio, com duas colheres.</figcaption></figure>
+    <figure><img src="img/foto-presentear.webp" width="760" height="760" loading="lazy" alt="Açaí em pote de coração com morango e leite condensado"><figcaption><b>Para presentear</b>Açaí no pote em forma de coração.</figcaption></figure>
+    <figure><img src="img/foto-levar.webp" width="760" height="760" loading="lazy" alt="Caixa da Heaí com alça verde"><figcaption><b>Para levar</b>Na caixa com alça, pronta para a viagem.</figcaption></figure>
+  </div>
+</section>
+
+<section class="loja caixa" id="loja" aria-labelledby="t-loja">
+  <img src="img/foto-copo.webp" width="900" height="1350" loading="lazy" alt="Copo da Heaí com camadas de açaí e creme, coberto com farofa crocante, em uma mesa da loja">
+  <div>
+    <h2 id="t-loja">Vem tomar aqui</h2>
+    <address>Av. Riachuelo, 1464<br>Jardim Ouro Verde III, Sarandi, PR<br>De terça a domingo</address>
+    <div class="acoes">
+      <a class="botao" href="https://www.google.com/maps/dir/?api=1&amp;destination=Av.%20Riachuelo%2C%201464%2C%20Sarandi%20-%20PR" target="_blank" rel="noopener">Traçar rota</a>
+      <a class="botao botao--claro" data-ifood target="_blank" rel="noopener">Pedir no iFood</a>
+    </div>
+  </div>
+</section>
+
+<section class="chegar caixa" id="mapa" aria-labelledby="t-mapa">
+  <h2 id="t-mapa">Como chegar</h2>
+  <iframe class="mapa" title="Mapa do Google com a localização da Heaí" loading="lazy" allowfullscreen src="https://www.google.com/maps?q=Hea%C3%AD%20A%C3%A7a%C3%AD%20e%20Sorvetes%2C%20Av.%20Riachuelo%2C%201464%2C%20Sarandi%20-%20PR&amp;hl=pt-BR&amp;z=16&amp;output=embed"></iframe>
+</section>
+
+<section class="passeio caixa" id="tour" aria-labelledby="t-tour">
+  <h2 id="t-tour">Tour virtual 360°</h2>
+  <div class="tour" id="quadro">
+    <img src="img/tour-exemplo.webp" width="1200" height="675" loading="lazy" alt="">
+    <button type="button" id="entrar"><span class="botao">Entrar no tour</span></button>
+  </div>
+  <!-- PROVISÓRIO: tour de outra loja. Ao gravar o da Heaí, trocar TOUR no script, a imagem acima e apagar esta linha. -->
+  <p class="exemplo">Exemplo com o tour da Doce Nuvem Sorveteria, feito pela Infinity 360. O tour da Heaí vai entrar aqui.</p>
+</section>
+</main>
+
+<footer class="rodape"><div class="caixa">
+  <a href="https://www.instagram.com/heaiacai/" target="_blank" rel="noopener">Instagram @heaiacai</a>
+  <a class="dev-by" href="https://infinityview360.com.br" target="_blank" rel="noopener">Desenvolvido por: <img src="https://infinityview360.com.br/logo-horizontal.png" alt="Infinity 360" width="517" height="97" style="height:22px;width:auto"></a>
+</div></footer>
+
+<script>
+const WHATSAPP = 'https://wa.me/message/CD3FU5CKB4WUH1';
+const IFOOD = 'https://www.ifood.com.br/delivery/sarandi-pr/acai-e-sorvetes-heai-jardim-ouro-verde-iii/9cedf7a5-439c-4301-9555-ceb962b51767?utm_medium=share';
+const TOUR = 'https://infinity-360.github.io/docenuvem/passeio.html'; // provisório: exemplo de outra loja
+const TAMANHOS = { '300 ml': .76, '500 ml': .88, '700 ml': 1 }; // escala da foto do copo
+const ADICIONAIS = {
+  Frutas: ['Morango', 'Kiwi', 'Banana', 'Uva'],
+  Cremes: ['Leite condensado', 'Doce de leite', 'Creme de avelã', 'Creme de ninho', 'Creme de amendoim', 'Creme de morango', 'Creme de pistache', 'Creme de Kinder Bueno'],
+  'Doces e crocantes': ['Granola', 'Leite em pó', 'Beijinho', 'Brigadeiro', 'Ovomaltine', 'Paçoquita', 'Bis preto', 'Bis branco', 'Ouro Branco', 'Sonho de Valsa', 'Mini Disqueti', 'Choco Power Ball'],
+};
+const MAX = 3;
+const MARCAS = /^(Ovomaltine|Paçoquita|Bis|Ouro|Sonho|Mini|Choco)/; // nome próprio fica em maiúscula no meio da frase
+const lista = new Intl.ListFormat('pt-BR');
+const $ = (id) => document.getElementById(id);
+const form = $('monte');
+const ops = (nome, tipo, valores) => valores.map((v) => `<label><input type="${tipo}" name="${nome}" value="${v}"><span>${v}</span></label>`).join('');
+
+document.querySelectorAll('[data-ifood]').forEach((a) => { a.href = IFOOD; });
+$('pedir').href = WHATSAPP;
+$('tamanhos').innerHTML = ops('tamanho', 'radio', Object.keys(TAMANHOS));
+$('adicionais').innerHTML = Object.entries(ADICIONAIS).map(([g, itens]) =>
+  `<div class="grupo" role="group" aria-label="${g}"><h3>${g}</h3><div class="ops">${ops('adicional', 'checkbox', itens)}</div></div>`).join('');
+form.tamanho[1].checked = true;
+
+let escolhidos = []; // na ordem da escolha
+const PADRAO = $('aviso').textContent;
+function atualiza() {
+  const marcados = [...form.adicional].filter((c) => c.checked).map((c) => c.value);
+  escolhidos = [...escolhidos.filter((v) => marcados.includes(v)), ...marcados.filter((v) => !escolhidos.includes(v))];
+  const cheio = escolhidos.length >= MAX;
+  form.adicional.forEach((c) => { c.disabled = cheio && !c.checked; });
+  $('conta').textContent = cheio ? 'Você escolheu 3. Para trocar, desmarque um.' : `${escolhidos.length} de ${MAX} escolhidos`;
+  $('copo').style.transform = `scale(${TAMANHOS[form.tamanho.value]})`;
+  const itens = escolhidos.map((v) => (MARCAS.test(v) ? v : v[0].toLowerCase() + v.slice(1)));
+  $('texto').textContent = `Olá, Heaí! Quero um açaí de ${form.tamanho.value}${itens.length ? ` com ${lista.format(itens)}` : ', sem adicionais'}.`;
+  $('aviso').textContent = PADRAO;
+}
+form.addEventListener('change', atualiza);
+$('entrar').addEventListener('click', () => {
+  // só carrega o tour a pedido: é pesado e prenderia a rolagem da página
+  $('quadro').innerHTML = `<iframe src="${TOUR}" title="Tour virtual 360°" allow="fullscreen; gyroscope; accelerometer" allowfullscreen></iframe>`;
+  $('quadro').firstChild.focus();
+});
+form.addEventListener('submit', (e) => e.preventDefault());
+$('pedir').addEventListener('click', () => {
+  // o link curto do WhatsApp não aceita texto pronto; cópia síncrona porque a aba nova rouba o foco
+  getSelection().selectAllChildren($('texto'));
+  $('aviso').textContent = document.execCommand('copy')
+    ? 'Pedido copiado. Agora cole na conversa e envie.'
+    : 'Não foi possível copiar. Selecione o texto do pedido, copie e cole no WhatsApp.';
+});
+atualiza();
+</script>
+<noscript><p class="caixa">Peça pelo <a href="https://wa.me/message/CD3FU5CKB4WUH1">WhatsApp</a>.</p></noscript>
+</body>
+</html>
